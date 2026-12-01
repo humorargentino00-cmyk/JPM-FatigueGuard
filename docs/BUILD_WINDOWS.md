@@ -21,3 +21,7 @@ La compilación automatizada no verifica webcam, iluminación, sonido, precisió
 ## Evidencia del entorno inicial
 
 El entorno inspeccionado el 1 de diciembre de 2026 es Linux x86_64, Python 3.12.16. Inicialmente no tiene `wine`, `makensis`, compilador MinGW ni `sudo`. Se descargaron paquetes Debian NSIS 3.08 en un directorio temporal y se compiló el script con archivos de prueba exclusivamente para comprobar sintaxis; esa salida temporal no es el instalador del producto ni se distribuye. PyInstaller no compila ejecutables Windows desde Linux. Por lo tanto, disponer de este código de empaquetado no demuestra que exista un ejecutable Windows ni un instalador funcional.
+
+## Resultado del 1 de diciembre
+
+La compilación Windows 46735222727 terminó correctamente y generó el instalador real. Los ensayos de arranque congelado e instalado y la instalación/desinstalación por usuario pasaron en Windows Server 2022. Ver STATUS.md y validation/windows-20261201/. La prueba física de Windows 10/11 sigue pendiente.

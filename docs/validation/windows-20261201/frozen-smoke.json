@@ -1,0 +1,61 @@
+{
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "frozen": true,
+  "checks": [
+    {
+      "name": "gui_import_and_tk",
+      "passed": true,
+      "details": {
+        "tk": "8.6.15",
+        "app_import": "App"
+      }
+    },
+    {
+      "name": "mediapipe_graph_blank_image",
+      "passed": true,
+      "details": {
+        "opencv": "4.11.0",
+        "mediapipe": "0.10.21",
+        "numpy": "1.26.4",
+        "blank_image_faces": 0,
+        "camera_module": "fatigueguard.vision",
+        "webcam_opened": false
+      }
+    },
+    {
+      "name": "windows_tray_and_audio_imports",
+      "passed": true,
+      "details": {
+        "backend": "pystray._win32",
+        "audio_played": false,
+        "tray_started": false
+      }
+    },
+    {
+      "name": "frozen_resources_and_licenses",
+      "passed": true,
+      "details": {
+        "required_resources": [
+          "LICENSE",
+          "docs/THIRD_PARTY.md",
+          "docs/REBUILD.md",
+          "legal/CPython/LICENSE.txt",
+          "legal/inventory.json",
+          "legal/pystray-source.json",
+          "legal/pystray-0.19.5.tar.gz",
+          "mediapipe/modules/face_landmark/face_landmark.tflite",
+          "mediapipe/modules/face_landmark/face_landmark_front_cpu.binarypb",
+          "mediapipe/modules/face_detection/face_detection_short_range.tflite"
+        ],
+        "ffmpeg_files": 0,
+        "runtime_notices": [
+          "CPython",
+          "Tcl",
+          "Tk"
+        ]
+      }
+    }
+  ],
+  "passed": true
+}

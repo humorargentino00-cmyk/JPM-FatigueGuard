@@ -1,6 +1,6 @@
 # JPM-FatigueGuard 1.0
 
-Aplicación independiente para Windows 10/11 x64 que estima indicadores de cansancio usando una webcam. Procesa localmente; no transmite ni guarda imágenes, vídeo ni audio. No depende de JPMsystem ni de servicios pagos. Estado del proyecto: **candidato a v1.0, publicado; compilación Windows en verificación y prueba física pendiente**.
+Aplicación independiente para Windows 10/11 x64 que estima indicadores de cansancio usando una webcam. Procesa localmente; no transmite ni guarda imágenes, vídeo ni audio. No depende de JPMsystem ni de servicios pagos. Estado del proyecto: **candidato a v1.0, publicado; instalador Windows compilado y comprobado automáticamente; prueba física pendiente**.
 
 Detecta parpadeos, cierres prolongados, aperturas de boca compatibles con bostezos y descenso de cabeza. Son heurísticas: hablar, mirar hacia abajo, lentes, iluminación y posición pueden producir errores. No diagnostica fatiga ni reemplaza el descanso; no usar para conducir ni para actividades críticas.
 

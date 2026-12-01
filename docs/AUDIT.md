@@ -35,3 +35,7 @@ Ejecución real en el venv con dependencias: `/tmp/fatigue-venv/bin/python -m un
 ## Cierre de integración antes de publicación
 
 Se corrigió el launcher de PyInstaller con imports absolutos, se añadió colector de licencias y fuente exacto de pystray, y se excluyó el backend FFmpeg no utilizado del empaquetado. La aplicación ahora ignora resultados pendientes durante pausa/calibración, muestra Sin señal fiable al calibrar, cancela calibración al pausar y explica el reinicio necesario tras errores excepcionales del worker. Son correcciones revisadas estáticamente; el binario Windows y sus avisos finales aún necesitan inspección tras compilar. Resultado final de pruebas conservado en `TEST_RESULTS.md`.
+
+## Verificación real Windows completada
+
+Compilación 46735222727 aprobada sobre Windows Server 2022: 34 pruebas unitarias aprobadas y una omitida por plataforma, arranque congelado/instalado y modelos locales aprobados, instalación y desinstalación por usuario aprobadas. Informes originales en `validation/windows-20261201/`. No se ejecutó webcam; no se probó instalación global ni uso real de bandeja/sonido/inicio automático.
