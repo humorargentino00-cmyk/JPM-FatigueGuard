@@ -1,0 +1,38 @@
+name: Windows build and tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/windows-build.yml", "build-request.txt"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Install NSIS
+        shell: pwsh
+        run: choco install nsis --no-progress -y
+      - name: Build tested Windows application and installer
+        shell: pwsh
+        run: ./scripts/build-windows.ps1
+      - name: Guard artifact size
+        shell: pwsh
+        run: |
+          $bytes = (Get-Item dist/JPM-FatigueGuard-1.0.0-Setup.exe).Length + (Get-Item dist/SHA256.txt).Length
+          if ($bytes -ge 400MB) { throw 'Artifact exceeds free-storage safety limit (400 MB).' }
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: JPM-FatigueGuard-Windows-x64
+          path: |
+            dist/JPM-FatigueGuard-1.0.0-Setup.exe
+            dist/SHA256.txt
+          if-no-files-found: error
+          retention-days: 1

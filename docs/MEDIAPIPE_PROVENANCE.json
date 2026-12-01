@@ -1,0 +1,29 @@
+{
+  "package": "mediapipe==0.10.21",
+  "wheel": "mediapipe-0.10.21-cp312-cp312-win_amd64.whl",
+  "url": "https://files.pythonhosted.org/packages/b7/79/b77808f8195f229ef0c15875540dfdd36724748a4b3de53d993f23336839/mediapipe-0.10.21-cp312-cp312-win_amd64.whl",
+  "expected_sha256": "d07b5e69308411161286ea4e48be2ea3e9ab62745143fcb0cb4acced0517e341",
+  "observed_sha256": "d07b5e69308411161286ea4e48be2ea3e9ab62745143fcb0cb4acced0517e341",
+  "assets": [
+    {
+      "path": "mediapipe/modules/face_detection/face_detection_full_range_sparse.tflite",
+      "size": 676746,
+      "sha256": "2c3728e6da56f21e21a320433396fb06d40d9088f2247c05e5635a688d45dfe1"
+    },
+    {
+      "path": "mediapipe/modules/face_detection/face_detection_short_range.tflite",
+      "size": 229714,
+      "sha256": "bbff11cebd1eb27a1e004cae0b0e63ec8c551cbf34a4451148b4908b8db3eca8"
+    },
+    {
+      "path": "mediapipe/modules/face_landmark/face_landmark.tflite",
+      "size": 1242398,
+      "sha256": "1055cb9d4a9ca8b8c688902a3a5194311138ba256bcc94e336d8373a5f30c814"
+    },
+    {
+      "path": "mediapipe/modules/face_landmark/face_landmark_with_attention.tflite",
+      "size": 2495106,
+      "sha256": "e06a804e0144f9929eda782122916b35d60c697c3c9344013ca2bbe76a6ce2b4"
+    }
+  ]
+}
