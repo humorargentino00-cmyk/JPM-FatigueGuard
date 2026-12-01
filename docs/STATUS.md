@@ -12,3 +12,5 @@
 - No se declara producto validado ni instalador disponible. Publicación autorizada; se intentará compilar y se solicitará la prueba física únicamente cuando exista el instalador real.
 
 Verificación adicional: se descargaron correctamente 29 wheels resueltos para CPython 3.12 Windows x64 y se fijaron versiones y SHA256 en `requirements-windows.lock` y `docs/WINDOWS_WHEELS.json`. Es una verificación de disponibilidad y resolución, no ejecución ni compilación Windows. El motor y geometría acumulan 35 pruebas aprobadas en Linux con dependencias reales.
+
+Primera ejecución Windows real: run 46734346295 en commit e5c71da7a420a1752bad299e234381677ae9590b. 35 pruebas ejecutadas: 34 aprobadas, 1 omitida por ser específica de plataformas no Windows. Empaquetado detenido al faltar aviso Tcl en instalación Python. Se corrigió recopilación mediante avisos oficiales de Tcl/Tk y se añadieron pruebas de arranque congelado, instalación por usuario y desinstalación; pendientes de la siguiente ejecución.

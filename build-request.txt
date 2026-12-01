@@ -1,0 +1,1 @@
+Windows candidate verification 2: runtime notices, frozen startup and per-user install/uninstall.

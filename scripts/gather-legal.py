@@ -12,10 +12,41 @@ import sysconfig
 import tarfile
 import io
 import tkinter
+import re
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'build' / 'legal'
+
+
+def fetch_runtime_license(label, version, destination):
+    """CPython Windows installers omit upstream Tcl/Tk license files.
+
+    Fetch only the official source tag matching the loaded runtime patchlevel.
+    A failure blocks the build rather than silently dropping required notices.
+    """
+    if not re.fullmatch(r'\d+\.\d+\.\d+', version):
+        raise RuntimeError(f'Unsupported {label} runtime version: {version}')
+    tag = 'core-' + version.replace('.', '-')
+    url = f'https://raw.githubusercontent.com/tcltk/{label.lower()}/{tag}/license.terms'
+    with urllib.request.urlopen(url, timeout=60) as response:
+        content = response.read()
+    approved_sha256 = {
+        'Tcl': 'c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16',
+        'Tk': '2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198',
+    }
+    digest = hashlib.sha256(content).hexdigest()
+    if digest != approved_sha256[label]:
+        raise RuntimeError(f'{label} license changed: review upstream notice SHA256 {digest}')
+    text = content.decode('utf8')
+    if len(content) < 1000 or 'license' not in text.lower() or 'copyright' not in text.lower():
+        raise RuntimeError(f'Unexpected {label} upstream license response')
+    destination.mkdir(parents=True, exist_ok=True)
+    (destination / 'license.terms').write_bytes(content)
+    provenance = {'component': label, 'runtime_version': version, 'source_url': url,
+                  'sha256': digest}
+    (destination / 'provenance.json').write_text(json.dumps(provenance, indent=2), encoding='utf8')
+    return provenance
 
 
 def main():
@@ -33,7 +64,8 @@ def main():
     else:
         if sys.platform == 'win32':
             raise RuntimeError('CPython LICENSE.txt missing from Windows Python installation')
-    tcl_root = Path(tkinter.Tcl().eval('info library'))
+    interpreter = tkinter.Tcl()
+    tcl_root = Path(interpreter.eval('info library'))
     runtime_notices = []
     for label, folders in (('Tcl', [tcl_root]),
                            ('Tk', list(tcl_root.parent.glob('tk*')))):
@@ -47,7 +79,17 @@ def main():
                     runtime_notices.append(str(target.relative_to(DEST)))
                     found = True
         if not found and sys.platform == 'win32':
-            raise RuntimeError(f'{label} license missing from Windows Python installation')
+            if label == 'Tcl':
+                version = interpreter.eval('info patchlevel')
+            else:
+                window = tkinter.Tk()
+                try:
+                    window.withdraw()
+                    version = window.tk.call('package', 'provide', 'Tk')
+                finally:
+                    window.destroy()
+            provenance = fetch_runtime_license(label, str(version), DEST / label)
+            runtime_notices.append(provenance)
     (DEST / 'runtime-notices.json').write_text(json.dumps(runtime_notices, indent=2), encoding='utf8')
     inventory = []
     for dist in sorted(metadata.distributions(), key=lambda d: d.metadata['Name'].lower()):

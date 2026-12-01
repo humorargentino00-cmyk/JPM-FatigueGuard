@@ -34,5 +34,8 @@ jobs:
           path: |
             dist/JPM-FatigueGuard-1.0.0-Setup.exe
             dist/SHA256.txt
+            dist/frozen-smoke.json
+            dist/installed-smoke.json
+            dist/installer-smoke.json
           if-no-files-found: error
           retention-days: 1
