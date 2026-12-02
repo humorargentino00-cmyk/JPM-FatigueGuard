@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "fatigueguard": {
+      "command": "fatigueguard",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

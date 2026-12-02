@@ -1,0 +1,15 @@
+# JPM-FatigueGuard
+
+> Open-source local fatigue-prevention indicators for computer users, with one provider-independent core, a background daemon, official MCP stdio interface and authenticated loopback REST API.
+
+- Repository: https://github.com/humorargentino00-cmyk/JPM-FatigueGuard
+- English: README.md / INSTALL.md
+- Español: README.es.md / INSTALL.es.md
+- Host configuration and verified limits: docs/INTEGRATIONS.md
+- API and OpenAPI: docs/API.md / fatigueguard/openapi.json
+- Privacy and consent: SECURITY.md
+- Actual validation: docs/STATUS.md
+
+An assistant with authorized LOCAL shell execution may help install using pipx and Python3.12, or the verified Windows installer. No automatic cloud chat installation, marketplace publication, camera access or all-vendor validation is implied. Print a config fragment using `fatigueguard integration CLIENT`; merge with existing settings. All use `fatigueguard mcp`.
+
+The user must explicitly grant camera and summary-sharing consent locally, separately. Never authorize consent for a user, start capture during installation, tunnel the local port or reveal API tokens. Do not report webcam/client tests that were not performed. No image APIs exist. The five-state heuristic is preventive, not a diagnosis.

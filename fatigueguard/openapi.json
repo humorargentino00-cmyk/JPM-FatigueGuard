@@ -1,0 +1,239 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "JPM-FatigueGuard local API",
+    "version": "1.1.0",
+    "description": "Loopback only. Discover port from private runtime.json, bearer token from private api-token.json. Browser origins forbidden. No API grants consent. No images or facial metrics."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:{port}",
+      "variables": {
+        "port": {
+          "default": "0",
+          "description": "Actual ephemeral port from runtime.json; zero is not a client port"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "localBearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "localBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Private per-user api-token.json; do not share with AI providers"
+      }
+    }
+  },
+  "paths": {
+    "/v1/start": {
+      "post": {
+        "summary": "Start if local camera consent exists",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operation result"
+          },
+          "403": {
+            "description": "Missing local consent"
+          },
+          "409": {
+            "description": "Invalid lifecycle state"
+          }
+        }
+      }
+    },
+    "/v1/stop": {
+      "post": {
+        "summary": "Pause and release camera",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operation result"
+          },
+          "403": {
+            "description": "Missing local consent"
+          },
+          "409": {
+            "description": "Invalid lifecycle state"
+          }
+        }
+      }
+    },
+    "/v1/calibrate": {
+      "post": {
+        "summary": "Begin ten-second local calibration while monitoring",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operation result"
+          },
+          "403": {
+            "description": "Missing local consent"
+          },
+          "409": {
+            "description": "Invalid lifecycle state"
+          }
+        }
+      }
+    },
+    "/v1/revoke": {
+      "post": {
+        "summary": "Revoke camera and sharing consent and stop",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operation result"
+          },
+          "403": {
+            "description": "Missing local consent"
+          },
+          "409": {
+            "description": "Invalid lifecycle state"
+          }
+        }
+      }
+    },
+    "/v1/shutdown": {
+      "post": {
+        "summary": "Stop the per-user daemon",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operation result"
+          },
+          "403": {
+            "description": "Missing local consent"
+          },
+          "409": {
+            "description": "Invalid lifecycle state"
+          }
+        }
+      }
+    },
+    "/v1/configure": {
+      "post": {
+        "summary": "Update local preferences; never grants consent",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "sensitivity": {
+                    "enum": [
+                      "low",
+                      "normal",
+                      "high"
+                    ]
+                  },
+                  "sound": {
+                    "type": "boolean"
+                  },
+                  "visual": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Coarse status"
+          },
+          "400": {
+            "description": "Invalid configuration"
+          }
+        }
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "summary": "Read local health",
+        "responses": {
+          "200": {
+            "description": "JSON result"
+          }
+        }
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "summary": "Read local status",
+        "responses": {
+          "200": {
+            "description": "JSON result"
+          }
+        }
+      }
+    },
+    "/v1/openapi.json": {
+      "get": {
+        "summary": "Read local openapi.json",
+        "responses": {
+          "200": {
+            "description": "JSON result"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,29 +1,62 @@
-# JPM-FatigueGuard 1.0
+# JPM-FatigueGuard — universal local MCP fatigue-prevention tool
 
-Aplicación independiente para Windows 10/11 x64 que estima indicadores de cansancio usando una webcam. Procesa localmente; no transmite ni guarda imágenes, vídeo ni audio. No depende de JPMsystem ni de servicios pagos. Estado del proyecto: **candidato a v1.0, publicado; instalador Windows compilado y comprobado automáticamente; prueba física pendiente**.
+[Español](README.es.md) · [Install / update / remove](INSTALL.md) · [AI integrations](docs/INTEGRATIONS.md) · [Local API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md)
 
-Detecta parpadeos, cierres prolongados, aperturas de boca compatibles con bostezos y descenso de cabeza. Son heurísticas: hablar, mirar hacia abajo, lentes, iluminación y posición pueden producir errores. No diagnostica fatiga ni reemplaza el descanso; no usar para conducir ni para actividades críticas.
+**One local core, one background daemon, many AI clients.** JPM-FatigueGuard is an open-source, provider-independent tool for preventive fatigue indicators while using a computer. It exposes an official-standard **MCP stdio server**, a documented authenticated loopback API and a CLI. No separate desktop window is required. It does not call an AI model, require API keys, charge a subscription or depend on JPMsystem.
 
-| Estado | Comportamiento |
+Version **1.1.0 candidate** replaces the mandatory v1 GUI with a reusable background service. The tested EAR/MAR/head-pose algorithms, calibration and five states are reused. The old interface is kept as source history in `docs/archive/`, not as another executable application.
+
+## Install once, connect assistants
+
+Windows 10/11 x64: use the **1.1** installer when available from the verified build. It installs `fatigueguard` persistently for your user or, with explicit elevation, all users. Python 3.12 users can install directly from this repository using pipx:
+
+```sh
+pipx install --python python3.12 "jpm-fatigueguard[vision] @ git+https://github.com/humorargentino00-cmyk/JPM-FatigueGuard.git"
+fatigueguard doctor
+fatigueguard integration codex
+```
+
+Use the integration output to **merge** one MCP entry into the client's configuration; do not replace existing configuration. Choose `claude-code`, `claude-desktop`, `codex`, `gemini-cli`, `copilot-cli`, `vscode`, or `vscode-legacy`. Every entry starts the same `fatigueguard mcp` adapter, which connects to one shared local daemon. See [installation details](INSTALL.md) for PATH, global scope, optional vision dependencies, updates, uninstall and platform limits.
+
+An assistant with local command execution may help install and configure this package after user approval. Finding a GitHub repository does not give a cloud chat access to a PC, install software automatically, grant camera access or place this tool in a provider's marketplace. **No marketplace listing or all-provider validation is claimed.** The [compatibility matrix](docs/INTEGRATIONS.md) distinguishes SDK-tested, experimental and pending host integration.
+
+## Camera and sharing are separate opt-ins
+
+Installation, login startup and MCP connection leave the camera **off**. Read the implications, then grant locally:
+
+```sh
+fatigueguard consent grant --camera
+fatigueguard consent grant --share-status
+fatigueguard start
+fatigueguard calibrate
+fatigueguard status
+fatigueguard stop
+fatigueguard consent revoke
+```
+
+Each grant prompts for explicit confirmation. `--accept` is for a user-authorized noninteractive command, never implied consent. MCP and HTTP have **no grant tool or route**. They may revoke permission. Granting consent never starts capture by itself. Configure sensitivity (`low`, `normal`, `high`) and visual/sound alerts with `fatigueguard configure --help`; optional `fatigueguard autostart enable` starts only an idle service on login.
+
+Images, video and audio are never recorded, persisted, returned by tools or transmitted by this application. Facial processing is local. MCP returns only a coarse status after sharing consent; **an AI host may send that text to its cloud model**. This is different from local image processing. Revocation cannot erase text an assistant already received. No tunnel or public endpoint is required or provided.
+
+| Operational state | Local behavior |
 |---|---|
-| Normal | Monitoreo silencioso |
-| Preventivo | Recomienda pausa visual |
-| Fatiga elevada | Aviso visual y sonido opcional |
-| Somnolencia elevada | Recomienda interrumpir y descansar; aviso y sonido |
-| Sin señal fiable | No puede evaluar: rostro ausente/múltiple, cámara o geometría inválida, pausa o calibración |
+| Normal | Silent monitoring |
+| Preventivo | Visual reminder to take a screen break |
+| Fatiga elevada | Visual and optional sound warning |
+| Somnolencia elevada | Warning to stop the activity and rest |
+| Sin señal fiable | Cannot evaluate: camera off, bad signal, calibration or missing face |
 
-## Uso
+The core estimates blinks, sustained eye closures, yawning-like mouth opening and downward head tilt. These are **heuristic indicators**, not a medical diagnosis or a safety system. Talking, reading downwards, glasses and lighting can cause false alerts. Physical webcam validation remains necessary.
 
-1. Instalar con el instalador Windows cuando esté disponible. Por defecto se instala para el usuario; la instalación global requiere elevación explícita.
-2. Permitir el acceso de aplicaciones de escritorio a la cámara en Windows. Cerrar otras aplicaciones que la bloqueen. Se utiliza la cámara predeterminada (índice 0).
-3. Pulsar **Calibrar** y mirar la pantalla con ojos abiertos, boca relajada y cabeza recta durante diez segundos.
-4. Elegir sensibilidad `low` (baja), `normal` o `high` (alta). Los umbrales no están clínicamente validados.
-5. **Segundo plano** conserva el monitoreo en la bandeja. **Pausar** libera la cámara. **Salir** finaliza el programa.
+## Develop and verify
 
-El inicio con Windows es opcional y está desactivado inicialmente. Se configura para el usuario actual incluso en una instalación global. No se activa ni se registra la cámara sin ejecutar la aplicación. Las preferencias y tres valores de calibración se guardan en `%LOCALAPPDATA%/JPM-FatigueGuard/settings.json`; se pueden borrar para reiniciar la configuración. No se persisten historiales de eventos. El desinstalador conserva esas preferencias y elimina el inicio automático del usuario que lo ejecuta; otros usuarios deben desactivarlo desde su sesión.
+```sh
+python -m pip install -e ".[vision]"
+python -m unittest discover -s tests -v
+python -m fatigueguard daemon --background
+python -m fatigueguard daemon --stop
+```
 
-## Desarrollo
+Use Python 3.12 for the pinned vision wheels. The API binds only to `127.0.0.1` with a private per-user bearer token, rejects browser origins and has no image endpoints. See [security](SECURITY.md), [audit](docs/ARCHITECTURE_AUDIT.md) and [validation record](docs/STATUS.md). Linux SDK/CLI/API tests are distinct from Windows installation and actual vendor-client/webcam tests. Legacy v1 Windows evidence is historical and does not certify v1.1.
 
-Python 3.12 x64. `python -m pip install -r requirements.txt`, luego `python -m fatigueguard`. Pruebas: `python -m unittest discover -s tests -v`. No se requiere una cámara para las pruebas unitarias; estas usan métricas sintéticas, no demuestran precisión visual. Ver [compilación Windows](docs/BUILD_WINDOWS.md), [licencias](docs/THIRD_PARTY.md), [investigación](docs/RESEARCH.md) y [auditoría](docs/AUDIT.md).
-
-Las pruebas físicas requieren webcam y Windows reales. El instalador no está firmado: no hay presupuesto para certificado. No se declara validación de Windows ni de la cámara por ejecutar pruebas en Linux.
+**License:** MIT for project code; dependencies retain their licenses. [Third-party notices](docs/THIRD_PARTY.md).

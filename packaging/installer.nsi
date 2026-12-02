@@ -7,13 +7,14 @@ Unicode true
 !include "WinVer.nsh"
 
 Name "JPM-FatigueGuard"
-OutFile "..\dist\JPM-FatigueGuard-1.0.0-Setup.exe"
+OutFile "..\dist\JPM-FatigueGuard-1.1.0-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\JPM-FatigueGuard"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 Var GlobalInstall
 Var ScopeUser
 Var ScopeAll
+Var PathScope
 
 !define REGKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\JPM-FatigueGuard"
 !define MUI_ABORTWARNING
@@ -67,7 +68,7 @@ FunctionEnd
 Function ScopePage
   nsDialogs::Create 1018
   Pop $0
-  ${NSD_CreateLabel} 0 0 100% 24u "Elegí quién podrá usar JPM-FatigueGuard. El inicio automático se configura después desde la aplicación."
+  ${NSD_CreateLabel} 0 0 100% 24u "Elegí quién podrá usar JPM-FatigueGuard. La cámara queda desactivada. El comando fatigueguard se agrega al PATH."
   Pop $0
   ${NSD_CreateRadioButton} 0 34u 100% 12u "Solo mi usuario (sin permisos de administrador)"
   Pop $ScopeUser
@@ -97,14 +98,32 @@ Function ScopeLeave
 FunctionEnd
 
 Section "Aplicación" SecApp
+  ${If} ${FileExists} "$INSTDIR\JPM-FatigueGuard.exe"
+    ClearErrors
+    Delete "$INSTDIR\JPM-FatigueGuard.exe"
+    ${If} ${Errors}
+      MessageBox MB_OK|MB_ICONEXCLAMATION "Cerrá la interfaz anterior de JPM-FatigueGuard antes de actualizar."
+      Abort
+    ${EndIf}
+  ${EndIf}
   SetOutPath "$INSTDIR"
   File /r "..\dist\JPM-FatigueGuard\*"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
+  StrCpy $PathScope "User"
+  ${If} $GlobalInstall == "1"
+    StrCpy $PathScope "Machine"
+  ${EndIf}
+  ExecWait '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\_internal\scripts\manage-path.ps1" -Action Add -Directory "$INSTDIR" -Scope $PathScope' $0
+  ${If} $0 != 0
+    MessageBox MB_OK|MB_ICONEXCLAMATION "La instalación no pudo actualizar PATH. Usá la ruta completa del ejecutable."
+  ${EndIf}
   CreateDirectory "$SMPROGRAMS\JPM-FatigueGuard"
-  CreateShortcut "$SMPROGRAMS\JPM-FatigueGuard\JPM-FatigueGuard.lnk" "$INSTDIR\JPM-FatigueGuard.exe"
+  Delete "$SMPROGRAMS\JPM-FatigueGuard\JPM-FatigueGuard.lnk"
+  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "JPM-FatigueGuard"
+  CreateShortcut "$SMPROGRAMS\JPM-FatigueGuard\Estado.lnk" "$INSTDIR\fatigueguard.exe" "status"
   CreateShortcut "$SMPROGRAMS\JPM-FatigueGuard\Desinstalar.lnk" "$INSTDIR\Uninstall.exe"
   WriteRegStr SHCTX "${REGKEY}" "DisplayName" "JPM-FatigueGuard"
-  WriteRegStr SHCTX "${REGKEY}" "DisplayVersion" "1.0.0"
+  WriteRegStr SHCTX "${REGKEY}" "DisplayVersion" "1.1.0"
   WriteRegStr SHCTX "${REGKEY}" "Publisher" "JPM-FatigueGuard contributors"
   WriteRegStr SHCTX "${REGKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr SHCTX "${REGKEY}" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
@@ -115,6 +134,7 @@ SectionEnd
 Function un.onInit
   SetRegView 64
   SetShellVarContext current
+  StrCpy $PathScope "User"
   ReadRegStr $0 HKLM "${REGKEY}" "InstallLocation"
   ${If} $0 == $INSTDIR
     UserInfo::GetAccountType
@@ -129,10 +149,14 @@ Function un.onInit
       Quit
     ${EndIf}
     SetShellVarContext all
+    StrCpy $PathScope "Machine"
   ${EndIf}
 FunctionEnd
 
 Section "Uninstall"
+  ExecWait '"$INSTDIR\fatigueguard.exe" autostart disable' $0
+  ExecWait '"$INSTDIR\fatigueguard.exe" daemon --stop' $0
+  ExecWait '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\_internal\scripts\manage-path.ps1" -Action Remove -Directory "$INSTDIR" -Scope $PathScope' $0
   DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "JPM-FatigueGuard"
   RMDir /r "$SMPROGRAMS\JPM-FatigueGuard"
   DeleteRegKey SHCTX "${REGKEY}"

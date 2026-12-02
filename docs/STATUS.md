@@ -1,21 +1,13 @@
-# Estado de entrega — 2026-12-01
+# Universal 1.1 candidate — current validation
 
-Candidato v1.0 implementado y publicado en https://github.com/humorargentino00-cmyk/JPM-FatigueGuard, independiente de JPMsystem. Sin servicios pagos contratados.
+The architecture correction reuses the v1 engine, geometry and calibration in the same repository. The main entry is now CLI/daemon/MCP; the old GUI source is a text archive, not a second installed application.
 
-## Evidencia real
+Actual Linux checks: 83 current unit/integration tests pass; official MCP2.3.0 client-to-subprocess stdio current/legacy modes and authenticated local API exercised without webcam. Separate installed-CLI smoke exercises daemon lifecycle and consent denials. Codex CLI configuration parser accepted the generated entry; provider-model tool invocation remains untested.
 
-- Linux: 35 pruebas aprobadas, MediaPipe real y pose con OpenCV sobre proyecciones sintéticas.
-- Windows Server 2022 x64, Python 3.12.10: 35 pruebas ejecutadas, 34 aprobadas y una omitida porque solo corresponde a plataformas no Windows.
-- Primera compilación 46734346295 falló por ausencia de aviso Tcl; corregida usando licencia oficial correspondiente a la versión cargada.
-- Compilación 46735222727 SUCCESS, código 7838c9e3f5934611723d344c037ae7c0ddcc7783.
-- Ejecutable congelado e instalado: Tk inicia, MediaPipe carga modelos locales y procesa imagen negra sin rostro, módulos Windows de bandeja/sonido importan. No se reprodujo sonido ni se inició la bandeja en esos ensayos.
-- Recursos: modelos, avisos de dependencias y fuente pystray presentes; backend FFmpeg no distribuido.
-- Instalación silenciosa por usuario, registro HKCU, arranque del binario instalado y desinstalación: aprobados realmente en el runner Windows.
-- Instalador: JPM-FatigueGuard-1.0.0-Setup.exe, 157336565 bytes, SHA256 1691952230b0fdca793a7f6c1d1c313cab74969849e06fa22082e1572fa80790.
-- Informes originales: docs/validation/windows-20261201/. El ZIP descargado coincide con el digest registrado por GitHub Actions.
+Windows1.1 compilation and installer verification: pending current workflow. Historical docs/validation/windows-20261201 reports belong to v1.0 and do NOT certify v1.1.
 
-## Pendiente
+Camera physical detection, real native alerts, startup at login, actual Claude/GPT/Codex/Gemini/Copilot chat integration and multi-user global installation remain pending. Unsupported cloud-only surfaces cannot reach a private local service with this architecture; see INTEGRATIONS.md. No tunnels, paid services, subscriptions or JPMsystem dependencies added.
 
-Prueba física en Windows 10/11 con webcam: calibración, reconocimiento de gestos reales, falsas alertas, bandeja, sonido e inicio automático. Instalación global/elevación también requiere prueba. No se declara precisión clínica ni producto validado. El ejecutable no tiene firma comercial. La próxima intervención del usuario es probar este candidato en la Lenovo.
+El candidato1.1 reutiliza el motor existente en el mismo repositorio. Las pruebas reales de SDK/API/CLI se distinguen de una aplicación comercial y de la webcam. La evidencia Windows v1 no se usa para dar por validada esta arquitectura.
 
-Compilación: https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/actions/runs/46735222727
+Full Linux execution: 83 tests passed with vision and MCP dependencies installed. Test metrics use controlled synthetic inputs; no webcam opened.

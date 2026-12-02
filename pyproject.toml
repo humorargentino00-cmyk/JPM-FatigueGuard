@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jpm-fatigueguard"
+version = "1.1.0"
+description = "Private local fatigue indicators with a shared daemon, CLI and MCP interface"
+keywords = ["mcp", "fatigue", "privacy", "local-first", "ai-assistant", "wellbeing", "computer-vision"]
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = {file = "LICENSE"}
+authors = [{name = "JPM-FatigueGuard contributors"}]
+dependencies = ["mcp==2.3.0"]
+
+[project.optional-dependencies]
+vision = [
+  "mediapipe==0.10.21", "numpy==1.26.4", "opencv-contrib-python==4.11.0.86",
+  "Pillow==11.1.0", "pystray==0.19.5", "jax==0.4.38", "jaxlib==0.4.38",
+]
+
+[project.scripts]
+fatigueguard = "fatigueguard.cli:main"
+
+[project.urls]
+Repository = "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fatigueguard*"]
+
+[tool.setuptools.package-data]
+fatigueguard = ["*.json", "*.md"]
+

@@ -25,17 +25,19 @@ jobs:
       - name: Guard artifact size
         shell: pwsh
         run: |
-          $bytes = (Get-Item dist/JPM-FatigueGuard-1.0.0-Setup.exe).Length + (Get-Item dist/SHA256.txt).Length
+          $bytes = (Get-Item dist/JPM-FatigueGuard-1.1.0-Setup.exe).Length + (Get-Item dist/SHA256.txt).Length
           if ($bytes -ge 400MB) { throw 'Artifact exceeds free-storage safety limit (400 MB).' }
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
           name: JPM-FatigueGuard-Windows-x64
           path: |
-            dist/JPM-FatigueGuard-1.0.0-Setup.exe
+            dist/JPM-FatigueGuard-1.1.0-Setup.exe
             dist/SHA256.txt
             dist/frozen-smoke.json
             dist/installed-smoke.json
             dist/installer-smoke.json
+            dist/transports-smoke.json
+            dist/installed-transports-smoke.json
           if-no-files-found: error
           retention-days: 1

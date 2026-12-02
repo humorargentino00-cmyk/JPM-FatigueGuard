@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "fatigueguard": {
+      "type": "stdio",
+      "command": "fatigueguard",
+      "args": [
+        "mcp"
+      ],
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}

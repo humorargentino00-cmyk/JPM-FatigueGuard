@@ -1,0 +1,92 @@
+test_default_help_and_doctor_never_start_daemon (test_cli_consent.CLIConsentTests.test_default_help_and_doctor_never_start_daemon) ... ok
+test_integration_fragment_keeps_same_single_mcp_entry (test_cli_consent.CLIConsentTests.test_integration_fragment_keeps_same_single_mcp_entry) ... ok
+test_local_grants_remain_separate_and_never_start_capture (test_cli_consent.CLIConsentTests.test_local_grants_remain_separate_and_never_start_capture) ... ok
+test_noninteractive_consent_requires_explicit_accept (test_cli_consent.CLIConsentTests.test_noninteractive_consent_requires_explicit_accept) ... ok
+test_closed_eye_calibration_refused (test_engine.CalibrationTests.test_closed_eye_calibration_refused) ... ok
+test_median_rejects_outliers_and_unreliable_frames (test_engine.CalibrationTests.test_median_rejects_outliers_and_unreliable_frames) ... ok
+test_requires_sufficient_samples_and_duration (test_engine.CalibrationTests.test_requires_sufficient_samples_and_duration) ... ok
+test_capture_gap_resets_evidence (test_engine.EngineTests.test_capture_gap_resets_evidence) ... ok
+test_event_expiration (test_engine.EngineTests.test_event_expiration) ... ok
+test_exact_five_states (test_engine.EngineTests.test_exact_five_states) ... ok
+test_invalid_config_rejected (test_engine.EngineTests.test_invalid_config_rejected) ... ok
+test_long_closure_escalates_without_waiting_for_reopen (test_engine.EngineTests.test_long_closure_escalates_without_waiting_for_reopen) ... ok
+test_nod_counted_once_per_episode (test_engine.EngineTests.test_nod_counted_once_per_episode) ... ok
+test_nonfinite_or_unphysical_metrics_are_unreliable (test_engine.EngineTests.test_nonfinite_or_unphysical_metrics_are_unreliable) ... ok
+test_nonmonotonic_time_rejected (test_engine.EngineTests.test_nonmonotonic_time_rejected) ... ok
+test_normal_and_blink (test_engine.EngineTests.test_normal_and_blink) ... ok
+test_perclos_uses_time_and_triggers_with_observation (test_engine.EngineTests.test_perclos_uses_time_and_triggers_with_observation) ... ok
+test_personal_eye_baseline_changes_threshold (test_engine.EngineTests.test_personal_eye_baseline_changes_threshold) ... ok
+test_recovery_requires_stable_observation (test_engine.EngineTests.test_recovery_requires_stable_observation) ... ok
+test_sensitivity_changes_prolonged_closure_threshold (test_engine.EngineTests.test_sensitivity_changes_prolonged_closure_threshold) ... ok
+test_short_blink_does_not_cause_perclos_alarm_at_start (test_engine.EngineTests.test_short_blink_does_not_cause_perclos_alarm_at_start) ... ok
+test_signal_loss_cannot_accumulate_closed_duration (test_engine.EngineTests.test_signal_loss_cannot_accumulate_closed_duration) ... ok
+test_yawn_counted_once_until_mouth_closes (test_engine.EngineTests.test_yawn_counted_once_until_mouth_closes) ... ok
+test_yawns_and_nods_combined_escalate (test_engine.EngineTests.test_yawns_and_nods_combined_escalate) ... ok
+test_downward_tilt_positive_and_upward_negative (test_pose_dependencies.PoseIntegrationTests.test_downward_tilt_positive_and_upward_negative) ... ok
+test_neutral_pitch (test_pose_dependencies.PoseIntegrationTests.test_neutral_pitch) ... ok
+test_api_cannot_grant_consent (test_security_review.APIBoundaryTests.test_api_cannot_grant_consent) ... ok
+test_binds_only_loopback (test_security_review.APIBoundaryTests.test_binds_only_loopback) ... ok
+test_browser_origin_rejected_even_with_secret (test_security_review.APIBoundaryTests.test_browser_origin_rejected_even_with_secret) ... ok
+test_configure_does_not_accept_truthy_nonboolean (test_security_review.APIBoundaryTests.test_configure_does_not_accept_truthy_nonboolean) ... ok
+test_dns_rebinding_host_rejected (test_security_review.APIBoundaryTests.test_dns_rebinding_host_rejected) ... ok
+test_duplicate_host_and_authorization_rejected (test_security_review.APIBoundaryTests.test_duplicate_host_and_authorization_rejected) ... ok
+test_large_json_rejected (test_security_review.APIBoundaryTests.test_large_json_rejected) ... ok
+test_no_unauthenticated_health_or_state (test_security_review.APIBoundaryTests.test_no_unauthenticated_health_or_state) ... ok
+test_mcp_stop_and_revoke_never_disclose_injected_status (test_security_review.MCPDisclosureBoundaryTests.test_mcp_stop_and_revoke_never_disclose_injected_status) ... ok
+test_no_sharing_means_no_mcp_start_or_calibration (test_security_review.MCPDisclosureBoundaryTests.test_no_sharing_means_no_mcp_start_or_calibration) ... ok
+test_tool_and_resource_hide_state_until_separate_consent (test_security_review.MCPDisclosureBoundaryTests.test_tool_and_resource_hide_state_until_separate_consent) ... ok
+test_consent_defaults_false_and_revocation_clears_sharing (test_security_review.PrivatePersistenceTests.test_consent_defaults_false_and_revocation_clears_sharing) ... ok
+test_monitor_start_without_consent_never_touches_camera (test_security_review.PrivatePersistenceTests.test_monitor_start_without_consent_never_touches_camera) ... ok
+test_private_file_modes_and_no_temporary_remains (test_security_review.PrivatePersistenceTests.test_private_file_modes_and_no_temporary_remains) ... ok
+test_singleton_lock_excludes_second_owner (test_security_review.PrivatePersistenceTests.test_singleton_lock_excludes_second_owner) ... ok
+test_symlinked_secrets_and_ancestor_directories_rejected (test_security_review.PrivatePersistenceTests.test_symlinked_secrets_and_ancestor_directories_rejected) ... ok
+test_world_readable_secret_is_rejected (test_security_review.PrivatePersistenceTests.test_world_readable_secret_is_rejected) ... ok
+test_broad_permission_consent_file_fails_closed (test_service.ConsentStoreTests.test_broad_permission_consent_file_fails_closed) ... ok
+test_camera_revocation_also_revokes_status_sharing (test_service.ConsentStoreTests.test_camera_revocation_also_revokes_status_sharing) ... ok
+test_malformed_and_non_boolean_consent_never_grants (test_service.ConsentStoreTests.test_malformed_and_non_boolean_consent_never_grants) ... ok
+test_symlink_consent_file_cannot_grant_permissions (test_service.ConsentStoreTests.test_symlink_consent_file_cannot_grant_permissions) ... ok
+test_bad_calibration_fails_without_replacing_baselines (test_service.ServiceTests.test_bad_calibration_fails_without_replacing_baselines) ... ok
+test_blocked_read_is_never_closed_from_stop_request_thread (test_service.ServiceTests.test_blocked_read_is_never_closed_from_stop_request_thread) ... ok
+test_calibration_finishes_and_persists_baselines_only (test_service.ServiceTests.test_calibration_finishes_and_persists_baselines_only) ... ok
+test_calibration_requires_active_consented_monitor (test_service.ServiceTests.test_calibration_requires_active_consented_monitor) ... ok
+test_camera_exception_releases_then_recovers (test_service.ServiceTests.test_camera_exception_releases_then_recovers) ... ok
+test_closed_service_cannot_reopen_camera (test_service.ServiceTests.test_closed_service_cannot_reopen_camera) ... ok
+test_config_validation_and_persistence_contains_no_events (test_service.ServiceTests.test_config_validation_and_persistence_contains_no_events) ... ok
+test_consent_defaults_deny_and_start_never_opens_camera (test_service.ServiceTests.test_consent_defaults_deny_and_start_never_opens_camera) ... ok
+test_failed_camera_opens_are_bounded_and_paths_are_not_exposed (test_service.ServiceTests.test_failed_camera_opens_are_bounded_and_paths_are_not_exposed) ... ok
+test_initial_normal_silent_and_alert_preferences_enforced (test_service.ServiceTests.test_initial_normal_silent_and_alert_preferences_enforced) ... ok
+test_insecure_legacy_file_is_not_migrated (test_service.ServiceTests.test_insecure_legacy_file_is_not_migrated) ... ok
+test_invalid_legacy_calibration_is_not_migrated (test_service.ServiceTests.test_invalid_legacy_calibration_is_not_migrated) ... ok
+test_legacy_preferences_migrate_once_without_granting_consent (test_service.ServiceTests.test_legacy_preferences_migrate_once_without_granting_consent) ... ok
+test_no_metrics_or_frames_in_status (test_service.ServiceTests.test_no_metrics_or_frames_in_status) ... ok
+test_preventive_never_sounds (test_service.ServiceTests.test_preventive_never_sounds) ... ok
+test_revocation_during_read_discards_result_and_notifications (test_service.ServiceTests.test_revocation_during_read_discards_result_and_notifications) ... ok
+test_revoke_clears_both_consents_and_releases_camera (test_service.ServiceTests.test_revoke_clears_both_consents_and_releases_camera) ... ok
+test_separate_local_store_revocation_is_observed_by_worker (test_service.ServiceTests.test_separate_local_store_revocation_is_observed_by_worker) ... ok
+test_single_worker_stop_releases_camera_and_resets_signal (test_service.ServiceTests.test_single_worker_stop_releases_camera_and_resets_signal) ... ok
+test_stale_sample_immediately_downgrades_coarse_status (test_service.ServiceTests.test_stale_sample_immediately_downgrades_coarse_status) ... ok
+test_bad_calibration_cannot_reach_engine (test_settings_schema.SettingsSchemaTests.test_bad_calibration_cannot_reach_engine) ... ok
+test_invalid_component_discards_entire_calibration (test_settings_schema.SettingsSchemaTests.test_invalid_component_discards_entire_calibration) ... ok
+test_invalid_top_level_and_unknown_keys (test_settings_schema.SettingsSchemaTests.test_invalid_top_level_and_unknown_keys) ... ok
+test_only_recognized_numeric_baselines_survive (test_settings_schema.SettingsSchemaTests.test_only_recognized_numeric_baselines_survive) ... ok
+test_wrong_boolean_and_sensitivity_types_rejected (test_settings_schema.SettingsSchemaTests.test_wrong_boolean_and_sensitivity_types_rejected) ... ok
+test_degenerate_eye_width_is_rejected_as_zero (test_settings_vision.LandmarkGeometryTests.test_degenerate_eye_width_is_rejected_as_zero) ... ok
+test_distance_is_euclidean (test_settings_vision.LandmarkGeometryTests.test_distance_is_euclidean) ... ok
+test_eye_ratio_matches_known_geometry (test_settings_vision.LandmarkGeometryTests.test_eye_ratio_matches_known_geometry) ... ok
+test_ratio_invariant_to_image_scaling_and_translation (test_settings_vision.LandmarkGeometryTests.test_ratio_invariant_to_image_scaling_and_translation) ... ok
+test_autostart_cannot_silently_succeed_on_non_windows (test_settings_vision.SettingsTests.test_autostart_cannot_silently_succeed_on_non_windows) ... ok
+test_missing_or_broken_settings_fall_back (test_settings_vision.SettingsTests.test_missing_or_broken_settings_fall_back) ... ok
+test_replacing_settings_leaves_no_temporary_file (test_settings_vision.SettingsTests.test_replacing_settings_leaves_no_temporary_file) ... ok
+test_round_trip_does_not_write_images_or_frames (test_settings_vision.SettingsTests.test_round_trip_does_not_write_images_or_frames) ... ok
+test_local_api_controls_without_camera (test_transports.TransportTests.test_local_api_controls_without_camera) ... ok
+test_official_sdk_current_stdio (test_transports.TransportTests.test_official_sdk_current_stdio) ... Tool 'fatigueguard_start' failed: 'Error executing tool fatigueguard_start: Explicit local summary-sharing consent is required; no camera activation was requested.'
+Tool 'fatigueguard_start' failed: 'Error executing tool fatigueguard_start: Se requiere consentimiento local explícito para la cámara.'
+ok
+test_official_sdk_legacy_stdio (test_transports.TransportTests.test_official_sdk_legacy_stdio) ... Tool 'fatigueguard_start' failed: 'Error executing tool fatigueguard_start: Explicit local summary-sharing consent is required; no camera activation was requested.'
+Tool 'fatigueguard_start' failed: 'Error executing tool fatigueguard_start: Se requiere consentimiento local explícito para la cámara.'
+ok
+
+----------------------------------------------------------------------
+Ran 83 tests in 9.462s
+
+OK

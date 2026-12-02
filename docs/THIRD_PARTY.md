@@ -32,3 +32,7 @@ La compatibilidad de licencias no elimina obligaciones de avisos, código fuente
 - https://docs.python.org/3/license.html
 - https://pyinstaller.org/en/stable/license.html
 - https://nsis.sourceforge.io/License
+
+## Universal1.1 dependencies
+
+The official MCP Python SDK2.3.0 and mcp-types2.3.0 are added to the shared adapter layer (MIT declarations verified from installed package metadata). Their transitive dependencies and original notices are inventoried by scripts/gather-legal.py in the actual Windows build. They are not cloud AI APIs and require no provider key. Original dependency licenses remain authoritative.

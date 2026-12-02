@@ -1,0 +1,1 @@
+Linux x86_64, Python3.12.16; official MCP SDK2.3.0, MediaPipe0.10.21, OpenCV4.11.0. No webcam or provider-model invocation. Codex CLI0.172.0-alpha.2 configuration parser only.

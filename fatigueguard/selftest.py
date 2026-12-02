@@ -18,19 +18,14 @@ def run(report_path):
             report['checks'].append({'name': name, 'passed': False,
                                      'error': traceback.format_exc()})
 
-    def gui():
-        import tkinter as tk
-        from tkinter import ttk
-        from fatigueguard.__main__ import App
-        root = tk.Tk()
-        try:
-            root.withdraw()
-            ttk.Label(root, text='Frozen smoke check').pack()
-            root.update_idletasks()
-            root.update()
-            return {'tk': root.tk.call('info', 'patchlevel'), 'app_import': App.__name__}
-        finally:
-            root.destroy()
+    def cli():
+        from fatigueguard.cli import main
+        from mcp import Client, ClientSession
+        from mcp.client.stdio import stdio_client
+        return {'cli': main.__name__, 'mcp_client': ClientSession.__name__,
+                'mcp_v2_client': Client.__name__,
+                'mcp_stdio': stdio_client.__name__, 'camera_started': False,
+                'daemon_started': False}
 
     def vision():
         import cv2
@@ -50,17 +45,11 @@ def run(report_path):
                 'numpy': np.__version__, 'blank_image_faces': 0,
                 'camera_module': vision.__name__, 'webcam_opened': False}
 
-    def tray_audio():
-        import pystray
-        from PIL import Image
+    def audio():
         import winsound
-        if pystray.Icon.__module__ != 'pystray._win32':
-            raise AssertionError(f'Unexpected tray backend: {pystray.Icon.__module__}')
-        icon = pystray.Icon('fatigueguard-selftest', Image.new('RGB', (16, 16)), 'Smoke check')
         if not callable(winsound.MessageBeep):
             raise AssertionError('Missing Windows sound API')
-        return {'backend': type(icon).__module__, 'audio_played': False,
-                'tray_started': False}
+        return {'audio_played': False, 'popup_opened': False}
 
     def resources():
         if not getattr(sys, 'frozen', False):
@@ -70,6 +59,7 @@ def run(report_path):
         if forbidden:
             raise AssertionError(f'Unused FFmpeg backend shipped: {forbidden}')
         required = ['LICENSE', 'docs/THIRD_PARTY.md', 'docs/REBUILD.md',
+                    'fatigueguard/openapi.json', 'scripts/manage-path.ps1',
                     'legal/CPython/LICENSE.txt', 'legal/inventory.json',
                     'legal/pystray-source.json', 'legal/pystray-0.19.5.tar.gz',
                     'mediapipe/modules/face_landmark/face_landmark.tflite',
@@ -86,9 +76,9 @@ def run(report_path):
         return {'required_resources': required, 'ffmpeg_files': 0,
                 'runtime_notices': ['CPython', 'Tcl', 'Tk']}
 
-    check('gui_import_and_tk', gui)
+    check('cli_and_official_mcp_imports', cli)
     check('mediapipe_graph_blank_image', vision)
-    check('windows_tray_and_audio_imports', tray_audio)
+    check('windows_audio_import', audio)
     check('frozen_resources_and_licenses', resources)
     report['passed'] = all(item['passed'] for item in report['checks'])
     target = Path(report_path).resolve()

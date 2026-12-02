@@ -1,1 +1,1 @@
-Windows candidate verification 2: runtime notices, frozen startup and per-user install/uninstall.
+Universal architecture1.1: shared core/daemon, official MCP2, local API, consent and headless installer verification.

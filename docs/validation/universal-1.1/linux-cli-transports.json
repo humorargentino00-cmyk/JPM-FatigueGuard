@@ -1,0 +1,27 @@
+{
+  "webcam_tested": false,
+  "vendor_host_tested": false,
+  "checks": [
+    {
+      "name": "idle_daemon_private_api",
+      "passed": true
+    },
+    {
+      "name": "camera_denied_without_consent",
+      "passed": true
+    },
+    {
+      "name": "official_sdk_stdio_auto",
+      "passed": true
+    },
+    {
+      "name": "official_sdk_stdio_legacy",
+      "passed": true
+    },
+    {
+      "name": "daemon_shutdown_cleanup",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
