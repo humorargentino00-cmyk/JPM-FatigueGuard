@@ -4,3 +4,10 @@ __pycache__/
 build/
 dist/
 *.egg-info/
+# Local-only credentials, consent and calibration; never commit runtime data.
+api-token.json
+runtime.json
+consent.json
+service-settings.json
+daemon.lock
+settings.json

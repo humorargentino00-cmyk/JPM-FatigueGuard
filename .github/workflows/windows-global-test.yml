@@ -1,0 +1,79 @@
+name: Windows all-users installer test
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful trusted main Windows build run ID
+        required: true
+        type: string
+  workflow_run:
+    workflows: ["Windows build and tests"]
+    types: [completed]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test-existing-installer:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - name: Verify source build trust and provenance
+        id: source
+        uses: actions/github-script@v7
+        env:
+          REQUESTED_RUN_ID: ${{ inputs.run_id || github.event.workflow_run.id }}
+        with:
+          script: |
+            const requested = process.env.REQUESTED_RUN_ID;
+            if (!/^\d+$/.test(requested)) throw new Error('Invalid run ID');
+            const {data: run} = await github.rest.actions.getWorkflowRun({
+              ...context.repo, run_id: Number(requested)
+            });
+            const {data: workflow} = await github.rest.actions.getWorkflow({
+              ...context.repo, workflow_id: run.workflow_id
+            });
+            if (run.conclusion !== 'success' || run.status !== 'completed' ||
+                run.head_branch !== 'main' ||
+                run.head_repository?.full_name !== `${context.repo.owner}/${context.repo.repo}` ||
+                workflow.path !== '.github/workflows/windows-build.yml' ||
+                !['push', 'workflow_dispatch'].includes(run.event)) {
+              throw new Error('Installer must come from successful trusted main Windows workflow');
+            }
+            core.setOutput('run_id', requested);
+            core.setOutput('sha', run.head_sha);
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Download existing installer without recompiling
+        uses: actions/download-artifact@v4
+        with:
+          name: JPM-FatigueGuard-Windows-x64
+          path: installer-artifact
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.source.outputs.run_id }}
+      - name: Install official MCP SDK for external smoke client
+        shell: pwsh
+        run: python -m pip install mcp==2.3.0
+      - name: Exercise real all-users install and removal
+        shell: pwsh
+        env:
+          SOURCE_RUN_ID: ${{ steps.source.outputs.run_id }}
+          SOURCE_SHA: ${{ steps.source.outputs.sha }}
+        run: ./scripts/test-global-install.ps1 -ArtifactDirectory installer-artifact -ReportDirectory global-validation -SourceRunId $env:SOURCE_RUN_ID -SourceSha $env:SOURCE_SHA
+      - name: Upload small validation reports only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: JPM-FatigueGuard-global-validation
+          path: global-validation/*.json
+          if-no-files-found: warn
+          retention-days: 1
