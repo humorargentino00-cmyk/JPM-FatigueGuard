@@ -6,6 +6,8 @@ Installation does not enable the camera, launch the daemon at login, grant permi
 
 ## Windows 10/11 x64 installer
 
+[Download the verified experimental release candidate](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0-rc.1).
+
 Run `JPM-FatigueGuard-1.1.0-Setup.exe`. The default scope is **current user** and needs no administrator permission. Choose **all users** to install under Program Files; Windows explicitly requests elevation. The selected scope's PATH is updated persistently. Open a new terminal afterwards:
 
 ```powershell

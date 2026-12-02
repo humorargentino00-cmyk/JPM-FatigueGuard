@@ -8,7 +8,7 @@ Version **1.1.0 candidate** replaces the mandatory v1 GUI with a reusable backgr
 
 ## Install once, connect assistants
 
-Windows 10/11 x64: use the **1.1** installer when available from the verified build. It installs `fatigueguard` persistently for your user or, with explicit elevation, all users. Python 3.12 users can install directly from this repository using pipx:
+Windows 10/11 x64 target: [download the verified **1.1 release candidate**](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.1/JPM-FatigueGuard-1.1.0-Setup.exe). Automated installation checks ran on Windows Server 2022; physical Windows 10/11 testing remains pending. It installs `fatigueguard` persistently for your user or, with explicit elevation, all users. Python 3.12 users can install directly from this repository using pipx:
 
 ```sh
 pipx install --python python3.12 "jpm-fatigueguard[vision] @ git+https://github.com/humorargentino00-cmyk/JPM-FatigueGuard.git"

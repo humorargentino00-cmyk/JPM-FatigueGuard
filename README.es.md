@@ -8,7 +8,7 @@ El candidato **1.1.0** reutiliza el motor, la calibración y la geometría facia
 
 ## Instalación y uso desde una IA
 
-En Windows 10/11 x64, el instalador 1.1 instala el comando `fatigueguard` persistentemente para tu usuario o para todos los usuarios con elevación explícita. Con Python 3.12 y pipx:
+Para Windows 10/11 x64, [descargá el candidato 1.1](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.1/JPM-FatigueGuard-1.1.0-Setup.exe). La instalación automática fue probada en Windows Server 2022; falta la prueba física en Windows 10/11. El instalador instala el comando `fatigueguard` persistentemente para tu usuario o para todos los usuarios con elevación explícita. Con Python 3.12 y pipx:
 
 ```sh
 pipx install --python python3.12 "jpm-fatigueguard[vision] @ git+https://github.com/humorargentino00-cmyk/JPM-FatigueGuard.git"
