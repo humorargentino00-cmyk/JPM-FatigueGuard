@@ -13,3 +13,7 @@ El candidato1.1 reutiliza el motor existente en el mismo repositorio. Las prueba
 Full Linux execution: 83 tests passed with vision and MCP dependencies installed. Test metrics use controlled synthetic inputs; no webcam opened.
 
 First universal Windows run46798489155: 83 tests executed, 77 approved and6 platform-specific skips. Packaging stopped because optional SDK developer CLI imports Typer; the product does not use that CLI. Packaging filter corrected; no installer claimed from that failed run.
+
+Second universal Windows run46798976807: frozen executable imported vision/models and passed official MCP SDK stdio current/legacy and private API smoke. The real installer was built, but silent installation timed out; no successful installer delivery claimed. Silent PATH helper diagnostics and preflight added.
+
+Targeted security regression reproduced bearer forwarding across local HTTP redirects and reused restart keys; fixed by refusing redirects, rotating each daemon key and reading port+credential in one private snapshot. Three actual regression tests passed. Windows UNC paths are denied before config reads. Latest Linux suite: 87 executed, 86 approved and one Windows-only test skipped. Next Windows build verifies these changes and the installer fix.

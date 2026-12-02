@@ -48,7 +48,7 @@ La compatibilidad de CLI/MCP y la de cámara son distintas. El extra de visión 
 Para instalar globalmente con Python en Unix compatible, elegí explícitamente el alcance global y usá permisos del administrador:
 
 ```text
-sudo pipx install --global --python python3.12 "git+https://github.com/humorargentino00-cmyk/JPM-FatigueGuard.git"
+sudo pipx install --global --python python3.12 "jpm-fatigueguard[vision] @ git+https://github.com/humorargentino00-cmyk/JPM-FatigueGuard.git"
 sudo pipx ensurepath --global
 ```
 

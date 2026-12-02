@@ -6,6 +6,7 @@ on:
     paths: [".github/workflows/windows-build.yml", "build-request.txt"]
 permissions:
   contents: read
+  actions: write
 jobs:
   build:
     runs-on: windows-2022
@@ -19,6 +20,9 @@ jobs:
       - name: Install NSIS
         shell: pwsh
         run: choco install nsis --no-progress -y
+      - name: Reproduce installer PATH helper in 32-bit Windows PowerShell
+        shell: pwsh
+        run: ./scripts/test-path-helper.ps1
       - name: Build tested Windows application and installer
         shell: pwsh
         run: ./scripts/build-windows.ps1
@@ -27,6 +31,19 @@ jobs:
         run: |
           $bytes = (Get-Item dist/JPM-FatigueGuard-1.1.0-Setup.exe).Length + (Get-Item dist/SHA256.txt).Length
           if ($bytes -ge 400MB) { throw 'Artifact exceeds free-storage safety limit (400 MB).' }
+      - name: Keep only the new temporary installer artifact
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const artifacts = await github.paginate(github.rest.actions.listArtifactsForRepo, {
+              ...context.repo, per_page: 100
+            });
+            for (const artifact of artifacts) {
+              if (artifact.name === 'JPM-FatigueGuard-Windows-x64' &&
+                  artifact.workflow_run?.head_branch === 'main') {
+                await github.rest.actions.deleteArtifact({...context.repo, artifact_id: artifact.id});
+              }
+            }
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
@@ -40,4 +57,14 @@ jobs:
             dist/transports-smoke.json
             dist/installed-transports-smoke.json
           if-no-files-found: error
+          retention-days: 1
+      - name: Upload failure diagnostics without application binaries
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: JPM-FatigueGuard-Windows-build-diagnostics
+          path: |
+            dist/installer-logs/
+            dist/path-helper-validation/
+          if-no-files-found: warn
           retention-days: 1

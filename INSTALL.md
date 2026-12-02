@@ -48,7 +48,7 @@ Core CLI/MCP installation is separate from webcam support. The included vision s
 For machine-wide Python installation on supported Unix systems, use pipx's explicit global scope with the host's administrator privileges:
 
 ```text
-sudo pipx install --global --python python3.12 "git+https://github.com/humorargentino00-cmyk/JPM-FatigueGuard.git"
+sudo pipx install --global --python python3.12 "jpm-fatigueguard[vision] @ git+https://github.com/humorargentino00-cmyk/JPM-FatigueGuard.git"
 sudo pipx ensurepath --global
 ```
 

@@ -1,1 +1,1 @@
-Universal1.1 build2: exclude optional SDK developer CLI; retain SDK server/client stdio runtime.
+Universal1.1 build3: forbid local API redirects, rotate per-daemon credentials and publish atomic endpoint snapshot.

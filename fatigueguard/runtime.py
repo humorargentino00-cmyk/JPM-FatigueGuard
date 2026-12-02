@@ -42,10 +42,10 @@ def instance_lock(directory=None):
             else: fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
 
-def get_token(directory=None):
+def get_token(directory=None, *, rotate=False):
     directory = private_dir(directory)
     path = directory/'api-token.json'
-    if path.exists():
+    if path.exists() and not rotate:
         value = read_private(path)
         token = value.get('token') if isinstance(value, dict) else None
         if not isinstance(token, str) or len(token) < 40: raise ValueError('Invalid local API token')
@@ -55,11 +55,16 @@ def get_token(directory=None):
     return token
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ValueError('Redirects are forbidden for the local API')
+
+
 class LocalClient:
     def __init__(self, directory=None, timeout=5):
         self.directory = Path(directory) if directory else config_dir()
         self.timeout = timeout
-        self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
 
     def request(self, method, path, data=None):
         if not path.startswith('/v1/') or '?' in path: raise ValueError('Invalid local API path')
@@ -67,7 +72,8 @@ class LocalClient:
             endpoint = read_private(self.directory/'runtime.json')
             port = endpoint.get('port')
             if type(port) is not int or not 1 <= port <= 65535: raise ValueError('Invalid daemon port')
-            token = read_private(self.directory/'api-token.json')['token']
+            token = endpoint.get('token')
+            if not isinstance(token, str) or len(token) < 40: raise ValueError('Invalid private runtime credential')
             body = None if data is None else json.dumps(data, allow_nan=False).encode()
             request = urllib.request.Request(f'http://127.0.0.1:{port}'+path, data=body, method=method,
                 headers={'Authorization': 'Bearer '+token, 'Content-Type': 'application/json'})

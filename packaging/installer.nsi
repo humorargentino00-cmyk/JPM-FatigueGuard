@@ -16,6 +16,12 @@ Var ScopeUser
 Var ScopeAll
 Var PathScope
 
+!macro InstallStage TEXT
+  FileOpen $R8 "$INSTDIR\installer-progress.log" a
+  FileWrite $R8 "${TEXT}$\r$\n"
+  FileClose $R8
+!macroend
+
 !define REGKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\JPM-FatigueGuard"
 !define MUI_ABORTWARNING
 !insertmacro MUI_PAGE_WELCOME
@@ -35,7 +41,7 @@ Function ElevateGlobal
     ClearErrors
     ExecShell "runas" "$EXEPATH" '/ALLUSERS'
     ${If} ${Errors}
-      MessageBox MB_OK|MB_ICONEXCLAMATION "La instalación global requiere permisos de administrador."
+      MessageBox MB_OK|MB_ICONEXCLAMATION "La instalación global requiere permisos de administrador." /SD IDOK
       Abort
     ${EndIf}
     Quit
@@ -47,11 +53,11 @@ FunctionEnd
 
 Function .onInit
   ${IfNot} ${RunningX64}
-    MessageBox MB_OK|MB_ICONSTOP "Se requiere Windows 10/11 de 64 bits."
+    MessageBox MB_OK|MB_ICONSTOP "Se requiere Windows 10/11 de 64 bits." /SD IDOK
     Abort
   ${EndIf}
   ${IfNot} ${AtLeastWin10}
-    MessageBox MB_OK|MB_ICONSTOP "Se requiere Windows 10/11."
+    MessageBox MB_OK|MB_ICONSTOP "Se requiere Windows 10/11." /SD IDOK
     Abort
   ${EndIf}
   SetRegView 64
@@ -102,21 +108,32 @@ Section "Aplicación" SecApp
     ClearErrors
     Delete "$INSTDIR\JPM-FatigueGuard.exe"
     ${If} ${Errors}
-      MessageBox MB_OK|MB_ICONEXCLAMATION "Cerrá la interfaz anterior de JPM-FatigueGuard antes de actualizar."
+      MessageBox MB_OK|MB_ICONEXCLAMATION "Cerrá la interfaz anterior de JPM-FatigueGuard antes de actualizar." /SD IDOK
       Abort
     ${EndIf}
   ${EndIf}
   SetOutPath "$INSTDIR"
+  !insertmacro InstallStage "extract_begin"
   File /r "..\dist\JPM-FatigueGuard\*"
+  !insertmacro InstallStage "extract_end"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   StrCpy $PathScope "User"
   ${If} $GlobalInstall == "1"
     StrCpy $PathScope "Machine"
   ${EndIf}
-  ExecWait '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\_internal\scripts\manage-path.ps1" -Action Add -Directory "$INSTDIR" -Scope $PathScope' $0
+  !insertmacro InstallStage "path_helper_begin"
+  nsExec::ExecToStack /TIMEOUT=30000 '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NonInteractive -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\_internal\scripts\manage-path.ps1" -Action Add -Directory "$INSTDIR" -Scope $PathScope -LogPath "$INSTDIR\installer-path.log"'
+  Pop $0
+  Pop $1
+  FileOpen $R8 "$INSTDIR\installer-progress.log" a
+  FileWrite $R8 "path_helper_exit=$0$\r$\n$1$\r$\n"
+  FileClose $R8
   ${If} $0 != 0
-    MessageBox MB_OK|MB_ICONEXCLAMATION "La instalación no pudo actualizar PATH. Usá la ruta completa del ejecutable."
+    SetErrorLevel 1
+    MessageBox MB_OK|MB_ICONEXCLAMATION "La instalación no pudo actualizar PATH. Revisá installer-path.log e installer-progress.log." /SD IDOK
+    Abort
   ${EndIf}
+  !insertmacro InstallStage "registration_begin"
   CreateDirectory "$SMPROGRAMS\JPM-FatigueGuard"
   Delete "$SMPROGRAMS\JPM-FatigueGuard\JPM-FatigueGuard.lnk"
   DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "JPM-FatigueGuard"
@@ -129,6 +146,7 @@ Section "Aplicación" SecApp
   WriteRegStr SHCTX "${REGKEY}" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
   WriteRegDWORD SHCTX "${REGKEY}" "NoModify" 1
   WriteRegDWORD SHCTX "${REGKEY}" "NoRepair" 1
+  !insertmacro InstallStage "install_complete"
 SectionEnd
 
 Function un.onInit
@@ -143,7 +161,7 @@ Function un.onInit
       ClearErrors
       ExecShell "runas" "$EXEPATH"
       ${If} ${Errors}
-        MessageBox MB_OK|MB_ICONEXCLAMATION "La desinstalación global requiere permisos de administrador."
+        MessageBox MB_OK|MB_ICONEXCLAMATION "La desinstalación global requiere permisos de administrador." /SD IDOK
         Abort
       ${EndIf}
       Quit
@@ -154,9 +172,20 @@ Function un.onInit
 FunctionEnd
 
 Section "Uninstall"
+  !insertmacro InstallStage "uninstall_begin"
   ExecWait '"$INSTDIR\fatigueguard.exe" autostart disable' $0
   ExecWait '"$INSTDIR\fatigueguard.exe" daemon --stop' $0
-  ExecWait '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\_internal\scripts\manage-path.ps1" -Action Remove -Directory "$INSTDIR" -Scope $PathScope' $0
+  nsExec::ExecToStack /TIMEOUT=30000 '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NonInteractive -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\_internal\scripts\manage-path.ps1" -Action Remove -Directory "$INSTDIR" -Scope $PathScope'
+  Pop $0
+  Pop $1
+  FileOpen $R8 "$INSTDIR\installer-progress.log" a
+  FileWrite $R8 "uninstall_path_helper_exit=$0$\r$\n$1$\r$\n"
+  FileClose $R8
+  ${If} $0 != 0
+    SetErrorLevel 1
+    MessageBox MB_OK|MB_ICONEXCLAMATION "No se pudo quitar la entrada PATH. Los archivos se conservan para reintentar." /SD IDOK
+    Abort
+  ${EndIf}
   DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "JPM-FatigueGuard"
   RMDir /r "$SMPROGRAMS\JPM-FatigueGuard"
   DeleteRegKey SHCTX "${REGKEY}"

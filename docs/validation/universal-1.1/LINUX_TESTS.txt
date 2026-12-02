@@ -24,6 +24,9 @@ test_yawn_counted_once_until_mouth_closes (test_engine.EngineTests.test_yawn_cou
 test_yawns_and_nods_combined_escalate (test_engine.EngineTests.test_yawns_and_nods_combined_escalate) ... ok
 test_downward_tilt_positive_and_upward_negative (test_pose_dependencies.PoseIntegrationTests.test_downward_tilt_positive_and_upward_negative) ... ok
 test_neutral_pitch (test_pose_dependencies.PoseIntegrationTests.test_neutral_pitch) ... ok
+test_client_uses_atomic_endpoint_credential_snapshot (test_runtime_security.LocalTransportSecurityTests.test_client_uses_atomic_endpoint_credential_snapshot) ... ok
+test_new_daemon_rotates_credential_and_rejects_previous_instance (test_runtime_security.LocalTransportSecurityTests.test_new_daemon_rotates_credential_and_rejects_previous_instance) ... ok
+test_redirect_never_reaches_another_listener_or_forwards_bearer (test_runtime_security.LocalTransportSecurityTests.test_redirect_never_reaches_another_listener_or_forwards_bearer) ... ok
 test_api_cannot_grant_consent (test_security_review.APIBoundaryTests.test_api_cannot_grant_consent) ... ok
 test_binds_only_loopback (test_security_review.APIBoundaryTests.test_binds_only_loopback) ... ok
 test_browser_origin_rejected_even_with_secret (test_security_review.APIBoundaryTests.test_browser_origin_rejected_even_with_secret) ... ok
@@ -85,8 +88,9 @@ ok
 test_official_sdk_legacy_stdio (test_transports.TransportTests.test_official_sdk_legacy_stdio) ... Tool 'fatigueguard_start' failed: 'Error executing tool fatigueguard_start: Explicit local summary-sharing consent is required; no camera activation was requested.'
 Tool 'fatigueguard_start' failed: 'Error executing tool fatigueguard_start: Se requiere consentimiento local explícito para la cámara.'
 ok
+test_unc_is_rejected_before_directory_or_secret_read (test_windows_local_paths.WindowsLocalPathTests.test_unc_is_rejected_before_directory_or_secret_read) ... skipped 'Actual Windows UNC path semantics required'
 
 ----------------------------------------------------------------------
-Ran 83 tests in 9.462s
+Ran 87 tests in 11.172s
 
-OK
+OK (skipped=1)

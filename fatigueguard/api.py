@@ -17,13 +17,16 @@ class LocalAPIServer(ThreadingHTTPServer):
     def __init__(self, service, directory, port=0):
         self.service = service
         self.directory = private_dir(directory)
-        self.token = get_token(self.directory)
+        # The OS singleton lock surrounds construction in the daemon entry.
+        # Drop stale publication, then rotate credentials; port+token publish atomically.
+        (self.directory/'runtime.json').unlink(missing_ok=True)
+        self.token = get_token(self.directory, rotate=True)
         super().__init__(('127.0.0.1', port), Handler)
         self.stopping = threading.Event()
 
     def publish(self):
         import os
-        write_private(self.directory/'runtime.json', {'port': self.server_port, 'pid': os.getpid(), 'version': __version__})
+        write_private(self.directory/'runtime.json', {'port': self.server_port, 'pid': os.getpid(), 'version': __version__, 'token': self.token})
 
     def server_close(self):
         super().server_close()

@@ -45,3 +45,17 @@ Revisión posterior a la integración de errores esperados mediante `ToolError` 
 Estas pruebas cubren transporte SDK de punta a punta, con cámara explícitamente prohibida en la inyección de pruebas. No prueban ejecución dentro de Codex, Claude, VS Code, Copilot o Gemini ni validan webcam.
 
 La implementación actual también rechaza junctions Windows además de symlinks; cachea SID y protección DACL para evitar invocar `whoami` en cada fotograma. Esta revisión de código no reemplaza una ejecución Windows de esas ramas. La compatibilidad con aplicaciones comerciales permanece pendiente de evidencia de sus clientes reales.
+
+## Revisión dirigida del transporte local / targeted runtime review
+
+Se añadió `tests/test_runtime_security.py` para comprobar que un servicio en loopback nunca pueda redirigir al cliente a otro listener y que una nueva instancia invalide el bearer anterior. La prueba usa exclusivamente dos servidores loopback; no accede a Internet.
+
+La ejecución inicial anterior a la corrección confirmó el defecto: el cliente siguió redirecciones GET 301/302/303/307/308 y POST 301/302/303 a un segundo listener, reenviando Authorization en ocho peticiones. También confirmó reutilización del bearer entre instancias. Se solicitó rechazar toda redirección, rotar credencial por instancia y publicar puerto/credencial como una instantánea privada consistente para no asociar un puerto antiguo con un secreto nuevo durante el arranque. El resultado final de regresión debe registrarse después de aplicar esas correcciones.
+
+### Cierre de la regresión dirigida / targeted regression closed
+
+La corrección rechaza todas las redirecciones, rota el bearer por instancia y publica puerto/bearer juntos mediante escritura privada atómica. El cliente usa esa única instantánea, evitando combinar un puerto anterior con otra credencial. La prueba adicional modifica deliberadamente el archivo independiente de claves después de publicar el endpoint y comprueba que el cliente sigue autenticando con la instantánea correcta.
+
+Ejecución posterior real: `.../python -m unittest discover -s tests -p test_runtime_security.py -q`: **3 pruebas aprobadas, 2.010 s**. Incluye diez variantes de redirección (dos métodos y cinco códigos), rechazo del bearer de la instancia anterior y coherencia de la instantánea. Reejecución de `test_security_review.py`: **17 pruebas aprobadas, 4.055 s**. No se hicieron peticiones a Internet ni se activó cámara en estas pruebas.
+
+La implementación también rechaza directorios de configuración UNC/unidades de red en la creación de carpetas privadas Windows. Se comunicó que las lecturas privadas directas deben aplicar la misma prohibición antes de acceder a rutas, si se ofrece garantía estricta de configuración exclusivamente local para overrides personalizados. Los directorios predeterminados son locales; la rama de unidades Windows requiere evidencia de ejecución Windows.

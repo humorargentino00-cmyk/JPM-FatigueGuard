@@ -9,3 +9,5 @@
 - Security reports: open a GitHub issue with a minimal reproduction **without credentials, personal images or biometric measurements**. For a sensitive finding use GitHub private vulnerability reporting if the repository owner enables it; do not assume that feature is configured.
 
 La cámara y el envío de estado a una IA requieren permisos locales separados. Instalar nunca los concede. No se guardan ni transmiten imágenes, video, audio o historiales de eventos. La configuración sí incluye baselines numéricos de calibración; se conservan solo en el equipo. El token es privado, el servicio no se publica y la IA no recibe ese token. No compartas imágenes ni credenciales en reportes. La seguridad frente a otras aplicaciones del mismo usuario o administradores corresponde al sistema operativo.
+
+Local API clients reject all HTTP redirects and ignore proxy environment variables. Each daemon instance rotates its secret; port and credential are read from one atomic private runtime snapshot. Windows UNC/mapped remote configuration paths are refused before reads or directory creation.

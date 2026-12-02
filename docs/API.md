@@ -4,9 +4,9 @@ OpenAPI 3.1: [`fatigueguard/openapi.json`](../fatigueguard/openapi.json), also a
 
 ## English
 
-Start `fatigueguard daemon --background`. The listener is **127.0.0.1 only**, with an ephemeral port written to the private `runtime.json` under the per-user config directory. `api-token.json` holds a random bearer token. POSIX directory/file modes are 0700/0600; Windows uses a protected DACL for the current identity and LocalSystem. `FATIGUEGUARD_HOME` may choose a private local directory; symlinks and Windows junctions are rejected. Privileged administrators and code already running as the same user remain trusted OS principals.
+Start `fatigueguard daemon --background`. The listener is **127.0.0.1 only**, with an ephemeral port written to the private `runtime.json` under the per-user config directory. The same private runtime snapshot contains port and bearer token together, preventing restart-generation mixups. `api-token.json` holds the current key for local diagnostics; keys rotate at daemon restart. POSIX directory/file modes are 0700/0600; Windows uses a protected DACL for the current identity and LocalSystem. `FATIGUEGUARD_HOME` may choose a private local directory; symlinks and Windows junctions are rejected. Privileged administrators and code already running as the same user remain trusted OS principals.
 
-Every route requires `Authorization: Bearer <local token>`, the exact loopback Host, no Origin and no browser CORS. Requests use JSON with Content-Length, a 4096-byte maximum and a connection timeout. Do not expose or tunnel this service. It is a local integration API, not an Internet OAuth server. Never paste the token in an AI conversation or save it in a client configuration; the stdio bridge reads it locally.
+Every route requires `Authorization: Bearer <local token>`, the exact loopback Host, no Origin and no browser CORS. Requests use JSON with Content-Length, a 4096-byte maximum and a connection timeout. The local client rejects every HTTP redirect and ignores proxy environment variables. Do not expose or tunnel this service. It is a local integration API, not an Internet OAuth server. Never paste the token in an AI conversation or save it in a client configuration; the stdio bridge reads it locally.
 
 | Route | Method | Operation |
 |---|---|---|

@@ -98,7 +98,7 @@ try {
     Invoke-BoundedProcess $binary @('status')
     Invoke-BoundedProcess $binary @('configure', '--sensitivity', 'normal')
     $allowedSids = @($identity.User.Value, 'S-1-5-18')
-    foreach ($privatePath in @($isolatedHome, (Join-Path $isolatedHome 'api-token.json'), (Join-Path $isolatedHome 'service-settings.json'))) {
+    foreach ($privatePath in @($isolatedHome, (Join-Path $isolatedHome 'api-token.json'), (Join-Path $isolatedHome 'runtime.json'), (Join-Path $isolatedHome 'service-settings.json'))) {
         if (-not (Test-Path $privatePath)) { throw 'Expected private daemon file was not created.' }
         $acl = Get-Acl -LiteralPath $privatePath
         if (-not $acl.AreAccessRulesProtected) { throw 'Private daemon DACL still inherits parent access.' }
@@ -110,7 +110,7 @@ try {
         }
         if (@($seen | Select-Object -Unique).Count -ne 2) { throw 'Private DACL must allow only current user and LocalSystem.' }
     }
-    $summary.private_acl = @{ protected = $true; only_current_user_and_system = $true; files_checked = 2; independent_login_tested = $false }
+    $summary.private_acl = @{ protected = $true; only_current_user_and_system = $true; files_checked = 3; independent_login_tested = $false }
     Add-Check 'windows_private_directory_token_and_config_dacl_composition'
     Invoke-BoundedProcess $binary @('daemon', '--stop')
     # A directory junction must be rejected before any runtime/token is written.

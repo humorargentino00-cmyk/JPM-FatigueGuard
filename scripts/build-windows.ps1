@@ -3,6 +3,17 @@ $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 if (-not $IsWindows -and $env:OS -ne 'Windows_NT') { throw 'Se requiere Windows x64.' }
 function Check-Native { if ($LASTEXITCODE -ne 0) { throw "Falló el comando anterior: $LASTEXITCODE" } }
+function Save-InstallerDiagnostics([string]$Directory) {
+    $target = Join-Path $PWD 'dist/installer-logs'
+    [IO.Directory]::CreateDirectory($target) | Out-Null
+    foreach ($name in @('installer-progress.log', 'installer-path.log')) {
+        $source = Join-Path $Directory $name
+        if (Test-Path $source) {
+            Copy-Item $source (Join-Path $target $name) -Force
+            Get-Content $source | Write-Output
+        } else { Write-Output "Installer diagnostic not created yet: $name" }
+    }
+}
 python -m pip install --require-hashes --only-binary=:all: --requirement requirements-windows.lock
 Check-Native
 python -m pip install 'pyinstaller==6.11.1'
@@ -43,7 +54,12 @@ $setup = Join-Path $PWD 'dist/JPM-FatigueGuard-1.1.0-Setup.exe'
 $testInstall = Join-Path $env:TEMP ('FGSmoke-' + [guid]::NewGuid().ToString('N'))
 $pathBefore = [Environment]::GetEnvironmentVariable('Path', 'User')
 $install = Start-Process -FilePath $setup -ArgumentList ('/S /D=' + $testInstall) -PassThru
-if (-not $install.WaitForExit(120000)) { $install.Kill(); throw 'La instalación silenciosa excedió 120 segundos.' }
+if (-not $install.WaitForExit(120000)) {
+    Save-InstallerDiagnostics $testInstall
+    & taskkill.exe /PID $install.Id /T /F | Out-Null
+    throw 'La instalación silenciosa excedió 120 segundos; revisar etapas y stderr del auxiliar en installer-logs.'
+}
+Save-InstallerDiagnostics $testInstall
 if ($install.ExitCode -ne 0) { throw "Falló la instalación por usuario: $($install.ExitCode)" }
 $pathInstalled = [Environment]::GetEnvironmentVariable('Path', 'User')
 if (-not ($pathInstalled.Split(';') -icontains $testInstall)) { throw 'El instalador no agregó el comando al PATH por usuario.' }
