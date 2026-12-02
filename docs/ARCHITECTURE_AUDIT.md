@@ -59,3 +59,7 @@ La corrección rechaza todas las redirecciones, rota el bearer por instancia y p
 Ejecución posterior real: `.../python -m unittest discover -s tests -p test_runtime_security.py -q`: **3 pruebas aprobadas, 2.010 s**. Incluye diez variantes de redirección (dos métodos y cinco códigos), rechazo del bearer de la instancia anterior y coherencia de la instantánea. Reejecución de `test_security_review.py`: **17 pruebas aprobadas, 4.055 s**. No se hicieron peticiones a Internet ni se activó cámara en estas pruebas.
 
 La implementación también rechaza directorios de configuración UNC/unidades de red en la creación de carpetas privadas Windows. Se comunicó que las lecturas privadas directas deben aplicar la misma prohibición antes de acceder a rutas, si se ofrece garantía estricta de configuración exclusivamente local para overrides personalizados. Los directorios predeterminados son locales; la rama de unidades Windows requiere evidencia de ejecución Windows.
+
+## Final actual Windows verification
+
+Run46801167938 passed87 tests(81approved,6platform skips), frozenandinstalled officialSDK stdio+privateAPI, per-user install/removal and PATHpreflight. Run46802169001 passed actualall-users installation/removal, protectedWindows DACLcomposition, realjunctionfailclosed and same frozen/MCP checks. All originalJSONreports committed. Webcam/vendor model-host sessions remain untested.

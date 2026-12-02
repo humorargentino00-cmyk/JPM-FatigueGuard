@@ -1,0 +1,8 @@
+{
+  "silent_install": true,
+  "installed_binary_smoke": true,
+  "webcam_tested": false,
+  "uninstall": true,
+  "scope": "current-user",
+  "passed": true
+}

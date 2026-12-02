@@ -25,3 +25,7 @@ El entorno inspeccionado el 1 de diciembre de 2026 es Linux x86_64, Python 3.12.
 ## Evidencia histórica de la versión 1.0
 
 La compilación Windows 46735222727 terminó correctamente y generó el instalador real. Los ensayos de arranque congelado e instalado y la instalación/desinstalación por usuario pasaron en Windows Server 2022. Ver STATUS.md y validation/windows-20261201/. Estos resultados corresponden a la arquitectura gráfica 1.0; no validan automáticamente la CLI/daemon/MCP 1.1. La nueva compilación debe superar sus pruebas propias. La prueba física de Windows 10/11 sigue pendiente.
+
+## Universal1.1 actual result
+
+Build46801167938 and global verification46802169001 succeeded for source da6f9cec2179787a8c09dfb383915e79a28d6328. See STATUS.md and validation/universal-1.1/windows/. The new1.1 executable is CLI/MCP-first with cameraoff; historical1.0 GUI results do not substitute this evidence.

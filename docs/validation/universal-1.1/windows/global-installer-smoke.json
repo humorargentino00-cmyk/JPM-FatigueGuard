@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "validation": "passed-on-elevated-windows-server-runner",
+  "operating_system": "Microsoft Windows NT 10.0.20348.0",
+  "source_run_id": "46801167938",
+  "source_sha": "da6f9cec2179787a8c09dfb383915e79a28d6328",
+  "administrator": true,
+  "scope": "all-users",
+  "checks": [
+    {
+      "passed": true,
+      "name": "elevated_clean_disposable_host"
+    },
+    {
+      "passed": true,
+      "name": "downloaded_installer_sha256"
+    },
+    {
+      "passed": true,
+      "name": "real_all_users_install_hklm_programfiles_and_machine_path"
+    },
+    {
+      "passed": true,
+      "name": "global_frozen_cli_models_and_legal_resources"
+    },
+    {
+      "passed": true,
+      "name": "windows_private_directory_token_and_config_dacl_composition"
+    },
+    {
+      "passed": true,
+      "name": "windows_real_junction_configuration_fails_closed"
+    },
+    {
+      "passed": true,
+      "name": "global_cli_private_api_official_mcp_default_camera_denied"
+    },
+    {
+      "passed": true,
+      "name": "global_uninstall_registration_files_and_machine_path_restored"
+    }
+  ],
+  "webcam_tested": false,
+  "interactive_uac_tested": false,
+  "independent_second_user_tested": false,
+  "windows_10_11_physical_tested": false,
+  "limitation": "Disposable Windows Server runner; elevated token only. This does not validate interactive UAC, a second user account, webcam or Windows 10/11 hardware.",
+  "installer_sha256": "acf7c84e64d485e0d9e5b23870e51c47405d13c54fae3e7cb529f16ecb280be2",
+  "private_acl": {
+    "files_checked": 3,
+    "only_current_user_and_system": true,
+    "protected": true,
+    "independent_login_tested": false
+  },
+  "cleanup_files_absent": true,
+  "cleanup_hklm_absent": true,
+  "cleanup_machine_path_restored": true
+}

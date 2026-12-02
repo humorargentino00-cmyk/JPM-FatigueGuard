@@ -1,0 +1,204 @@
+name: Publish verified Windows release candidate
+on:
+  workflow_dispatch:
+    inputs:
+      global_run_id:
+        description: Successful trusted main global verification run ID
+        required: true
+        type: string
+  push:
+    branches: [main]
+    paths: ["release-request.json"]
+  workflow_run:
+    workflows: ["Windows all-users installer test"]
+    types: [completed]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: fatigueguard-v1-1-0-rc-1
+  cancel-in-progress: false
+jobs:
+  publish-existing-installer:
+    if: >-
+      github.event_name == 'push' || github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Verify trusted global validation run
+        id: global
+        uses: actions/github-script@v7
+        with:
+          script: |
+            let id = context.payload.workflow_run?.id || context.payload.inputs?.global_run_id;
+            if (!id && context.eventName === 'push') {
+              const {data: file} = await github.rest.repos.getContent({
+                ...context.repo, path: 'release-request.json', ref: context.sha
+              });
+              id = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8')).global_run_id;
+            }
+            if (!/^\d+$/.test(String(id))) throw new Error('Invalid global validation run ID');
+            id = Number(id);
+            const {data: run} = await github.rest.actions.getWorkflowRun({...context.repo, run_id: id});
+            const {data: workflow} = await github.rest.actions.getWorkflow({...context.repo, workflow_id: run.workflow_id});
+            const expectedRepo = `${context.repo.owner}/${context.repo.repo}`;
+            if (run.status !== 'completed' || run.conclusion !== 'success' ||
+                run.head_branch !== 'main' || run.head_repository?.full_name !== expectedRepo ||
+                workflow.path !== '.github/workflows/windows-global-test.yml' ||
+                !['workflow_run', 'workflow_dispatch'].includes(run.event)) {
+              throw new Error('Untrusted or unsuccessful global validation run');
+            }
+            core.setOutput('run_id', String(id));
+      - name: Download small global validation reports
+        uses: actions/download-artifact@v4
+        with:
+          name: JPM-FatigueGuard-global-validation
+          path: global-validation
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.global.outputs.run_id }}
+      - name: Verify underlying source build and exact commit
+        id: build
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('global-validation/global-installer-smoke.json', 'utf8').replace(/^\uFEFF/, ''));
+            if (report.passed !== true || !/^\d+$/.test(String(report.source_run_id)) ||
+                !/^[a-f0-9]{40}$/.test(report.source_sha)) {
+              throw new Error('Missing successful global installer provenance');
+            }
+            const {data: run} = await github.rest.actions.getWorkflowRun({...context.repo, run_id: Number(report.source_run_id)});
+            const {data: workflow} = await github.rest.actions.getWorkflow({...context.repo, workflow_id: run.workflow_id});
+            const expectedRepo = `${context.repo.owner}/${context.repo.repo}`;
+            if (run.status !== 'completed' || run.conclusion !== 'success' ||
+                run.head_branch !== 'main' || run.head_repository?.full_name !== expectedRepo ||
+                workflow.path !== '.github/workflows/windows-build.yml' ||
+                !['push', 'workflow_dispatch'].includes(run.event) || run.head_sha !== report.source_sha) {
+              throw new Error('Underlying installer build does not match trusted main source SHA');
+            }
+            core.setOutput('run_id', String(run.id));
+            core.setOutput('sha', run.head_sha);
+      - name: Download the already built installer and evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: JPM-FatigueGuard-Windows-x64
+          path: installer-artifact
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.build.outputs.run_id }}
+      - name: Verify bytes and create immutable prerelease
+        uses: actions/github-script@v7
+        env:
+          VERIFIED_SOURCE_SHA: ${{ steps.build.outputs.sha }}
+          VERIFIED_BUILD_RUN: ${{ steps.build.outputs.run_id }}
+          VERIFIED_GLOBAL_RUN: ${{ steps.global.outputs.run_id }}
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const crypto = require('crypto');
+            const tag = 'v1.1.0-rc.1';
+            const sha = process.env.VERIFIED_SOURCE_SHA;
+            const candidateFiles = [
+              'installer-artifact/JPM-FatigueGuard-1.1.0-Setup.exe',
+              'installer-artifact/SHA256.txt',
+              'installer-artifact/frozen-smoke.json',
+              'installer-artifact/installed-smoke.json',
+              'installer-artifact/installer-smoke.json',
+              'installer-artifact/transports-smoke.json',
+              'installer-artifact/installed-transports-smoke.json',
+              'global-validation/global-installer-smoke.json',
+              'global-validation/global-frozen-smoke.json',
+              'global-validation/global-transports-smoke.json'
+            ];
+            for (const file of candidateFiles) {
+              if (!fs.statSync(file).isFile()) throw new Error(`Missing asset ${file}`);
+              if (file.endsWith('.json')) {
+                const report = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+                if (report.passed !== true) throw new Error(`Unsuccessful report ${file}`);
+              }
+            }
+            const digest = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+            const hashText = fs.readFileSync(candidateFiles[1], 'utf8').replace(/^\uFEFF/, '');
+            const expected = hashText.match(/^\s*Hash\s*:\s*([a-f0-9]{64})\s*$/im)?.[1].toLowerCase();
+            const installerHash = digest(candidateFiles[0]);
+            const globalReport = JSON.parse(fs.readFileSync('global-validation/global-installer-smoke.json', 'utf8').replace(/^\uFEFF/, ''));
+            if (!expected || expected !== installerHash || globalReport.installer_sha256 !== installerHash) {
+              throw new Error('Installer SHA256 does not match build and global validation evidence');
+            }
+            if (candidateFiles.reduce((size, file) => size + fs.statSync(file).size, 0) >= 400 * 1024 * 1024) {
+              throw new Error('Release assets exceed the 400 MiB safeguard');
+            }
+            async function tagCommit() {
+              let ref;
+              try { ({data: ref} = await github.rest.git.getRef({...context.repo, ref: `tags/${tag}`})); }
+              catch (error) { if (error.status === 404) return null; throw error; }
+              let object = ref.object;
+              for (let depth = 0; object.type === 'tag' && depth < 5; depth++) {
+                const {data: annotated} = await github.rest.git.getTag({...context.repo, tag_sha: object.sha});
+                object = annotated.object;
+              }
+              if (object.type !== 'commit') throw new Error('Candidate tag does not resolve to a commit');
+              return object.sha;
+            }
+            let existing = null;
+            try { ({data: existing} = await github.rest.repos.getReleaseByTag({...context.repo, tag})); }
+            catch (error) { if (error.status !== 404) throw error; }
+            const target = await tagCommit();
+            if (existing || target) {
+              if (!existing || target !== sha || !existing.prerelease || existing.draft) {
+                throw new Error('Candidate tag/release already exists and does not match this verified source; no changes made');
+              }
+              for (const file of candidateFiles) {
+                const asset = existing.assets.find(item => item.name === path.basename(file));
+                if (!asset || asset.digest !== `sha256:${digest(file)}`) {
+                  throw new Error(`Existing release asset missing or digest differs: ${path.basename(file)}; no changes made`);
+                }
+              }
+              core.notice(`Identical candidate already published: ${existing.html_url}`);
+              await core.summary.addLink('Existing verified prerelease', existing.html_url).write();
+              return;
+            }
+            const base = `https://github.com/${context.repo.owner}/${context.repo.repo}`;
+            const body = [
+              'Experimental release candidate — not a stable production release. / Candidato experimental; no es una versión estable de producción.',
+              '',
+              `Verified source commit / Commit verificado: ${sha}`,
+              `Installer SHA256: ${installerHash}`,
+              `Build evidence / Compilación: ${base}/actions/runs/${process.env.VERIFIED_BUILD_RUN}`,
+              `All-users evidence / Instalación global: ${base}/actions/runs/${process.env.VERIFIED_GLOBAL_RUN}`,
+              '',
+              'Automated checks: frozen Windows executable/models/notices, private local API, official MCP SDK auto and legacy modes, per-user and all-users installation/removal, persistent PATH, Windows private DACLs and junction refusal.',
+              'Pruebas automatizadas: ejecutable/modelos/avisos Windows, API local privada, SDK MCP oficial en modos auto y legacy, instalación/desinstalación por usuario y global, PATH persistente, DACL privadas y rechazo de junctions.',
+              '',
+              'Not validated: physical webcam and detection accuracy, interactive UAC, an independent second account, Windows 10/11 hardware, or actual vendor assistant hosts. CI uses Windows Server 2022. No camera was enabled in these automated checks.',
+              'Pendiente: webcam física y precisión, UAC interactivo, una segunda cuenta independiente, hardware Windows 10/11 y clientes de IA reales de cada proveedor. CI usa Windows Server 2022. Las pruebas automatizadas no habilitaron la cámara.',
+              '',
+              'Installation is local and the camera is off by default. Camera access and sharing status require separate explicit local consent. / Instalación local con cámara desactivada por defecto. Cámara y compartir estado requieren consentimientos locales separados.',
+              '',
+              'Unsigned Windows installer. Verify SHA256 before installing. / Instalador Windows sin firma. Comprobá el SHA256 antes de instalar.'
+            ].join('\n');
+            const {data: release} = await github.rest.repos.createRelease({
+              ...context.repo, tag_name: tag, target_commitish: sha,
+              name: 'JPM-FatigueGuard 1.1.0-rc.1 — experimental / experimental',
+              body, prerelease: true, draft: true, make_latest: 'false'
+            });
+            // Publish only after every required asset was uploaded. Failed uploads leave
+            // a draft for review; retries never overwrite it or mutate an existing tag.
+            for (const file of candidateFiles) {
+              await github.rest.repos.uploadReleaseAsset({
+                ...context.repo, release_id: release.id,
+                name: path.basename(file), data: fs.readFileSync(file),
+                headers: {'content-type': file.endsWith('.json') ? 'application/json' : 'application/octet-stream'}
+              });
+            }
+            const {data: published} = await github.rest.repos.updateRelease({
+              ...context.repo, release_id: release.id, draft: false, prerelease: true, make_latest: 'false'
+            });
+            core.notice(`Published verified candidate: ${published.html_url}`);
+            await core.summary.addLink('Verified prerelease', published.html_url).write();
