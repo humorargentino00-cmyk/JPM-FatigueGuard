@@ -60,6 +60,12 @@ try {
     if ((Test-Path $registry) -or (Test-Path $userRegistry) -or (Test-Path $expectedDirectory)) {
         throw 'Pre-existing product detected; refusing to modify this machine.'
     }
+    $oldStartup = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'JPM-FatigueGuard' -ErrorAction SilentlyContinue
+    $commonShortcut = Join-Path ([Environment]::GetFolderPath('CommonPrograms')) 'JPM-FatigueGuard'
+    $machinePathBefore = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+    if ($oldStartup -or (Test-Path $commonShortcut) -or ($machinePathBefore.Split(';') -icontains $expectedDirectory)) {
+        throw 'Pre-existing startup, shortcut or PATH entry detected; refusing to overwrite it.'
+    }
     Add-Check 'elevated_clean_disposable_host'
     $setupFiles = @(Get-ChildItem $artifact -Filter 'JPM-FatigueGuard-*-Setup.exe' -File)
     if ($setupFiles.Count -ne 1) { throw 'Expected exactly one real product installer artifact.' }
@@ -71,7 +77,6 @@ try {
     if ($actualHash -ine $match.Groups[1].Value) { throw 'Installer artifact SHA256 mismatch.' }
     $summary.installer_sha256 = $actualHash.ToLowerInvariant()
     Add-Check 'downloaded_installer_sha256'
-    $machinePathBefore = [Environment]::GetEnvironmentVariable('Path', 'Machine')
     $env:FATIGUEGUARD_HOME = $isolatedHome
     $installAttempted = $true
     Invoke-BoundedProcess $setup @('/ALLUSERS', '/S')
