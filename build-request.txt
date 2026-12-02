@@ -1,1 +1,1 @@
-Universal architecture1.1: shared core/daemon, official MCP2, local API, consent and headless installer verification.
+Universal1.1 build2: exclude optional SDK developer CLI; retain SDK server/client stdio runtime.

@@ -11,3 +11,5 @@ Camera physical detection, real native alerts, startup at login, actual Claude/G
 El candidato1.1 reutiliza el motor existente en el mismo repositorio. Las pruebas reales de SDK/API/CLI se distinguen de una aplicación comercial y de la webcam. La evidencia Windows v1 no se usa para dar por validada esta arquitectura.
 
 Full Linux execution: 83 tests passed with vision and MCP dependencies installed. Test metrics use controlled synthetic inputs; no webcam opened.
+
+First universal Windows run46798489155: 83 tests executed, 77 approved and6 platform-specific skips. Packaging stopped because optional SDK developer CLI imports Typer; the product does not use that CLI. Packaging filter corrected; no installer claimed from that failed run.

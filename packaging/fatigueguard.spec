@@ -5,7 +5,10 @@ from PyInstaller.utils.hooks import collect_all, collect_data_files
 root = Path(SPECPATH).parent
 mp_data, mp_bins, mp_hidden = collect_all('mediapipe')
 tray_data, tray_bins, tray_hidden = collect_all('pystray')
-mcp_data, mcp_bins, mcp_hidden = collect_all('mcp')
+# SDK developer CLI is an optional extra that exits at import without Typer.
+# The product exposes its own CLI and only uses the SDK server/client runtime.
+mcp_data, mcp_bins, mcp_hidden = collect_all('mcp',
+    filter_submodules=lambda name: not name.startswith('mcp.cli') and name != 'mcp.__main__')
 a = Analysis(
     [str(root / 'scripts' / 'entry.py')],
     pathex=[str(root)],
@@ -16,7 +19,7 @@ a = Analysis(
                                (str(root / 'build' / 'legal'), 'legal'),
                                (str(root / 'scripts' / 'manage-path.ps1'), 'scripts')],
     hiddenimports=mp_hidden + tray_hidden + mcp_hidden,
-    hookspath=[], runtime_hooks=[], excludes=['pytest', 'IPython'],
+    hookspath=[], runtime_hooks=[], excludes=['pytest', 'IPython', 'mcp.cli', 'mcp.__main__'],
     noarchive=False,
 )
 # Webcam capture uses the native Windows backends. Do not ship the unused
