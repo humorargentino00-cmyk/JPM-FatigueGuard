@@ -17,3 +17,5 @@ First universal Windows run46798489155: 83 tests executed, 77 approved and6 plat
 Second universal Windows run46798976807: frozen executable imported vision/models and passed official MCP SDK stdio current/legacy and private API smoke. The real installer was built, but silent installation timed out; no successful installer delivery claimed. Silent PATH helper diagnostics and preflight added.
 
 Targeted security regression reproduced bearer forwarding across local HTTP redirects and reused restart keys; fixed by refusing redirects, rotating each daemon key and reading port+credential in one private snapshot. Three actual regression tests passed. Windows UNC paths are denied before config reads. Latest Linux suite: 87 executed, 86 approved and one Windows-only test skipped. Next Windows build verifies these changes and the installer fix.
+
+Windows preflight run46800888381 identified the silent-install root cause: an unmatched PowerShell if-block brace in PATH helper. Rewritten as a clear multiline block; all PowerShell scripts are now parsed before preflight/compilation. No timeout result is counted as an approved installation.

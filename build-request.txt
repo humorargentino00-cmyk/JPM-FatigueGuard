@@ -1,1 +1,1 @@
-Universal1.1 build3: forbid local API redirects, rotate per-daemon credentials and publish atomic endpoint snapshot.
+Universal1.1 build4: correct PATH helper syntax; parse every PowerShell script before frozen compilation.

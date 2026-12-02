@@ -19,7 +19,10 @@ $keyPath = if ($Scope -eq 'Machine') { 'SYSTEM\CurrentControlSet\Control\Session
 $key = $root.CreateSubKey($keyPath)
 try {
     $raw = [string]$key.GetValue('Path', '', [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
-    $parts = @(if ($raw -ne '') { $raw.Split(';') | Where-Object { $_.TrimEnd('\') -ine $Directory.TrimEnd('\') })
+    $parts = @()
+    if ($raw -ne '') {
+        $parts = @($raw.Split(';') | Where-Object { $_.TrimEnd('\') -ine $Directory.TrimEnd('\') })
+    }
     if ($Action -eq 'Add') { $parts += $Directory }
     $key.SetValue('Path', ($parts -join ';'), [Microsoft.Win32.RegistryValueKind]::ExpandString)
 } finally { $key.Dispose() }
