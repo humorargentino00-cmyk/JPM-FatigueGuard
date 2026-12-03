@@ -1,6 +1,6 @@
-## RC2 work in progress / En preparación
+## RC2 candidate / Candidata experimental
 
-See [continuity](CONTINUITY-RC2.md) and GitHub issue #1. Repeated-alert and recovery regressions are automated; tray, webcam and notifications require physical Lenovo validation. This is not stable.
+Code PRs #2 and #4 are merged. Exact-main build [47126331007](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/actions/runs/47126331007) passed:124 Windows tests,118 pass and6 platform skips; frozen/windowless launchers, current-user install/update/removal and SDK/API checks passed. Global validation [47128219517](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/actions/runs/47128219517) and RC2 publication are in progress. Physical acceptance remains open in issue #1. See [continuity](CONTINUITY-RC2.md). Repeated-alert and recovery regressions are automated; tray, webcam and notifications require physical Lenovo validation. This is not stable.
 
 # JPM-FatigueGuard universal 1.1 — verified candidate
 

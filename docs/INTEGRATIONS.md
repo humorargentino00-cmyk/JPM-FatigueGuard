@@ -1,6 +1,6 @@
 # AI integrations / Integraciones con IA
 
-**Research checked / Fuentes verificadas: 2026-12-02.** This document describes configuration targets and upstream capabilities. It does not certify a live connection to any named vendor. Product versions, account features and administrator policies can change. / Este documento describe destinos de configuración y capacidades documentadas; no certifica conexiones reales con proveedores.
+**Research checked / Fuentes verificadas: 2026-12-03.** This document describes configuration targets and upstream capabilities. It does not certify a live connection to any named vendor. Product versions, account features and administrator policies can change. / Este documento describe destinos de configuración y capacidades documentadas; no certifica conexiones reales con proveedores.
 
 ## Local architecture / Arquitectura local
 
@@ -23,13 +23,14 @@ FatigueGuard needs no AI account, subscription or inference API to detect signal
 | ChatGPT web/mobile and custom GPTs | Hosted plugins/remote tools or actions, depending on surface | No direct adapter in this local-only release / Sin adaptador directo | Local Codex config is not read by ChatGPT web; GPT name/model alone is not an MCP host. |
 | Gemini CLI local | stdio in `~/.gemini/settings.json` or project `.gemini/settings.json` | Experimental configuration target; live vendor test pending | Keep confirmations enabled; local runtime required. |
 | Gemini Apps web/mobile | Custom app MCP URL in supported accounts/regions | No direct adapter in this local-only release | Current Google documentation limits custom apps to US adults, personal accounts, English and History on; a web URL is not local stdio. |
+| Microsoft 365 Copilot (work account) | Organization-approved agents/plugins; Microsoft app schema includes local MCP identifiers | Pending; no validated/installable Microsoft 365 package is provided | Tenant policy, licenses and actual host support must be confirmed. No paid backend or public tunnel is introduced. |
 | GitHub Copilot local CLI | stdio via `~/.copilot/mcp-config.json` or workspace `.mcp.json` | Experimental configuration target; live vendor test pending | Runtime and account policy must allow MCP. |
 | GitHub Copilot in local VS Code | Native Copilot global/workspace config; legacy editor config also exists | Experimental configuration target; live vendor test pending | Use native `mcpServers` schema for new setup; do not confuse editor `servers` schema. |
 | GitHub.com Copilot chat, cloud agent, code review | Distinct cloud surfaces and repository MCP configuration | No bridge to the local webcam in this release | “Local server” in a cloud agent runs in its cloud environment. Ordinary web chat is separate from repository MCP settings. |
 
 ## Configure locally / Configuración local
 
-Install FatigueGuard with its core MCP dependencies (included by default); add the vision extra or use the full Windows distribution for webcam detection. Start its background daemon using the release's CLI instructions; enable status sharing through the local CLI only after reviewing the fields. MCP tools cannot grant camera or sharing consent. The following examples configure **only the shim**. They do not start/configure the camera or overwrite existing client files. `fatigueguard` must resolve in that host's PATH; use its absolute installed executable path when needed. The project generator `fatigueguard integration <client>` prints configuration for review without writing client configuration; supported names are `claude-code`, `claude-desktop`, `codex`, `gemini-cli`, `copilot-cli`, and `vscode`. Use generated absolute executable paths in installed environments. / Fusionar entradas conservando el archivo existente; no reemplazarlo entero.
+Install FatigueGuard with its core MCP dependencies (included by default); add the vision extra or use the full Windows distribution for webcam detection. Open the Windows tray launcher (or the advanced CLI); enable coarse status sharing through an explicit local tray dialog/CLI confirmation only after reviewing the fields. MCP tools cannot grant camera or sharing consent. The following examples configure **only the shim**. They do not start/configure the camera or overwrite existing client files. `fatigueguard` must resolve in that host's PATH; use its absolute installed executable path when needed. The project generator `fatigueguard integration <client>` prints configuration for review without writing client configuration; supported names are `claude-code`, `claude-desktop`, `codex`, `gemini-cli`, `copilot-cli`, and `vscode`. Use generated absolute executable paths in installed environments. / Fusionar entradas conservando el archivo existente; no reemplazarlo entero.
 
 ### Claude Code
 
@@ -160,3 +161,15 @@ The official Python SDK2.3.0 client actually connected over subprocess stdio in 
 Codex CLI0.172.0-alpha.2 accepted the generated stdio configuration via temporary `-c` overrides and `codex mcp list --json`. Only that configuration parser was tested; no model session or Codex tool invocation was run. Claude, Gemini, Copilot and ChatGPT host end-to-end integration remain pending/experimental.
 
 El cliente oficial del SDK se conectó realmente por stdio en ambas generaciones del protocolo y verificó herramientas, permisos y API. La CLI instalada también pasó una prueba como proceso separado sin cámara. Codex aceptó la configuración con overrides temporales: no se ejecutó una sesión con modelo ni una llamada desde Codex. Los demás clientes no se simularon.
+
+## Microsoft 365 distinction / Distinción Microsoft 365
+
+Microsoft 365 Copilot is not GitHub Copilot. Work-account custom app/agent upload depends on the organization enabling it. Microsoft's app schema contains `localMcpServer`, but a schema entry alone does not prove that a particular corporate Copilot host can reach this desktop daemon. The documented remote plugin route requires a reachable remote MCP server; FatigueGuard does not expose or tunnel its private loopback API. Actual tenant/host validation and any security approval remain pending. No license purchase or paid usage is authorized by this project. Core monitoring and local alerts work independently of Microsoft 365.
+
+Microsoft 365 Copilot no es GitHub Copilot. La organización controla la carga de agentes y aplicaciones. La existencia de `localMcpServer` en el esquema no certifica acceso al motor de esta PC desde tu Copilot corporativo. La vía remota documentada no se sustituye por un túnel. La validación de cuenta, cliente y permisos sigue pendiente; no se compra una licencia ni se activa consumo pago. El monitoreo local no depende de esa integración.
+
+Official references checked December 3,2026:
+- https://learn.microsoft.com/microsoft-365/copilot/agent-essentials/agent-policies/agent-sideload
+- https://learn.microsoft.com/en-us/microsoft-365/extensibility/schema/root-agent-connectors-tool-source?view=m365-app-1.30
+- https://learn.microsoft.com/en-us/plugins/build-reuse-mcp-servers
+- https://learn.microsoft.com/en-us/plugins/prerequisites
