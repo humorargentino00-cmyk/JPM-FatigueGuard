@@ -2,7 +2,7 @@ name: Public presentation on GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'discovery/**', 'llms.txt', '.github/workflows/public-site.yml']
+    paths: ['site/**', 'discovery/**', 'llms.txt', 'README*', 'INSTALL*', 'AGENTS.md', 'SECURITY.md', 'LICENSE', 'docs/**', 'fatigueguard/openapi.json', '.github/workflows/public-site.yml']
   workflow_dispatch:
 permissions:
   contents: read

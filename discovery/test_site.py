@@ -39,4 +39,25 @@ class PublicSiteTests(unittest.TestCase):
             self.assertFalse(json.loads((out/'project.json').read_text())['release']['stable'])
             self.assertFalse(json.loads((out/'project.json').read_text())['release']['winget_published'])
 
+class AnonymousContentTests(unittest.TestCase):
+    def setUp(self):
+        self.project=json.loads((ROOT/'discovery/project.json').read_text())
+    def test_http200_interstitial_is_not_a_document_pass(self):
+        from audit_public_access import validate_document
+        for name in ('repository_html','readme','assistant_guide','llms','release_html','pages:project.json','pages:sitemap.xml'):
+            with self.subTest(name=name):
+                result={'passed':True,'status':200,'final_url':self.project['repository']}
+                validate_document(name,result,b'<html>Please sign in</html>',self.project)
+                self.assertFalse(result['passed'])
+    def test_actual_readme_passes_expected_content(self):
+        from audit_public_access import validate_document
+        result={'passed':True,'status':200}
+        validate_document('readme',result,(ROOT/'README.md').read_bytes(),self.project)
+        self.assertTrue(result['passed'])
+    def test_wrong_project_json_is_rejected(self):
+        from audit_public_access import validate_document
+        result={'passed':True,'status':200}
+        validate_document('pages:project.json',result,b'{"name":"another-project","release":{}}',self.project)
+        self.assertFalse(result['passed'])
+
 if __name__=='__main__':unittest.main()

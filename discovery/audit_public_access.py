@@ -66,6 +66,48 @@ def fetch(url, binary=False):
     result['elapsed_seconds'] = round(time.monotonic()-started, 3)
     return result, bytes(body)
 
+def validate_document(name, result, body, project):
+    """Reject login/interstitial/wrong bodies even when the server returns200."""
+    if not result.get('passed'): return
+    text=body.decode('utf-8-sig',errors='replace')
+    release=project['release']; repo=project['repository']
+    try:
+        if name == 'repository_html':
+            ok=all(marker in text for marker in ('JPM-FatigueGuard','Normal Windows use')) and result.get('final_url','').rstrip('/')==repo
+        elif name == 'repository_api':
+            value=json.loads(text)
+            result['public']=value.get('private') is False
+            result['repository_metadata']={k:value.get(k) for k in ('description','topics','homepage','has_pages','created_at')}
+            ok=result['public'] and value.get('full_name')=='humorargentino00-cmyk/JPM-FatigueGuard'
+        elif name == 'release_api':
+            value=json.loads(text)
+            result['prerelease']=value.get('prerelease');result['draft']=value.get('draft')
+            result['installer_asset_matches_expected']=any(a['name']=='JPM-FatigueGuard-1.1.0-Setup.exe' and a.get('digest')=='sha256:'+release['installer_sha256'] for a in value.get('assets',[]))
+            ok=(value.get('tag_name')==release['version'] and value.get('target_commitish')==release['source_commit']
+                and value.get('prerelease') is True and value.get('draft') is False and result['installer_asset_matches_expected'])
+        elif name == 'readme': ok=all(x in text for x in ('# JPM-FatigueGuard','## Normal Windows use','Camera and sharing'))
+        elif name == 'assistant_guide': ok=all(x in text for x in ('# JPM-FatigueGuard development','Camera and summary-sharing consent'))
+        elif name in ('llms','pages:llms.txt'): ok=all(x in text for x in ('# JPM-FatigueGuard','Never authorize consent'))
+        elif name == 'release_html': ok=release['version'] in text and release['installer_sha256'] in text
+        elif name == 'published_hash': ok=release['installer_sha256'] in text.lower() and 'Hash' in text
+        elif name == 'github_internal_search':
+            value=json.loads(text);result['exact_repository_found']=any(x.get('full_name')=='humorargentino00-cmyk/JPM-FatigueGuard' for x in value.get('items',[]));ok=result['exact_repository_found']
+        elif name in ('github_robots','raw_robots'): ok='User-agent:' in text and ('Disallow:' in text or 'Allow:' in text)
+        elif name in ('pages:','pages:es/'):
+            ok=all(x in text for x in ('<h1>JPM-FatigueGuard</h1>',release['version'],release['installer_sha256']))
+            ok=ok and result.get('html_metadata',{}).get('canonical')==project['website_candidate']+('es/' if name=='pages:es/' else '')
+        elif name == 'pages:project.json':
+            value=json.loads(text);ok=(value.get('name')==project['name'] and value.get('release',{}).get('version')==release['version'] and value.get('release',{}).get('installer_sha256')==release['installer_sha256'])
+        elif name == 'pages:robots.txt': ok='User-agent: *' in text and 'Sitemap: '+project['website_candidate']+'sitemap.xml' in text
+        elif name == 'pages:sitemap.xml':
+            import xml.etree.ElementTree as ET
+            tree=ET.fromstring(text);locs={x.text for x in tree.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+            ok={project['website_candidate'],project['website_candidate']+'es/'}.issubset(locs)
+        else: raise ValueError('No document-content rule for '+name)
+        result['expected_content_present']=bool(ok);result['passed']=bool(ok)
+    except (ValueError,TypeError,KeyError,AttributeError,SyntaxError) as error:
+        result.update(passed=False,expected_content_present=False,content_error=type(error).__name__)
+
 def run(report_path, pages=False, download=True):
     project = json.loads((ROOT/'discovery/project.json').read_text())
     repo = project['repository']; api = 'https://api.github.com/repos/humorargentino00-cmyk/JPM-FatigueGuard'
@@ -77,27 +119,15 @@ def run(report_path, pages=False, download=True):
         ('published_hash',repo+'/releases/download/v1.1.0-rc.2/SHA256.txt')]
     for name,url in targets:
         result, body = fetch(url); result['name']=name
-        if result['passed']:
-            if name == 'repository_html': result['contains_project_name']='JPM-FatigueGuard' in body.decode(errors='replace')
-            if name == 'repository_api':
-                value=json.loads(body); result['public']=value.get('private') is False
-                result['repository_metadata']={k:value.get(k) for k in ('description','topics','homepage','has_pages','created_at')}
-                result['passed'] &= result['public']
-            if name == 'release_api':
-                value=json.loads(body); result['prerelease']=value.get('prerelease'); result['draft']=value.get('draft')
-                result['installer_asset_matches_expected']=any(a['name']=='JPM-FatigueGuard-1.1.0-Setup.exe' and a.get('digest')=='sha256:'+project['release']['installer_sha256'] for a in value.get('assets',[]))
-                result['passed'] &= value.get('prerelease') is True and value.get('draft') is False and result['installer_asset_matches_expected']
-            if name == 'published_hash':
-                result['contains_expected_hash']=project['release']['installer_sha256'] in body.decode('utf-8-sig',errors='replace').lower()
-                result['passed'] &= result['contains_expected_hash']
+        validate_document(name,result,body,project)
         checks.append(result); required.append(result['passed'])
     result, body=fetch('https://api.github.com/search/repositories?q=JPM-FatigueGuard+in:name')
     result['name']='github_internal_search';result['required']=False
-    if result['passed']:
-        result['exact_repository_found']=any(x.get('full_name')=='humorargentino00-cmyk/JPM-FatigueGuard' for x in json.loads(body).get('items',[]))
+    validate_document('github_internal_search',result,body,project)
     checks.append(result)
     for name,url in [('github_robots','https://github.com/robots.txt'),('raw_robots','https://raw.githubusercontent.com/robots.txt')]:
         result,body=fetch(url);result.update(name=name,required=False)
+        validate_document(name,result,body,project)
         if result['passed']:
             result['relevant_lines']=[line for line in body.decode(errors='replace').splitlines() if any(x in line for x in ('GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','Disallow: /*/tree/','Disallow: /*/raw/','Disallow: /search$'))][:20]
         checks.append(result)
@@ -109,9 +139,7 @@ def run(report_path, pages=False, download=True):
     if pages:
         for path in ('','es/','project.json','llms.txt','robots.txt','sitemap.xml'):
             result,body=fetch(project['website_candidate']+path); result['name']='pages:'+path
-            if result['passed'] and path in ('','es/'):
-                result['contains_project_and_rc2']=all(x in body.decode(errors='replace') for x in ('JPM-FatigueGuard','1.1.0-rc.2',project['release']['installer_sha256']))
-                result['passed'] &= result['contains_project_and_rc2']
+            validate_document(result['name'],result,body,project)
             checks.append(result);required.append(result['passed'])
     report={'generated_at':datetime.now(timezone.utc).isoformat(),'passed':all(required),'credentials_used':False,
             'scope':'anonymous HTTP reachability and byte integrity; not search-engine indexing or external assistant validation',
