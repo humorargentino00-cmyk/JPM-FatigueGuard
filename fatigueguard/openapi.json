@@ -234,6 +234,16 @@
           }
         }
       }
+    },
+    "/v1/diagnostics": {
+      "get": {
+        "summary": "Local coarse operational counters; no frames, landmarks, event history or credentials",
+        "responses": {
+          "200": {
+            "description": "In-memory worker and notification health"
+          }
+        }
+      }
     }
   }
 }

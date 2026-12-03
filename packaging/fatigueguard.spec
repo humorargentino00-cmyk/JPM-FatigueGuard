@@ -32,5 +32,16 @@ pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True,
           name='fatigueguard', debug=False, bootloader_ignore_signals=False,
           strip=False, upx=False, console=True)
-coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False,
+desktop_analysis = Analysis([str(root / 'scripts' / 'desktop-entry.py')],
+    pathex=[str(root)], binaries=[], datas=[], hiddenimports=['fatigueguard.desktop'],
+    hookspath=[], runtime_hooks=[], excludes=['pytest', 'IPython'], noarchive=False)
+desktop_analysis.binaries = [item for item in desktop_analysis.binaries
+    if 'opencv_videoio_ffmpeg' not in Path(item[0]).name.lower()]
+desktop_analysis.datas = [item for item in desktop_analysis.datas
+    if 'opencv_videoio_ffmpeg' not in Path(item[0]).name.lower()]
+desktop_pyz = PYZ(desktop_analysis.pure)
+desktop_exe = EXE(desktop_pyz, desktop_analysis.scripts, [], exclude_binaries=True,
+    name='fatigueguard-desktop', debug=False, bootloader_ignore_signals=False,
+    strip=False, upx=False, console=False)
+coll = COLLECT(exe, desktop_exe, desktop_analysis.binaries, desktop_analysis.datas, a.binaries, a.datas, strip=False, upx=False,
                name='JPM-FatigueGuard')

@@ -69,7 +69,8 @@ class TransportTests(unittest.TestCase):
 
     def test_local_api_controls_without_camera(self):
         client=LocalClient(self.directory)
-        self.assertEqual(client.request('GET','/v1/health')['version'],'1.1.0')
+        from fatigueguard import __version__
+        self.assertEqual(client.request('GET','/v1/health')['version'], __version__)
         with self.assertRaises(ValueError): client.request('POST','/v1/start',{})
         self.assertEqual(client.request('POST','/v1/configure',{'sound':False})['alerts']['sound'],False)
         self.assertFalse(client.request('POST','/v1/stop',{})['monitoring'])

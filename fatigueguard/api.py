@@ -73,6 +73,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == '/v1/health':
             self.reply(200, {'name': 'JPM-FatigueGuard', 'version': __version__, 'local_only': True})
         elif self.path == '/v1/status': self.reply(200, self.server.service.status())
+        elif self.path == '/v1/diagnostics': self.reply(200, self.server.service.diagnostics())
         elif self.path == '/v1/openapi.json':
             path = Path(__file__).with_name('openapi.json')
             self.reply(200, json.loads(path.read_text()))

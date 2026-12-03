@@ -16,7 +16,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: fatigueguard-v1-1-0-rc-1
+  group: fatigueguard-v1-1-0-rc-2
   cancel-in-progress: false
 jobs:
   publish-existing-installer:
@@ -102,11 +102,12 @@ jobs:
             const fs = require('fs');
             const path = require('path');
             const crypto = require('crypto');
-            const tag = 'v1.1.0-rc.1';
+            const tag = 'v1.1.0-rc.2';
             const sha = process.env.VERIFIED_SOURCE_SHA;
             const candidateFiles = [
               'installer-artifact/JPM-FatigueGuard-1.1.0-Setup.exe',
               'installer-artifact/SHA256.txt',
+              'installer-artifact/desktop-smoke.json',
               'installer-artifact/frozen-smoke.json',
               'installer-artifact/installed-smoke.json',
               'installer-artifact/installer-smoke.json',
@@ -185,7 +186,7 @@ jobs:
             ].join('\n');
             const {data: release} = await github.rest.repos.createRelease({
               ...context.repo, tag_name: tag, target_commitish: sha,
-              name: 'JPM-FatigueGuard 1.1.0-rc.1 — experimental / experimental',
+              name: 'JPM-FatigueGuard 1.1.0-rc.2 — experimental / experimental',
               body, prerelease: true, draft: true, make_latest: 'false'
             });
             // Publish only after every required asset was uploaded. Failed uploads leave

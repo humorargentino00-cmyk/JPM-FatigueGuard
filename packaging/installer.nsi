@@ -29,6 +29,8 @@ Var PathScope
 Page custom ScopePage ScopeLeave
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
+!define MUI_FINISHPAGE_RUN "$INSTDIR\fatigueguard-desktop.exe"
+!define MUI_FINISHPAGE_RUN_TEXT "Abrir JPM-FatigueGuard (cámara apagada hasta autorizar)"
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
@@ -112,6 +114,26 @@ Section "Aplicación" SecApp
       Abort
     ${EndIf}
   ${EndIf}
+  ${If} ${FileExists} "$INSTDIR\fatigueguard.exe"
+    ${If} ${FileExists} "$INSTDIR\fatigueguard-desktop.exe"
+    nsExec::ExecToStack /TIMEOUT=20000 '"$INSTDIR\fatigueguard.exe" desktop --stop'
+    Pop $0
+    Pop $1
+    ${If} $0 != 0
+      MessageBox MB_OK|MB_ICONSTOP "No se pudo cerrar JPM-FatigueGuard. Cerralo desde la bandeja y reintentá." /SD IDOK
+      SetErrorLevel 1
+      Abort
+    ${EndIf}
+    ${EndIf}
+    nsExec::ExecToStack /TIMEOUT=20000 '"$INSTDIR\fatigueguard.exe" daemon --stop'
+    Pop $0
+    Pop $1
+    ${If} $0 != 0
+      MessageBox MB_OK|MB_ICONSTOP "No se pudo detener el motor anterior. Reiniciá Windows y reintentá." /SD IDOK
+      SetErrorLevel 1
+      Abort
+    ${EndIf}
+  ${EndIf}
   SetOutPath "$INSTDIR"
   !insertmacro InstallStage "extract_begin"
   File /r "..\dist\JPM-FatigueGuard\*"
@@ -136,11 +158,15 @@ Section "Aplicación" SecApp
   !insertmacro InstallStage "registration_begin"
   CreateDirectory "$SMPROGRAMS\JPM-FatigueGuard"
   Delete "$SMPROGRAMS\JPM-FatigueGuard\JPM-FatigueGuard.lnk"
-  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "JPM-FatigueGuard"
-  CreateShortcut "$SMPROGRAMS\JPM-FatigueGuard\Estado.lnk" "$INSTDIR\fatigueguard.exe" "status"
+  CreateShortcut "$SMPROGRAMS\JPM-FatigueGuard\JPM-FatigueGuard.lnk" "$INSTDIR\fatigueguard-desktop.exe"
+  ReadRegStr $0 HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "JPM-FatigueGuard"
+  ${If} $0 != ""
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "JPM-FatigueGuard" '$\"$INSTDIR\fatigueguard-desktop.exe$\"'
+  ${EndIf}
+  Delete "$SMPROGRAMS\JPM-FatigueGuard\Estado.lnk"
   CreateShortcut "$SMPROGRAMS\JPM-FatigueGuard\Desinstalar.lnk" "$INSTDIR\Uninstall.exe"
   WriteRegStr SHCTX "${REGKEY}" "DisplayName" "JPM-FatigueGuard"
-  WriteRegStr SHCTX "${REGKEY}" "DisplayVersion" "1.1.0"
+  WriteRegStr SHCTX "${REGKEY}" "DisplayVersion" "1.1.0-rc.2"
   WriteRegStr SHCTX "${REGKEY}" "Publisher" "JPM-FatigueGuard contributors"
   WriteRegStr SHCTX "${REGKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr SHCTX "${REGKEY}" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
@@ -173,8 +199,30 @@ FunctionEnd
 
 Section "Uninstall"
   !insertmacro InstallStage "uninstall_begin"
-  ExecWait '"$INSTDIR\fatigueguard.exe" autostart disable' $0
-  ExecWait '"$INSTDIR\fatigueguard.exe" daemon --stop' $0
+  nsExec::ExecToStack /TIMEOUT=20000 '"$INSTDIR\fatigueguard.exe" desktop --stop'
+  Pop $0
+  Pop $1
+  ${If} $0 != 0
+    SetErrorLevel 1
+    MessageBox MB_OK|MB_ICONSTOP "No se pudo detener JPM-FatigueGuard. Cerralo desde la bandeja y reintentá." /SD IDOK
+    Abort
+  ${EndIf}
+  nsExec::ExecToStack /TIMEOUT=20000 '"$INSTDIR\fatigueguard.exe" autostart disable'
+  Pop $0
+  Pop $1
+  ${If} $0 != 0
+    SetErrorLevel 1
+    MessageBox MB_OK|MB_ICONSTOP "No se pudo detener JPM-FatigueGuard. Cerralo desde la bandeja y reintentá." /SD IDOK
+    Abort
+  ${EndIf}
+  nsExec::ExecToStack /TIMEOUT=20000 '"$INSTDIR\fatigueguard.exe" daemon --stop'
+  Pop $0
+  Pop $1
+  ${If} $0 != 0
+    SetErrorLevel 1
+    MessageBox MB_OK|MB_ICONSTOP "No se pudo detener JPM-FatigueGuard. Cerralo desde la bandeja y reintentá." /SD IDOK
+    Abort
+  ${EndIf}
   nsExec::ExecToStack /TIMEOUT=30000 '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NonInteractive -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\_internal\scripts\manage-path.ps1" -Action Remove -Directory "$INSTDIR" -Scope $PathScope'
   Pop $0
   Pop $1

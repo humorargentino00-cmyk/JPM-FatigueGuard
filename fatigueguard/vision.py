@@ -37,16 +37,24 @@ class Camera:
         import mediapipe as mp
         self.cv2 = cv2
         self.capture = cv2.VideoCapture(index)
-        self.capture.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-        self.capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
-        self.mesh = mp.solutions.face_mesh.FaceMesh(static_image_mode=False, max_num_faces=2,
-            refine_landmarks=False, min_detection_confidence=.6, min_tracking_confidence=.6)
+        try:
+            if not self.capture.isOpened():
+                raise OSError('Camera unavailable')
+            self.capture.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+            self.capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+            self.mesh = mp.solutions.face_mesh.FaceMesh(static_image_mode=False, max_num_faces=2,
+                refine_landmarks=False, min_detection_confidence=.6, min_tracking_confidence=.6)
+        except Exception:
+            self.capture.release()
+            raise
 
     def read(self, timestamp):
         import numpy as np
         ok, frame = self.capture.read()
-        if not ok:
-            return Sample(timestamp, 0, 0, 0, False)
+        if not ok or frame is None:
+            # A disconnected/stalled capture needs reopening. A valid frame with
+            # no face below remains an unreliable observation, not a USB failure.
+            raise OSError('Camera frame unavailable')
         h,w = frame.shape[:2]
         result = self.mesh.process(self.cv2.cvtColor(frame, self.cv2.COLOR_BGR2RGB))
         if not result.multi_face_landmarks or len(result.multi_face_landmarks) != 1:

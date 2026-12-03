@@ -31,6 +31,11 @@ class Redirect(BaseHTTPRequestHandler):
     def log_message(self, *_):
         pass
     def do_GET(self):
+        # Drain POST bodies before closing: otherwise Windows can reset the
+        # socket before urllib sees the redirect, masking the security assertion.
+        size = int(self.headers.get('Content-Length', '0'))
+        if size:
+            self.rfile.read(size)
         self.send_response(self.server.redirect_code)
         self.send_header('Location',self.server.target)
         self.send_header('Content-Length','0')

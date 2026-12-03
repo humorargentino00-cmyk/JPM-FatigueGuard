@@ -48,7 +48,7 @@ jobs:
             core.setOutput('sha', run.head_sha);
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ steps.source.outputs.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

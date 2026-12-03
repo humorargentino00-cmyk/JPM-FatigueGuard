@@ -11,3 +11,9 @@ consent.json
 service-settings.json
 daemon.lock
 settings.json
+
+desktop-settings.json
+desktop-runtime.json
+desktop-stop.json
+desktop-error.json
+desktop-instance/

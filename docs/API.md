@@ -40,3 +40,5 @@ Ejecutá `fatigueguard daemon --background`. El servicio solo escucha en `127.0.
 La tabla anterior documenta las operaciones. `start` requiere consentimiento local de cámara; `calibrate` requiere monitoreo activo. No hay ruta para conceder permisos. La API no devuelve imágenes, puntos faciales ni métricas biométricas. Un `stop` con lectura nativa pendiente lo indica y bloquea una segunda captura. El cierre completo espera antes de actualizar/desinstalar.
 
 Para una IA, además se requiere consentimiento separado para compartir el estado. Esto autoriza texto resumido, nunca imágenes. Consultá un estado reciente y no interpretes una respuesta anterior como garantía de alerta o señal actual.
+
+Authenticated `GET /v1/diagnostics` exposes only in-memory operational counters, separate from the assistant status summary. No camera/summary-consent grants are exposed.

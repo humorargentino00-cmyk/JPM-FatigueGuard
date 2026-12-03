@@ -30,6 +30,19 @@ python -m PyInstaller --noconfirm --clean packaging/fatigueguard.spec
 Check-Native
 $binary = Join-Path $PWD 'dist/JPM-FatigueGuard/fatigueguard.exe'
 if (-not (Test-Path $binary)) { throw 'No se generó el ejecutable.' }
+$desktop = Join-Path $PWD 'dist/JPM-FatigueGuard/fatigueguard-desktop.exe'
+if (-not (Test-Path $desktop)) { throw 'Missing windowless desktop launcher.' }
+# Verify PE subsystem is Windows GUI (2), not console (3).
+$pe = [IO.File]::ReadAllBytes($desktop)
+$peOffset = [BitConverter]::ToInt32($pe, 60)
+$subsystem = [BitConverter]::ToUInt16($pe, $peOffset + 24 + 68)
+if ($subsystem -ne 2) { throw 'Desktop launcher is not a Windows GUI subsystem executable.' }
+$desktopReport = Join-Path $PWD 'dist/desktop-smoke.json'
+$desktopCheck = Start-Process -FilePath $desktop -ArgumentList @('--self-test', ('"' + $desktopReport + '"')) -PassThru
+if (-not $desktopCheck.WaitForExit(30000)) { $desktopCheck.Kill(); throw 'Desktop self-test timeout.' }
+if ($desktopCheck.ExitCode -ne 0 -or -not (Test-Path $desktopReport)) { throw 'Desktop frozen controller smoke failed.' }
+$desktopResult = Get-Content $desktopReport -Raw | ConvertFrom-Json
+if (-not $desktopResult.passed) { throw 'Desktop controller report failed.' }
 $smokeReport = Join-Path $PWD 'dist/frozen-smoke.json'
 $smoke = Start-Process -FilePath $binary -ArgumentList @('--self-test', ('"' + $smokeReport + '"')) -PassThru
 if (-not $smoke.WaitForExit(120000)) { $smoke.Kill(); throw 'La prueba empaquetada excedió 120 segundos.' }
@@ -65,6 +78,25 @@ $pathInstalled = [Environment]::GetEnvironmentVariable('Path', 'User')
 if (-not ($pathInstalled.Split(';') -icontains $testInstall)) { throw 'El instalador no agregó el comando al PATH por usuario.' }
 $installedBinary = Join-Path $testInstall 'fatigueguard.exe'
 if (-not (Test-Path $installedBinary)) { throw 'El instalador no copió el ejecutable.' }
+$shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'JPM-FatigueGuard\JPM-FatigueGuard.lnk'
+$shell = New-Object -ComObject WScript.Shell
+if (-not (Test-Path -LiteralPath $shortcut)) { throw "Start shortcut was not created at $shortcut" }
+$env:FG_SHORTCUT_TARGET = $shell.CreateShortcut($shortcut).TargetPath
+$env:FG_EXPECTED_TARGET = Join-Path $testInstall 'fatigueguard-desktop.exe'
+Write-Output "Shortcut target: $env:FG_SHORTCUT_TARGET; expected: $env:FG_EXPECTED_TARGET"
+# Windows Shell may resolve a long temporary path to its 8.3 alias. Compare
+# actual file identity, retaining a strict check of the real launch target.
+python -c "import os; a=os.environ['FG_SHORTCUT_TARGET']; b=os.environ['FG_EXPECTED_TARGET']; assert os.path.samefile(a,b), (a,b)"
+Check-Native
+Remove-Item Env:FG_SHORTCUT_TARGET
+Remove-Item Env:FG_EXPECTED_TARGET
+# Exercise update with the installed idle daemon running; update must stop it.
+$probe = Start-Process -FilePath $installedBinary -ArgumentList 'status' -PassThru
+if (-not $probe.WaitForExit(30000)) { $probe.Kill(); throw 'Installed idle daemon probe timeout.' }
+if ($probe.ExitCode -ne 0) { throw 'Installed idle daemon failed.' }
+$upgrade = Start-Process -FilePath $setup -ArgumentList ('/S /D=' + $testInstall) -PassThru
+if (-not $upgrade.WaitForExit(120000)) { $upgrade.Kill(); throw 'Candidate upgrade timeout.' }
+if ($upgrade.ExitCode -ne 0) { throw 'Candidate upgrade with active idle daemon failed.' }
 $installedReport = Join-Path $PWD 'dist/installed-smoke.json'
 $installedCheck = Start-Process -FilePath $installedBinary -ArgumentList @('--self-test', ('"' + $installedReport + '"')) -PassThru
 if (-not $installedCheck.WaitForExit(120000)) { $installedCheck.Kill(); throw 'La prueba instalada excedió 120 segundos.' }
@@ -82,7 +114,7 @@ if (Test-Path $testInstall) { throw 'La desinstalación no eliminó la carpeta d
 if (Test-Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\JPM-FatigueGuard') { throw 'La desinstalación dejó el registro de aplicación.' }
 $pathAfter = [Environment]::GetEnvironmentVariable('Path', 'User')
 if ([string]$pathAfter -cne [string]$pathBefore) { throw 'La desinstalación no restauró el PATH por usuario.' }
-@{ passed = $true; scope = 'current-user'; silent_install = $true; installed_binary_smoke = $true; uninstall = $true; webcam_tested = $false } |
+@{ passed = $true; scope = 'current-user'; silent_install = $true; installed_binary_smoke = $true; windowless_pe = $true; start_shortcut = $true; upgrade_idle_daemon = $true; uninstall = $true; webcam_tested = $false } |
     ConvertTo-Json | Out-File dist/installer-smoke.json -Encoding utf8
 Get-FileHash dist/JPM-FatigueGuard-1.1.0-Setup.exe -Algorithm SHA256 |
     Format-List | Out-File dist/SHA256.txt -Encoding utf8

@@ -146,7 +146,7 @@ class ServiceTests(unittest.TestCase):
         self.wait_for(lambda: not service.status()['monitoring'])
         self.assertTrue(self.cameras[0].closed.is_set())
 
-    def test_failed_camera_opens_are_bounded_and_paths_are_not_exposed(self):
+    def test_failed_camera_opens_keep_retrying_without_exposing_paths(self):
         attempts = []
         def bad_factory():
             attempts.append(1)
@@ -154,8 +154,9 @@ class ServiceTests(unittest.TestCase):
         service = self.service(bad_factory, max_camera_retries=3)
         service.set_camera_consent(True)
         service.start()
-        self.wait_for(lambda: not service.status()['monitoring'])
-        self.assertEqual(len(attempts), 3)
+        self.wait_for(lambda: len(attempts) >= 5)
+        self.assertTrue(service.status()['monitoring'])
+        self.assertTrue(service.diagnostics()['retrying'])
         self.assertEqual(service.status()['error'], 'camera_unavailable')
         self.assertNotIn('SECRET', json.dumps(service.status()))
 

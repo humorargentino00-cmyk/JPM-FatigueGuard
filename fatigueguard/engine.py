@@ -52,6 +52,8 @@ class Result:
     perclos: float
     closed_seconds: float
     reason: str
+    # Internal one-shot event, never part of the public status/MCP payload.
+    prolonged_eye_closure_event: bool = False
 
 
 def valid(s):
@@ -92,6 +94,7 @@ class Engine:
         self.last = None
         self.eye_start = self.mouth_start = self.nod_start = None
         self.mouth_reported = self.nod_reported = False
+        self.eye_prolonged_reported = False
         self.blinks = deque()
         self.yawns = deque()
         self.nods = deque()
@@ -102,6 +105,7 @@ class Engine:
     def _break_signal(self):
         self.eye_start = self.mouth_start = self.nod_start = None
         self.mouth_reported = self.nod_reported = False
+        self.eye_prolonged_reported = False
         self.last = None
         # No conclusions may survive an unobserved interval as current evidence.
         self.intervals.clear()
@@ -111,8 +115,9 @@ class Engine:
         self.state = State.UNRELIABLE
         self.lower_since = None
 
-    def _result(self, perclos=0., closed=0., reason="Señal insuficiente"):
-        return Result(self.state, len(self.blinks), len(self.yawns), len(self.nods), perclos, closed, reason)
+    def _result(self, perclos=0., closed=0., reason="Señal insuficiente", eye_event=False):
+        return Result(self.state, len(self.blinks), len(self.yawns), len(self.nods),
+                      perclos, closed, reason, eye_event)
 
     def update(self, sample):
         if not valid(sample):
@@ -138,7 +143,15 @@ class Engine:
             if .06 <= duration <= .8:
                 self.blinks.append(t)
             self.eye_start = None
+            self.eye_prolonged_reported = False
         closed = 0. if self.eye_start is None else t - self.eye_start
+        # One event for each observed closure crossing this same core threshold.
+        # State recovery intentionally has hysteresis; event rearming does not
+        # require the display state to fall after the user reopens their eyes.
+        prolonged_closure = closed >= 2 / factor
+        eye_event = prolonged_closure and not self.eye_prolonged_reported
+        if eye_event:
+            self.eye_prolonged_reported = True
         yawning = sample.mar > max(.50, self.config.mouth_baseline * 2.5) / factor
         if yawning:
             if self.mouth_start is None:
@@ -171,7 +184,7 @@ class Engine:
         # PERCLOS needs a minimum observation period; a single blink is not fatigue.
         sustained = observed >= 20
         target, reason = State.NORMAL, "Monitoreo activo"
-        if closed >= 2 / factor or (len(self.nods) >= 2 and len(self.yawns) >= 2):
+        if prolonged_closure or (len(self.nods) >= 2 and len(self.yawns) >= 2):
             target, reason = State.DROWSY, "Cierre prolongado de ojos o señales repetidas; interrumpí y descansá"
         elif closed >= 1 / factor or len(self.yawns) >= 3 or len(self.nods) >= 2 or (sustained and perclos >= .25 / factor):
             target, reason = State.FATIGUE, "Indicadores elevados; hacé una pausa"
@@ -190,4 +203,4 @@ class Engine:
             else:
                 reason = "Recuperación de señal; esperando estabilidad"
         self.last = sample
-        return self._result(perclos, closed, reason)
+        return self._result(perclos, closed, reason, eye_event)

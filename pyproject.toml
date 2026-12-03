@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jpm-fatigueguard"
-version = "1.1.0"
+version = "1.1.0rc2"
 description = "Private local fatigue indicators with a shared daemon, CLI and MCP interface"
 keywords = ["mcp", "fatigue", "privacy", "local-first", "ai-assistant", "wellbeing", "computer-vision"]
 readme = "README.md"

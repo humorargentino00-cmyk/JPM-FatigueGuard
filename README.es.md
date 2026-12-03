@@ -1,3 +1,5 @@
+> RC2 en preparación: controles desde la bandeja y acceso desde Inicio, sin PowerShell. Al terminar el instalador, abrí **JPM-FatigueGuard**; clic derecho en su icono junto al reloj → **Iniciar / Reanudar** → consentimiento → **Calibrar**. Inicio con Windows y reanudación automática se habilitan por separado desde el menú. Funciona sin un asistente abierto. Sigue siendo experimental hasta validar la Lenovo. [Continuidad y prueba física](docs/CONTINUITY-RC2.md).
+
 # JPM-FatigueGuard — herramienta universal local de fatiga con MCP
 
 [English](README.md) · [Instalar, actualizar y desinstalar](INSTALL.es.md) · [Integraciones](docs/INTEGRATIONS.md) · [API](docs/API.md) · [Arquitectura](docs/ARCHITECTURE.md)
@@ -36,7 +38,7 @@ fatigueguard consent revoke
 
 Las autorizaciones piden confirmación. `--accept` solo sirve para una instrucción no interactiva expresamente autorizada por el usuario. Ni MCP ni la API pueden conceder permisos. Sí pueden revocarlos. Concederlos no inicia captura automáticamente. La calibración toma diez segundos mirando la pantalla con ojos abiertos y boca relajada.
 
-`fatigueguard configure --sensitivity high --sound on --visual on` cambia sensibilidad y alertas. `fatigueguard autostart enable` es opcional y registra únicamente un daemon inactivo al iniciar sesión.
+`fatigueguard configure --sensitivity high --sound on --visual on` cambia sensibilidad y alertas. `fatigueguard autostart enable` es opcional y abre la bandeja al iniciar sesión. Reanudar una sesión previa requiere consentimiento de cámara, reanudación automática explícita y no haber pausado.
 
 El procesamiento facial ocurre en la computadora. No se graban, guardan ni transmiten imágenes, video o audio. Tras autorizar compartir, MCP entrega un estado resumido; **el asistente puede enviarlo al modelo de su proveedor en la nube**. Revocar no borra texto ya recibido por una IA. No hay túneles ni exposición pública del servicio.
 
@@ -52,3 +54,5 @@ python -m unittest discover -s tests -v
 La API exige token privado por usuario, escucha solo en `127.0.0.1` y rechaza orígenes de navegador. Ver [seguridad](SECURITY.md), [auditoría](docs/ARCHITECTURE_AUDIT.md) y [evidencia](docs/STATUS.md). Una prueba del SDK MCP no valida una aplicación comercial. Una prueba sintética tampoco valida la webcam. La evidencia del instalador v1 es histórica y no demuestra la instalación de v1.1.
 
 Código MIT; las dependencias conservan sus licencias y [avisos](docs/THIRD_PARTY.md).
+
+[Installation assisted by a local AI / Instalación asistida por IA local](INSTALL_WITH_AI.md).

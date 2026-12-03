@@ -1,1 +1,1 @@
-Universal1.1 build4: correct PATH helper syntax; parse every PowerShell script before frozen compilation.
+RC2 continuous monitoring, repeatable alerts and windowless tray

@@ -10,13 +10,15 @@ from .paths import config_dir, write_private
 
 
 def set_enabled(enabled):
-    command=command_prefix()+['daemon']
+    command=command_prefix()+['desktop']
+    if getattr(sys, 'frozen', False):
+        command=[str(Path(sys.executable).with_name('fatigueguard-desktop.exe'))]
     if sys.platform=='win32':
         import winreg
         with winreg.CreateKey(winreg.HKEY_CURRENT_USER,r'Software\Microsoft\Windows\CurrentVersion\Run') as key:
             if enabled:
                 # Registry launches a detached helper, no camera or console window.
-                winreg.SetValueEx(key,'JPM-FatigueGuard',0,winreg.REG_SZ,subprocess.list2cmdline(command+['--background']))
+                winreg.SetValueEx(key,'JPM-FatigueGuard',0,winreg.REG_SZ,subprocess.list2cmdline(command))
             else:
                 try: winreg.DeleteValue(key,'JPM-FatigueGuard')
                 except FileNotFoundError: pass
