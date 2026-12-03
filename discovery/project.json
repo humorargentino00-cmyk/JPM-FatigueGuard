@@ -5,7 +5,23 @@
   "description_es": "Indicadores preventivos de fatiga en Windows: parpadeos, cierres prolongados, bostezos y caídas de cabeza. Procesamiento local, bandeja, MCP y API local.",
   "repository": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard",
   "website_candidate": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/",
-  "topics": ["fatigue-detection", "drowsiness-detection", "blink-detection", "computer-vision", "mediapipe", "opencv", "local-first", "privacy", "windows", "system-tray", "mcp-server", "model-context-protocol", "open-source", "python", "wellbeing"],
+  "topics": [
+    "fatigue-detection",
+    "drowsiness-detection",
+    "blink-detection",
+    "computer-vision",
+    "mediapipe",
+    "opencv",
+    "local-first",
+    "privacy",
+    "windows",
+    "system-tray",
+    "mcp-server",
+    "model-context-protocol",
+    "open-source",
+    "python",
+    "wellbeing"
+  ],
   "release": {
     "version": "1.1.0-rc.2",
     "status": "experimental-prerelease",
@@ -20,7 +36,8 @@
     "target": "Windows 10/11 x64",
     "physical_validation": "pending",
     "automated_windows_platform": "Windows Server 2022",
-    "winget_published": false
+    "winget_published": false,
+    "tag": "v1.1.0-rc.2"
   },
   "privacy": {
     "camera_consent_required": true,
@@ -29,7 +46,12 @@
     "images_transmitted": false,
     "coarse_ai_status_sharing": "separate-local-opt-in; AI host may send approved text to its provider"
   },
-  "interfaces": {"standalone_tray": true, "local_mcp_stdio": true, "authenticated_loopback_api": true, "cloud_chat_can_install_without_local_execution": false},
+  "interfaces": {
+    "standalone_tray": true,
+    "local_mcp_stdio": true,
+    "authenticated_loopback_api": true,
+    "cloud_chat_can_install_without_local_execution": false
+  },
   "assistant_vendor_end_to_end_validation": "pending",
   "discovery_gate": "open; public accessibility does not prove indexing or assistant retrieval",
   "updated": "2026-12-03"

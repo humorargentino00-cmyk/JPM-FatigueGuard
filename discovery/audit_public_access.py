@@ -83,7 +83,7 @@ def validate_document(name, result, body, project):
             value=json.loads(text)
             result['prerelease']=value.get('prerelease');result['draft']=value.get('draft')
             result['installer_asset_matches_expected']=any(a['name']=='JPM-FatigueGuard-1.1.0-Setup.exe' and a.get('digest')=='sha256:'+release['installer_sha256'] for a in value.get('assets',[]))
-            ok=(value.get('tag_name')==release['version'] and value.get('target_commitish')==release['source_commit']
+            ok=(value.get('tag_name')==release['tag'] and value.get('target_commitish')==release['source_commit']
                 and value.get('prerelease') is True and value.get('draft') is False and result['installer_asset_matches_expected'])
         elif name == 'readme': ok=all(x in text for x in ('# JPM-FatigueGuard','## Normal Windows use','Camera and sharing'))
         elif name == 'assistant_guide': ok=all(x in text for x in ('# JPM-FatigueGuard development','Camera and summary-sharing consent'))

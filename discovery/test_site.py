@@ -54,6 +54,16 @@ class AnonymousContentTests(unittest.TestCase):
         result={'passed':True,'status':200}
         validate_document('readme',result,(ROOT/'README.md').read_bytes(),self.project)
         self.assertTrue(result['passed'])
+    def test_github_tag_prefix_is_distinct_from_display_version(self):
+        from audit_public_access import validate_document
+        release=self.project['release']
+        value={'tag_name':'v1.1.0-rc.2','target_commitish':release['source_commit'],
+            'prerelease':True,'draft':False,'assets':[{'name':'JPM-FatigueGuard-1.1.0-Setup.exe',
+            'digest':'sha256:'+release['installer_sha256']}]}
+        result={'passed':True,'status':200}
+        validate_document('release_api',result,json.dumps(value).encode(),self.project)
+        self.assertTrue(result['passed'])
+
     def test_wrong_project_json_is_rejected(self):
         from audit_public_access import validate_document
         result={'passed':True,'status':200}
