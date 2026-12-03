@@ -10,7 +10,8 @@ from .paths import config_dir, write_private
 
 
 def set_enabled(enabled):
-    command=command_prefix()+['desktop']
+    # Preserve headless idle-daemon startup on non-Windows platforms.
+    command=command_prefix()+(['desktop'] if sys.platform=='win32' else ['daemon'])
     if getattr(sys, 'frozen', False):
         command=[str(Path(sys.executable).with_name('fatigueguard-desktop.exe'))]
     if sys.platform=='win32':
