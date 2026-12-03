@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "tests": 121,
+  "passed_count": 120,
+  "skipped": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "command": "python -m unittest discover -s tests -v",
+  "camera_tested": false,
+  "tray_interaction_tested": false,
+  "audio_visual_delivery_tested": false,
+  "real_daemon_process_restart_tested": true,
+  "mcp_sdk": "2.3.0",
+  "source_branch": "fix/continuous-monitor-rc2"
+}

@@ -211,3 +211,15 @@ class CameraRecoveryBoundaryTests(unittest.TestCase):
             self.assertFalse(camera.read(0.).reliable)
             capture.release.assert_not_called()
             camera.close()
+
+
+class AsyncDeliveryDiagnosticsTests(unittest.TestCase):
+    def test_local_diagnostics_includes_async_native_delivery_failures(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            service = MonitorService(directory)
+            with patch('fatigueguard.notifications.diagnostics', return_value={'attempts': 4, 'failures': 2}):
+                result = service.diagnostics()
+            self.assertEqual(result['notification_delivery'], {'attempts': 4, 'failures': 2})
+            self.assertNotIn('reason', str(result))
+            service.close()

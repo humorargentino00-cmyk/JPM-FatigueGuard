@@ -38,3 +38,5 @@ Una única sesión física: instalar, abrir bandeja, autorizar, calibrar, probar
 Automated Linux preflight: 116 tests,115 passed and1 Windows-only skip. An additional real daemon process termination/replacement regression passes without enabling the camera; combined final results are recorded in the PR. Desktop controller self-test writes a passing report without camera/tray interaction.
 
 Final Linux preflight before Windows build: **120 tests:119 pass,1 Windows-specific skip**. Includes a real daemon subprocess replacement and stale endpoint cleanup. No webcam, audio or interactive tray test was run in Linux.
+
+Latest Linux suite including asynchronous notification-failure diagnostics: **121 tests,120 passed,1 Windows-specific skip**.

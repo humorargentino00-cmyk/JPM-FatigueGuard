@@ -130,8 +130,9 @@ class MonitorService:
 
     def diagnostics(self):
         """Local coarse health counters only; never samples, metrics or history."""
+        from .notifications import diagnostics as notification_diagnostics
         with self._lock:
-            return dict(self._diagnostics)
+            return {**self._diagnostics, 'notification_delivery': notification_diagnostics()}
 
     def start(self):
         with self._lifecycle:

@@ -2,9 +2,11 @@ name: Windows build and tests
 on:
   pull_request:
     branches: [main]
+    paths: ["fatigueguard/**", "packaging/**", "scripts/**", "tests/**", "requirements*", "pyproject.toml", ".github/workflows/windows-build.yml", "build-request.txt"]
   workflow_dispatch:
   push:
     branches: [main]
+    paths: ["fatigueguard/**", "packaging/**", "scripts/**", "tests/**", "requirements*", "pyproject.toml", ".github/workflows/windows-build.yml", "build-request.txt"]
 
 concurrency:
   group: windows-${{ github.event.pull_request.number || github.ref }}
