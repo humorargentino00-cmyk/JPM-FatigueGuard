@@ -1,0 +1,37 @@
+name: Anonymous public accessibility and discovery docs
+on:
+  pull_request:
+    branches: [main]
+    paths: ['discovery/**', 'site/**', 'docs/discovery/**', 'README*', 'AGENTS.md', 'llms.txt', '.github/workflows/discovery-gate.yml']
+  push:
+    branches: [main]
+    paths: ['discovery/**', 'site/**', 'docs/discovery/**', 'README*', 'AGENTS.md', 'llms.txt', '.github/workflows/discovery-gate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: discovery-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  anonymous-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify public documents and unchanged RC2 runtime
+        run: python -m unittest discover -s discovery -p 'test_*.py' -v
+      - name: Fetch public repository, releases and installer without credentials
+        run: python discovery/audit_public_access.py --report public-access.json
+      - name: Preserve small anonymous HTTP evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: anonymous-public-access
+          path: public-access.json
+          if-no-files-found: warn
+          retention-days: 1

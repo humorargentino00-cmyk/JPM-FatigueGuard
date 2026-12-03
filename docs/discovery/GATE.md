@@ -1,0 +1,77 @@
+# Discoverability and interoperability gate / Gate de descubribilidad
+
+**Gate open. No universal discovery or external-assistant success is claimed.**
+**Gate abierto. No se declara resuelto el descubrimiento universal.**
+
+This gate changes public documentation, presentation and external access diagnostics only. RC2's detector, camera/notification behavior, installers and local MCP/API remain unchanged. Protected source hashes are in `discovery/rc2-protected-files.json` and checked in CI.
+
+Este gate modifica documentación, presentación y diagnóstico externo, no las funciones de RC2. Los hashes protegidos permiten comprobar que no se alteró el motor ni su distribución validada.
+
+## Four distinct questions / Cuatro comprobaciones
+
+| Layer / Capa | Evidence needed / Evidencia | What it does not prove / Qué no demuestra |
+|---|---|---|
+| Public access | Anonymous HTTP response containing the actual expected document; installer bytes/hash match | Search-engine indexing, every network or every assistant |
+| Discovery by name | Relevant result from a named search surface, dated query and cited URL | Exact-URL retrieval in a different host |
+| Understanding | Assistant actually reads public sources and correctly states RC2, privacy and limits | Local execution or successful installation |
+| Installation/interoperability | Authorized local host installs; actual MCP/API interaction validated separately | A cloud web chat can operate a local webcam |
+
+## Baseline, December 3, 2026 / Línea de base
+
+- Authenticated GitHub metadata confirms public repository, default branch `main`, **empty description, no topics, no homepage, Pages disabled**. This authenticated observation alone does not certify anonymous access.
+- The cloud Chrome browser, visibly signed out, rendered the repository root, Public label and full README. Thus the repository is not universally inaccessible without login.
+- This ChatGPT Work web tool returned `URL ... is not accessible via this tool` for the exact repository and raw README. That is a retrieval failure of this surface, not an HTTP404 from GitHub.
+- Name/URL search queries returned no relevant JPM-FatigueGuard result in the observed web-search responses. This is not an exhaustive measurement of every index and no indexing delay is guaranteed.
+- Microsoft Copilot name and exact-URL failures were reported by the user; no independent Copilot session was operated in this gate. Claude and Gemini remain pending.
+- Local scratch HTTP probes failed DNS resolution under this environment's restricted network. These failures are **not** responses from GitHub. The independent hosted CI probe is needed for server reachability.
+
+La navegación anónima de Chrome pudo leer el README, mientras que la herramienta web de este chat no pudo recuperarlo. Se registran ambas observaciones sin convertir una en prueba de la otra. Las pruebas de Copilot son un informe del usuario, no una ejecución independiente del agente; Claude y Gemini siguen pendientes.
+
+## Robots and indexing / Robots e indexación
+
+GitHub's current `robots.txt` explicitly names OpenAI and Claude crawler/user-agent families and restricts routes such as tree views, raw views, archives and search. Its repository root is not blanket-disallowed. Policies are host/path-specific and may change. These rules are a possible contributing constraint, not proof of the exact cause of this project's retrieval failure. An HTTP200 does not override crawler policy or guarantee search inclusion. We do not change GitHub's robots or evade restrictions.
+
+La visibilidad pública, los robots, la cobertura del buscador, las políticas corporativas y las capacidades de recuperación del producto son capas distintas. No hay una causa única demostrada. Descripción y temas ayudan a clasificar, pero no obligan a un buscador ni a una IA a indexar.
+
+## Public presentation / Presentación pública
+
+A static bilingual GitHub Pages presentation is prepared at the expected project location:
+`https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/`
+
+It is **not considered deployed until the Pages workflow and anonymous HTTP/content checks succeed**. It uses server-delivered HTML, canonical/hreflang links, description/Open Graph metadata, SoftwareApplication JSON-LD, sitemap, robots and a plain `project.json`. No analytics, account, camera, local API exposure, remote inference, paid domain or vendor-specific dependency is introduced. Selected public documents are mirrored, not the whole repository or runtime data. `llms.txt` is a convenience document, not a universal AI-discovery standard or guarantee.
+
+La página permite explicar, descargar y leer documentos sin depender exclusivamente de la interfaz de GitHub. La publicación es reversible y gratuita en un repositorio público. No cambia la protección de la API local ni transporta datos biométricos. Su existencia tampoco demuestra descubrimiento por nombre.
+
+## Metadata / Metadatos
+
+Reviewable proposed description, homepage and topics live in `discovery/project.json`. The connector exposes no repository-settings update operation, and the browser's GitHub session is signed out. Actual application of About metadata therefore requires an authenticated UI session with the existing repository's edit permission; no new token, broader app grant or paid service is requested. Do not report these settings as applied until reread from GitHub.
+
+Los campos preparados no equivalen a cambios aplicados. Si falta autenticación para About, esa es una intervención concreta; no se reemplaza por credenciales en archivos, workflows o logs.
+
+## Installation and distribution / Instalación y distribución
+
+Use [installation with AI](../../INSTALL_WITH_AI.md). Discovery is read-only; do not download/execute software just because an assistant is asked to describe a project. A user-authorized local executor may fetch the pinned RC2 installer, verify its published SHA256 and open the standard installer/tray. Normal use requires no PowerShell. Cloud chat alone cannot install software locally. Camera consent and optional AI summary sharing stay separate and local. Corporate policy, UAC or security approval must be respected.
+
+The release is a prerelease; `/releases/latest` is not the canonical RC2 discovery URL because it may omit prereleases. Prefer the explicit tag and asset URLs in `project.json`. An unsigned installer and pending Lenovo physical acceptance must be disclosed. Package-manager evaluation is in [WinGet](WINGET.md); **no WinGet command may be presented as an available package until registration and retrieval are evidenced**.
+
+## Evidence and acceptance / Evidencia y aceptación
+
+- `discovery/audit_public_access.py` makes fresh HTTP requests without auth/cookies/proxies, records status and content markers and streams the real public installer through SHA256. Signed redirect query parameters and cookies are not logged. It never executes the installer or starts the camera.
+- `discovery/test_site.py` checks static content and protected RC2 source hashes. It does not certify an assistant or a physical webcam.
+- `.github/workflows/discovery-gate.yml` runs anonymous external checks in a standard public runner; reports are curated under this directory after an actual run.
+- `.github/workflows/public-site.yml` deploys only generated static content and verifies public URLs if Pages permission permits. A configuration/permission block remains a block, not a successful deployment.
+- [Assistant test protocol](ASSISTANT-TESTS.md) separates name search, exact URL, understanding, local execution and MCP. New independent sessions are needed; no fabricated results or paid accounts/API calls.
+
+The gate can close only with recorded anonymous document/download success, applied metadata, a verified presentation URL, clear installation routes and actual dated discovery/retrieval results for the required assistant surfaces. Pending vendors or unverified indexing keep the universal-discovery claim open.
+
+El gate no se cierra por mejorar un README. Se cierra por evidencias externas reproducibles; lo pendiente debe seguir visible.
+
+## Primary references / Fuentes primarias
+
+- https://github.com/robots.txt
+- https://docs.github.com/en/search-github/getting-started-with-searching-on-github/about-searching-on-github
+- https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics
+- https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+- https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+- https://github.com/actions/configure-pages/blob/main/action.yml
+- https://docs.github.com/en/rest/repos/repos#update-a-repository

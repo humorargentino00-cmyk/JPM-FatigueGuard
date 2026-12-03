@@ -1,6 +1,9 @@
+# JPM-FatigueGuard — herramienta universal local de fatiga con MCP
+
+**Descubrimiento e instalación:** [ficha pública legible por máquinas](discovery/project.json), [instalación asistida por IA](INSTALL_WITH_AI.md) y [gate de descubribilidad con evidencias y límites](docs/discovery/GATE.md). La indexación y las pruebas reales de cada asistente siguen abiertas; GitHub público no garantiza que un chat web pueda leerlo o instalarlo.
+
 > Candidata experimental RC2: controles desde la bandeja y acceso desde Inicio, sin PowerShell. Al terminar el instalador, abrí **JPM-FatigueGuard**; clic derecho en su icono junto al reloj → **Iniciar / Reanudar** → consentimiento → **Calibrar**. Inicio con Windows y reanudación automática se habilitan por separado desde el menú. Funciona sin un asistente abierto. Sigue siendo experimental hasta validar la Lenovo. [Continuidad y prueba física](docs/CONTINUITY-RC2.md).
 
-# JPM-FatigueGuard — herramienta universal local de fatiga con MCP
 
 [English](README.md) · [Instalar, actualizar y desinstalar](INSTALL.es.md) · [Integraciones](docs/INTEGRATIONS.md) · [API](docs/API.md) · [Arquitectura](docs/ARCHITECTURE.md)
 

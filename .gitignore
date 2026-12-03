@@ -17,3 +17,7 @@ desktop-runtime.json
 desktop-stop.json
 desktop-error.json
 desktop-instance/
+# Generated public presentation and anonymous probe reports (evidence is curated).
+/_site/
+/public-access.json
+/pages-access.json
