@@ -78,9 +78,18 @@ $pathInstalled = [Environment]::GetEnvironmentVariable('Path', 'User')
 if (-not ($pathInstalled.Split(';') -icontains $testInstall)) { throw 'El instalador no agregó el comando al PATH por usuario.' }
 $installedBinary = Join-Path $testInstall 'fatigueguard.exe'
 if (-not (Test-Path $installedBinary)) { throw 'El instalador no copió el ejecutable.' }
-$shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'JPM-FatigueGuard/JPM-FatigueGuard.lnk'
+$shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'JPM-FatigueGuard\JPM-FatigueGuard.lnk'
 $shell = New-Object -ComObject WScript.Shell
-if ($shell.CreateShortcut($shortcut).TargetPath -ine (Join-Path $testInstall 'fatigueguard-desktop.exe')) { throw 'Start shortcut does not target windowless launcher.' }
+if (-not (Test-Path -LiteralPath $shortcut)) { throw "Start shortcut was not created at $shortcut" }
+$env:FG_SHORTCUT_TARGET = $shell.CreateShortcut($shortcut).TargetPath
+$env:FG_EXPECTED_TARGET = Join-Path $testInstall 'fatigueguard-desktop.exe'
+Write-Output "Shortcut target: $env:FG_SHORTCUT_TARGET; expected: $env:FG_EXPECTED_TARGET"
+# Windows Shell may resolve a long temporary path to its 8.3 alias. Compare
+# actual file identity, retaining a strict check of the real launch target.
+python -c "import os; a=os.environ['FG_SHORTCUT_TARGET']; b=os.environ['FG_EXPECTED_TARGET']; assert os.path.samefile(a,b), (a,b)"
+Check-Native
+Remove-Item Env:FG_SHORTCUT_TARGET
+Remove-Item Env:FG_EXPECTED_TARGET
 # Exercise update with the installed idle daemon running; update must stop it.
 $probe = Start-Process -FilePath $installedBinary -ArgumentList 'status' -PassThru -Wait
 if ($probe.ExitCode -ne 0) { throw 'Installed idle daemon failed.' }
