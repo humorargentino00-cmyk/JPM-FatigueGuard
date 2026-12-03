@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-03",
+  "workflow_run": 47144074806,
+  "job": 144387145060,
+  "source_main": "974840d61ff1dfc895a11417661b066030580ea4",
+  "stage": "actions/configure-pages@v5",
+  "result": "blocked-initial-pages-enablement",
+  "get_site": "Not Found",
+  "create_site": "Resource not accessible by integration",
+  "token_permissions_observed": {
+    "contents": "read",
+    "metadata": "read",
+    "pages": "write"
+  },
+  "site_deployed": false,
+  "public_page_verified": false,
+  "remedy": "Existing repository administrator enables Pages with GitHub Actions in Settings/Pages; no new PAT is required. Then rerun the failed Pages job.",
+  "about_metadata_applied": false
+}
