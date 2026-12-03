@@ -120,7 +120,15 @@ def run(report_path, pages=False, download=True):
     for name,url in targets:
         result, body = fetch(url); result['name']=name
         validate_document(name,result,body,project)
-        checks.append(result); required.append(result['passed'])
+        # Shared anonymous API quota is independent from public HTML/download
+        # availability. Preserve its failed result; never add a token or retry
+        # around it, and never label the API itself as passed.
+        quota_limited = (name in ('repository_api','release_api') and result.get('status')==403
+                         and result.get('rate_limit_remaining')=='0')
+        result['required_for_public_document_gate'] = not quota_limited
+        if quota_limited: result['advisory_limit']='shared anonymous API quota exhausted'
+        checks.append(result)
+        if not quota_limited: required.append(result['passed'])
     result, body=fetch('https://api.github.com/search/repositories?q=JPM-FatigueGuard+in:name')
     result['name']='github_internal_search';result['required']=False
     validate_document('github_internal_search',result,body,project)
@@ -141,7 +149,9 @@ def run(report_path, pages=False, download=True):
             result,body=fetch(project['website_candidate']+path); result['name']='pages:'+path
             validate_document(result['name'],result,body,project)
             checks.append(result);required.append(result['passed'])
-    report={'generated_at':datetime.now(timezone.utc).isoformat(),'passed':all(required),'credentials_used':False,
+    report={'generated_at':datetime.now(timezone.utc).isoformat(),'passed':all(required),'public_documents_and_integrity_passed':all(required),
+            'anonymous_api_passed':all(x['passed'] for x in checks if x['name'] in ('repository_api','release_api')),
+            'universal_discovery_gate':'open','credentials_used':False,
             'scope':'anonymous HTTP reachability and byte integrity; not search-engine indexing or external assistant validation',
             'installer_executed':False,'pages_tested':pages,'checks':checks}
     path=Path(report_path);path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(report,indent=2)+'\n')

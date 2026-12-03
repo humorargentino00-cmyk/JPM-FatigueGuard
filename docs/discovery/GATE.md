@@ -75,3 +75,11 @@ El gate no se cierra por mejorar un README. Se cierra por evidencias externas re
 - https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 - https://github.com/actions/configure-pages/blob/main/action.yml
 - https://docs.github.com/en/rest/repos/repos#update-a-repository
+
+## Probe limitations observed / Límites observados
+
+Run47142172731 returned HTTP200 for the repository, raw documents, release HTML/API and SHA256 file; GitHub internal name search found the exact repository and the real174309745-byte installer matched RC2's hash. Its overall result was false because the first strict release check incorrectly compared the API's `v1.1.0-rc.2` tag to display version `1.1.0-rc.2`; the probe comparison was corrected, not the release. The original failed report is preserved in anonymous-baseline-probe.json.
+
+Run47142532518 again fetched the public HTML/documents and correct installer, but its unauthenticated repository/release API requests returned403 with `X-RateLimit-Remaining: 0`. This is a real shared-IP anonymous API quota limit; no token or bypass is added. Its report is preserved in anonymous-api-rate-limit.json. A quota-exhausted API result remains failed and is separately reported as `anonymous_api_passed: false`; public document/download CI can still pass on its independent content/hash evidence. Wrong content, other HTTP failures or hash mismatch still fail the required document gate. Neither outcome closes universal discovery.
+
+Las respuestas200 y el hash real demuestran acceso público a esos documentos y bytes, no indexación. El403 con cuota0 se conserva como límite externo de API. El error inicial del prefijo de versión se reconoce como defecto de la sonda, no como un error de GitHub.
