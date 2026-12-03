@@ -49,6 +49,17 @@ class ContinuousTests(unittest.TestCase):
         self.feed(2.5, .1)
         self.assertEqual(sum(a[0][0] == State.DROWSY for a in self.alerts), count + 1)
 
+    def test_second_closure_alerts_during_held_drowsy_state(self):
+        self.feed(1)
+        self.feed(5, .1)
+        self.assertEqual(self.service._state, State.DROWSY)
+        self.assertEqual(sum(a[0][0] == State.DROWSY for a in self.alerts), 1)
+        self.feed(2)
+        self.assertEqual(self.service._state, State.DROWSY)  # recovery hysteresis
+        self.feed(5, .1)
+        self.assertLess(self.now, 30)
+        self.assertEqual(sum(a[0][0] == State.DROWSY for a in self.alerts), 2)
+
     def test_sustained_closure_repeats_without_alert_storm(self):
         self.feed(1)
         self.feed(65, .1)
@@ -223,3 +234,36 @@ class AsyncDeliveryDiagnosticsTests(unittest.TestCase):
             self.assertEqual(result['notification_delivery'], {'attempts': 4, 'failures': 2})
             self.assertNotIn('reason', str(result))
             service.close()
+
+
+class CoreClosureEventTests(unittest.TestCase):
+    def test_event_is_once_per_observed_prolonged_closure_at_every_sensitivity(self):
+        from fatigueguard.engine import Config, Engine
+        for sensitivity in ('low', 'normal', 'high'):
+            with self.subTest(sensitivity=sensitivity):
+                engine = Engine(Config(sensitivity=sensitivity))
+                events = []
+                t = 0.
+                # Two closures, separated by less than state recovery hysteresis.
+                for ear, count in ((.28, 10), (.1, 50), (.28, 20), (.1, 50)):
+                    for _ in range(count):
+                        t += .1
+                        result = engine.update(Sample(t, ear, .1, 0))
+                        if result.prolonged_eye_closure_event:
+                            events.append((t, result.closed_seconds, result.state))
+                self.assertEqual(len(events), 2)
+                threshold = 2 / {'low': .8, 'normal': 1., 'high': 1.2}[sensitivity]
+                for _, closed, state in events:
+                    self.assertGreaterEqual(closed, threshold)
+                    self.assertLess(closed, threshold + .11)
+                    self.assertEqual(state, State.DROWSY)
+
+    def test_unreliable_signal_cannot_retain_or_invent_closure_event(self):
+        from fatigueguard.engine import Engine
+        engine = Engine()
+        for i in range(31):
+            engine.update(Sample(i / 10, .1, .1, 0))
+        self.assertFalse(engine.update(Sample(3.1, 0, 0, 0, False)).prolonged_eye_closure_event)
+        self.assertFalse(engine.update(Sample(3.2, .1, .1, 0)).prolonged_eye_closure_event)
+        later = [engine.update(Sample(i / 10, .1, .1, 0)) for i in range(33, 57)]
+        self.assertEqual(sum(result.prolonged_eye_closure_event for result in later), 1)
