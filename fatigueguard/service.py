@@ -356,7 +356,8 @@ class MonitorService:
                     # PERCLOS may retain fatigue after eyes reopen. Track the
                     # lower current level so another closure still escalates.
                     self._last_alert_state = result.state
-                if escalated or self._last_alert is None or now - self._last_alert >= 30:
+                if (result.prolonged_eye_closure_event or escalated
+                        or self._last_alert is None or now - self._last_alert >= 30):
                     sound = self._preferences['sound'] and result.state in (State.FATIGUE, State.DROWSY)
                     visual = self._preferences['visual']
                     if sound or visual:

@@ -40,3 +40,5 @@ Automated Linux preflight: 116 tests,115 passed and1 Windows-only skip. An addit
 Final Linux preflight before Windows build: **120 tests:119 pass,1 Windows-specific skip**. Includes a real daemon subprocess replacement and stale endpoint cleanup. No webcam, audio or interactive tray test was run in Linux.
 
 Latest Linux suite including asynchronous notification-failure diagnostics: **121 tests,120 passed,1 Windows-specific skip**.
+
+Additional original-symptom regression: five seconds closed, two seconds open, five seconds closed now produces two Drowsy alerts before30 seconds even while state-recovery hysteresis retains Drowsy. A one-shot internal core event re-arms on observed reopening; sustained closure retains30-second reminders. No detection threshold was duplicated in adapters. Final Linux suite: **124 tests,123 passed,1 Windows-only skip**.
