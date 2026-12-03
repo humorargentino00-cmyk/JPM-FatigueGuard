@@ -162,7 +162,7 @@ Section "Aplicación" SecApp
   Delete "$SMPROGRAMS\JPM-FatigueGuard\Estado.lnk"
   CreateShortcut "$SMPROGRAMS\JPM-FatigueGuard\Desinstalar.lnk" "$INSTDIR\Uninstall.exe"
   WriteRegStr SHCTX "${REGKEY}" "DisplayName" "JPM-FatigueGuard"
-  WriteRegStr SHCTX "${REGKEY}" "DisplayVersion" "1.1.0"
+  WriteRegStr SHCTX "${REGKEY}" "DisplayVersion" "1.1.0-rc.2"
   WriteRegStr SHCTX "${REGKEY}" "Publisher" "JPM-FatigueGuard contributors"
   WriteRegStr SHCTX "${REGKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr SHCTX "${REGKEY}" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'

@@ -35,4 +35,4 @@ Single physical session, no terminal:
 
 Una única sesión física: instalar, abrir bandeja, autorizar, calibrar, probar tres cierres separados, alertas manuales y reales, pausa/reanudación, pérdida/retorno de señal, reinicio con opciones explícitas y desinstalación. Ninguna prueba física se simula desde CI.
 
-Automated Linux preflight: 116 tests discovered; final dependency-complete result is recorded in the PR. Desktop controller self-test writes a passing report without camera/tray interaction.
+Automated Linux preflight: 116 tests,115 passed and1 Windows-only skip. An additional real daemon process termination/replacement regression passes without enabling the camera; combined final results are recorded in the PR. Desktop controller self-test writes a passing report without camera/tray interaction.

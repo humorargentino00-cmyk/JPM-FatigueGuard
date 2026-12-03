@@ -129,7 +129,14 @@ def stop_daemon(directory=None, timeout=12):
     directory = Path(directory) if directory else config_dir()
     try: endpoint=read_private(directory/'runtime.json')
     except FileNotFoundError: return {'stopping':False,'already_stopped':True}
-    result=LocalClient(directory).request('POST','/v1/shutdown',{})
+    try:
+        result=LocalClient(directory).request('POST','/v1/shutdown',{})
+    except DaemonUnavailable:
+        # A crashed process can leave publication behind. Only the OS lock,
+        # never a PID guess, proves it is safe to remove stale publication.
+        with instance_lock(directory):
+            (directory/'runtime.json').unlink(missing_ok=True)
+        return {'stopping': False, 'already_stopped': True, 'stale_publication_removed': True}
     deadline=time.monotonic()+timeout
     while (directory/'runtime.json').exists() and time.monotonic()<deadline:
         time.sleep(.05)
