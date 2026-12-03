@@ -1,0 +1,38 @@
+# RC2 continuity / Continuidad RC2
+
+Baseline: main `3f5d2acd08c353afb98fe4e8d552a7059ec85927`; released RC1 source `da6f9cec2179787a8c09dfb383915e79a28d6328`. Audit found only main, one RC1 release, no existing issues or PRs. Tracking: issue #1.
+
+## Findings / Hallazgos
+
+The user reported one successful physical popup, followed by missing repeat alerts. This is a report, not a reproduced or fully diagnosed hardware result. Confirmed code defects: duplicate 30s cooldowns, incomplete alert rearming after recovery/downgrade, worker exits after three camera exceptions, failed capture reads treated as missing-face samples, and no usable desktop controls in RC1. Repeated closure regression includes residual PERCLOS keeping a lower fatigue state between closures.
+
+El usuario informó una primera alerta visual real y luego ausencia de alertas repetidas. No se atribuye una causa física única sin reproducirlo en la Lenovo. Se corrigieron controles de espera duplicados, rearme incompleto, abandono de la cámara tras tres errores y tratamiento incorrecto de lecturas fallidas.
+
+## Decisions / Decisiones
+
+One core + per-user daemon, existing protected loopback API and MCP remain. Windowless desktop tray controls the same daemon; no provider dependency. Startup is optional and per user, including global installations. Camera consent and automatic session resume are separate local opt-ins. Installing, importing MCP settings or opening the tray alone does not grant consent. A previously started session can resume only with both camera consent and resume opt-in. Pause/revoke prevents resumption. Exit stops monitoring.
+
+Un solo motor y daemon por usuario. La bandeja controla el motor existente; funciona sin IA abierta. Inicio con Windows opcional por usuario. Consentimiento de cámara y reanudación automática son decisiones locales separadas. Pausar/revocar impide reanudar. Salir detiene el monitoreo.
+
+Service owns sustained alert cadence (30 seconds); fresh episodes/escalation rearm without a second notifier cooldown. Windows visual alerts use native popups which expire after eight seconds. The tray lives in a separate process: no claim of tray-balloon delivery from daemon. In-memory diagnostics retain operational counts only, no event timelines, images, landmarks, ratios or credentials. A manual test alert tests notification delivery, not fatigue detection.
+
+Camera-open/read exceptions retry with bounded exponential delay until pause/revoke. Desktop reconnects a failed daemon; restoring capture after daemon restart requires the separate resume opt-in. Native camera/MediaPipe calls that never return are not guaranteed recoverable; do not close native capture from a competing thread. Windows security software, exclusive camera ownership, sleep/resume and device drivers still need physical tests. A killed desktop supervisor is recovered on next user launch/login, not automatically by itself.
+
+No fee/subscription added, no cloud camera processing, no public API/tunnel, no JPMsystem access. Assistants with local execution permissions can follow installation docs; web chat alone cannot install local software. Microsoft 365 tenant extension permission and local transport support remain unvalidated; this release is independent of them.
+
+## Validation gate / Puerta de validación
+
+Cloud test results and workflow links are recorded in the PR and release. Synthetic samples test state/alert logic only; official SDK tests validate transport only. Windows CI uses Windows Server 2022, not physical Windows 10/11. No stable declaration before Lenovo validation.
+
+Single physical session, no terminal:
+1. Run candidate installer; open FatigueGuard from finish page/Start. Verify tray, no console, camera initially off on clean profile.
+2. Choose Start/Resume; read and accept local camera notice. Calibrate ten seconds with eyes open.
+3. Check Normal then three separate 3–5s eye closures separated by 10–15s eyes-open recovery. Verify repeated visual/sound alerts. Avoid discomfort; stop if needed.
+4. Test manual alert; note Windows volume/notification policy. Verify head movement/yawn behavior and unreliable-signal handling without claiming clinical accuracy.
+5. Pause, confirm camera released; resume; disconnect/reconnect camera if practical. Check diagnostics after any failure.
+6. Enable startup and separately automatic resume only if desired. Sign out/in or restart; verify prior authorized session resumes and paused session does not.
+7. Exit, reopen, update candidate, uninstall. Confirm process exit, startup removal and file removal.
+
+Una única sesión física: instalar, abrir bandeja, autorizar, calibrar, probar tres cierres separados, alertas manuales y reales, pausa/reanudación, pérdida/retorno de señal, reinicio con opciones explícitas y desinstalación. Ninguna prueba física se simula desde CI.
+
+Automated Linux preflight: 116 tests discovered; final dependency-complete result is recorded in the PR. Desktop controller self-test writes a passing report without camera/tray interaction.

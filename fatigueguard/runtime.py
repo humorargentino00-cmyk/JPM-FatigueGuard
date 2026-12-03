@@ -88,7 +88,12 @@ class LocalClient:
 
 
 def command_prefix():
-    if getattr(sys, 'frozen', False): return [sys.executable]
+    if getattr(sys, 'frozen', False):
+        # Windowless desktop launcher shares resources but CLI/MCP needs real stdio.
+        executable = Path(sys.executable)
+        if executable.stem == 'fatigueguard-desktop':
+            executable = executable.with_name('fatigueguard.exe')
+        return [str(executable)]
     return [sys.executable, '-m', 'fatigueguard']
 
 

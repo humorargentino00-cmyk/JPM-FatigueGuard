@@ -1,3 +1,7 @@
+## RC2 work in progress / En preparación
+
+See [continuity](CONTINUITY-RC2.md) and GitHub issue #1. Repeated-alert and recovery regressions are automated; tray, webcam and notifications require physical Lenovo validation. This is not stable.
+
 # JPM-FatigueGuard universal 1.1 — verified candidate
 
 The existing repository now provides one reusable core, one local background service, a standard MCP stdio adapter, a private loopback REST API and CLI. No independent main GUI or AI provider is required. Engine, vision geometry and valid v1 calibration/preferences were reused. No JPMsystem files or services were modified.

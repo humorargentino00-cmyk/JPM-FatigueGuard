@@ -35,6 +35,8 @@ def main(argv=None):
     parser.add_argument('--version',action='version',version=__version__)
     parser.add_argument('--self-test',metavar='REPORT')
     sub=parser.add_subparsers(dest='command')
+    desktop=sub.add_parser('desktop', help='Open local tray controls without a terminal')
+    desktop.add_argument('--stop', action='store_true')
     daemon=sub.add_parser('daemon',help='Run shared local service (camera initially off)')
     daemon.add_argument('--background',action='store_true'); daemon.add_argument('--stop',action='store_true')
     for name in ('status','start','stop','calibrate','doctor','mcp'): sub.add_parser(name)
@@ -56,6 +58,9 @@ def main(argv=None):
             return run(args.self_test)
         if args.command is None:
             parser.print_help(); return 0
+        if args.command=='desktop':
+            from .desktop import main as desktop_main
+            return desktop_main(['--stop'] if args.stop else [])
         if args.command=='mcp':
             from .mcp_server import run
             run(); return 0

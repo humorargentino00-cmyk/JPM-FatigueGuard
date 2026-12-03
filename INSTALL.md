@@ -1,3 +1,5 @@
+> RC2 in preparation: windowless tray controls and a Start-menu launcher; no manual PowerShell. Open **JPM-FatigueGuard** after installation, right-click its tray icon → **Start / Resume** → local consent → **Calibrate**. Login startup and automatic monitoring resume are separate menu opt-ins. Runs without an AI assistant. Experimental until Lenovo hardware validation. [Continuity and physical checklist](docs/CONTINUITY-RC2.md).
+
 # Install, update and remove
 
 JPM-FatigueGuard 1.1 installs one command, `fatigueguard`. Its local daemon is shared by the CLI and MCP adapters for the current user. Installing for every user makes the executable available machine-wide; it does **not** share consent, camera access, configuration or authentication tokens between users.

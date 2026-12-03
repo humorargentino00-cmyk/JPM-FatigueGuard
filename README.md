@@ -1,3 +1,5 @@
+> RC2 in preparation: windowless tray controls and a Start-menu launcher; no manual PowerShell. Open **JPM-FatigueGuard** after installation, right-click its tray icon → **Start / Resume** → local consent → **Calibrate**. Login startup and automatic monitoring resume are separate menu opt-ins. Runs without an AI assistant. Experimental until Lenovo hardware validation. [Continuity and physical checklist](docs/CONTINUITY-RC2.md).
+
 # JPM-FatigueGuard — universal local MCP fatigue-prevention tool
 
 [Español](README.es.md) · [Install / update / remove](INSTALL.md) · [AI integrations](docs/INTEGRATIONS.md) · [Local API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md)
