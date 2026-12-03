@@ -1,0 +1,14 @@
+{
+  "observed_at": "2026-12-03T19:18:07.201725+00:00",
+  "surface": "ChatGPT Work web tool",
+  "name_query": "\"JPM-FatigueGuard\"",
+  "name_query_result": "Empty search results",
+  "exact_urls": {
+    "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard": "not accessible via this tool",
+    "https://raw.githubusercontent.com/humorargentino00-cmyk/JPM-FatigueGuard/main/README.md": "not accessible via this tool",
+    "https://api.github.com/repos/humorargentino00-cmyk/JPM-FatigueGuard": "not accessible via this tool"
+  },
+  "http_status_from_github_obtained": false,
+  "universal_discovery_resolved": false,
+  "copilot_claude_gemini_sessions_executed": false
+}
