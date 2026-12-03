@@ -91,7 +91,8 @@ Check-Native
 Remove-Item Env:FG_SHORTCUT_TARGET
 Remove-Item Env:FG_EXPECTED_TARGET
 # Exercise update with the installed idle daemon running; update must stop it.
-$probe = Start-Process -FilePath $installedBinary -ArgumentList 'status' -PassThru -Wait
+$probe = Start-Process -FilePath $installedBinary -ArgumentList 'status' -PassThru
+if (-not $probe.WaitForExit(30000)) { $probe.Kill(); throw 'Installed idle daemon probe timeout.' }
 if ($probe.ExitCode -ne 0) { throw 'Installed idle daemon failed.' }
 $upgrade = Start-Process -FilePath $setup -ArgumentList ('/S /D=' + $testInstall) -PassThru
 if (-not $upgrade.WaitForExit(120000)) { $upgrade.Kill(); throw 'Candidate upgrade timeout.' }
