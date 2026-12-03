@@ -39,12 +39,12 @@ def build(destination=None):
         structured = {'@context':'https://schema.org','@type':'SoftwareApplication','name':project['name'],'url':canonical,'description':description,'operatingSystem':release['target'],'softwareVersion':release['version'],'applicationCategory':'UtilitiesApplication','downloadUrl':release['installer_url'],'isAccessibleForFree':True,'license':project['repository']+'/blob/main/LICENSE'}
         e = html.escape
         links = [
-            ('README', project['repository']+'/blob/main/README'+('.es' if es else '')+'.md'),
-            ('Install / Instalar', project['repository']+'/blob/main/INSTALL'+('.es' if es else '')+'.md'),
-            ('AI install / IA', project['repository']+'/blob/main/INSTALL_WITH_AI.md'),
-            ('MCP / API', project['repository']+'/blob/main/docs/INTEGRATIONS.md'),
-            ('Validation / Validación', project['repository']+'/blob/main/docs/CONTINUITY-RC2.md'),
-            ('Discovery gate / Descubribilidad', project['repository']+'/blob/main/docs/discovery/GATE.md'),
+            ('README', base+'README'+('.es' if es else '')+'.md'),
+            ('Install / Instalar', base+'INSTALL'+('.es' if es else '')+'.md'),
+            ('AI install / IA', base+'INSTALL_WITH_AI.md'),
+            ('MCP / API', base+'docs/INTEGRATIONS.md'),
+            ('Validation / Validación', base+'docs/CONTINUITY-RC2.md'),
+            ('Discovery gate / Descubribilidad', base+'docs/discovery/GATE.md'),
             ('project.json', base+'project.json'), ('llms.txt', base+'llms.txt')]
         document = f'''<!doctype html>
 <html lang="{language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -78,6 +78,9 @@ def build(destination=None):
         target = out/relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT/relative, target)
+    for path in (ROOT/'docs/discovery').glob('*.json'):
+        target=out/'docs/discovery'/path.name
+        shutil.copyfile(path,target)
     full = '# JPM-FatigueGuard public reference\n\n' + '\n\n'.join(
         '# Source: '+relative+'\n\n'+(ROOT/relative).read_text()
         for relative in ['INSTALL.md','INSTALL.es.md','INSTALL_WITH_AI.md','docs/discovery/GATE.md'])

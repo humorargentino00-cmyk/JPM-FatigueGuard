@@ -35,6 +35,18 @@ class PublicSiteTests(unittest.TestCase):
             self.assertTrue((out/'AGENTS.md').is_file())
             self.assertFalse((out/'fatigueguard/service.py').exists())
             self.assertFalse((out/'consent.json').exists())
+            class Links(HTMLParser):
+                def __init__(self): super().__init__();self.links=[]
+                def handle_starttag(self,tag,attrs):
+                    if tag=='a': self.links.append(dict(attrs).get('href',''))
+            for page in ('index.html','es/index.html'):
+                parser=Links();parser.feed((out/page).read_text())
+                for link in parser.links:
+                    if link.startswith(project['website_candidate']):
+                        relative=link.removeprefix(project['website_candidate'])
+                        target=out/(relative+'index.html' if not relative or relative.endswith('/') else relative)
+                        self.assertTrue(target.is_file(),link)
+
             self.assertIn('Allow: /',(out/'robots.txt').read_text())
             self.assertFalse(json.loads((out/'project.json').read_text())['release']['stable'])
             self.assertFalse(json.loads((out/'project.json').read_text())['release']['winget_published'])
