@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "stage": "exact-main-current-user-and-frozen-validation",
+  "stage": "exact-main-frozen-current-user-global-and-release-validation",
   "source_sha": "3c90574ea432b0bca2c0541d4915b4fcb3327867",
   "run_id": 47126331007,
   "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/actions/runs/47126331007",
@@ -17,5 +17,10 @@
   "audio_visual_delivery_tested": false,
   "physical_windows_10_11_tested": false,
   "global_validation_run": 47128219517,
-  "global_result": "pending"
+  "global_result": "passed",
+  "global_run_url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/actions/runs/47128219517",
+  "publication_run": 47128561490,
+  "release_url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0-rc.2",
+  "installer_sha256": "d97ea9af9addf438f730e46f10523b8a7edc3134326a2ce2bdbd8a8ad4158573",
+  "installer_size": 174309745
 }
