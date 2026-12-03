@@ -46,3 +46,19 @@ Additional original-symptom regression: five seconds closed, two seconds open, f
 Code PR #2 merged as3d8d44ef18dd8ee5a7e5a0d22b11e51859c3e13e after Windows success on1021d46. PR #4 restored the existing headless Linux/macOS login command while retaining the already tested Windows launch command; its Linux rerun passed124 tests (123pass/1skip). Final code main merge: **3c90574ea432b0bca2c0541d4915b4fcb3327867**. Distribution remains blocked until its main build and global installer check succeed. Physical acceptance remains open in issue #1.
 
 Exact-main build succeeded: https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/actions/runs/47126331007 (source3c90574ea432b0bca2c0541d4915b4fcb3327867). Windows124 tests:118 pass,6 platform skips. Frozen desktop GUI subsystem/imports, native resource/model smoke, current-user install, update with idle daemon running, private API, official MCP current/legacy and uninstall/PATH restoration all passed. All-users validation started: https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/actions/runs/47128219517. Publication remains gated on its success.
+
+## Cloud close / Cierre de nube
+
+RC2 published as an experimental prerelease, not stable:
+https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0-rc.2
+
+Installer: JPM-FatigueGuard-1.1.0-Setup.exe (174309745 bytes).
+SHA256: d97ea9af9addf438f730e46f10523b8a7edc3134326a2ce2bdbd8a8ad4158573
+Verified code/tag:3c90574ea432b0bca2c0541d4915b4fcb3327867.
+Main build47126331007, all-users check47128219517 and publication47128561490 all succeeded. Eleven public assets include installer/hash and frozen, desktop-controller, SDK/API, per-user and all-users reports. Windows Server2022 checks actual installation/removal and ACL/junction handling; it is not physical Lenovo, webcam, notification delivery, reboot/UAC or independent-user validation.
+
+PRs #2 (core/desktop), #4 (preserve non-Windows startup), #3 (English/Spanish delivery documentation) merged. Microsoft365 work-account integration remains pending; local operation needs no AI host. No JPMsystem changes or paid services were introduced. Source-code comparison of tested working files against merged main had no runtime/build/test differences.
+
+Next session is physical acceptance only, using installer and FG tray menu. No PowerShell, code copying, configuration-file editing, or new development environment is required for normal use. Follow the single checklist above; keep issue #1 open until results are recorded. A reported failure must be diagnosed honestly, not converted into a stable claim. Known native-driver/tray crash limits remain documented.
+
+Cierre: candidata publicada con evidencias automáticas. Falta la única sesión física en Lenovo (cámara, alertas repetidas, bandeja, inicio/reanudación y desinstalación). No se declara estable ni compatibilidad real de clientes de IA sin sus pruebas.
