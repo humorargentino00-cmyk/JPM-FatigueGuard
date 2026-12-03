@@ -93,3 +93,10 @@ Pages run [47144074806](https://github.com/humorargentino00-cmyk/JPM-FatigueGuar
 To unblock, an authenticated existing repository administrator must enable Pages with GitHub Actions in Settings → Pages. The same signed-in session can apply the reviewed About description, topics and homepage from discovery/project.json (homepage only after Pages is verified). Then rerun the failed Pages workflow and verify its public content; no password in chat, new personal-access token, paid service or security bypass is needed. The editing browser was signed out; repository About metadata is still unapplied.
 
 La auditoría anónima real pasó. La página está preparada, pero publicar requiere habilitar Pages una vez con la cuenta administradora. Descripción/topics/homepage siguen pendientes de aplicación autenticada. El gate permanece abierto: ni la publicación futura ni un HTTP200 prueban descubrimiento por todos los asistentes. WinGet sigue como evaluación sin envío; las sesiones de Claude y Gemini no fueron ejecutadas.
+
+
+## Pages enablement follow-up — 2026-12-03
+
+The owner selected GitHub Actions in Pages settings. The repository API now reports `has_pages: true`. Run 47183765950 attempt 2 passed configure-pages, six discovery tests, build and upload; deployment immediately listed zero artifacts. Attempt 3 listed two `github-pages` artifacts and rejected their ambiguous name. Neither attempt reached public URL verification. The workflow now names the upload and deployment artifact with `github.run_attempt` so retries cannot select an earlier attempt. Public deployment and anonymous verification remain pending until a successful run; this is not an indexing or vendor-discovery pass.
+
+El propietario habilitó Pages con GitHub Actions. La API confirma `has_pages: true`. Los intentos 2 y 3 superaron configuración, seis pruebas, construcción y subida; el despliegue falló primero al listar cero artefactos y después por dos artefactos con el mismo nombre. Se identifica cada artefacto por intento. La publicación pública y su comprobación siguen pendientes hasta completar el flujo. No se modifica RC2.
