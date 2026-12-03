@@ -77,3 +77,5 @@ El inicio automático es opcional y personal: `fatigueguard autostart enable` re
 
 
 [Descargar el candidato experimental verificado](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0-rc.2).
+
+En Linux/macOS el inicio optativo conserva el daemon inactivo sin escritorio; los controles de bandeja descriptos corresponden a Windows. La cámara y las alertas en otras plataformas siguen requiriendo validación física propia.

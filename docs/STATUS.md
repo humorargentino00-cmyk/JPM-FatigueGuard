@@ -1,6 +1,6 @@
 ## RC2 candidate / Candidata experimental
 
-See [continuity](CONTINUITY-RC2.md) and GitHub issue #1. Repeated-alert and recovery regressions are automated; tray, webcam and notifications require physical Lenovo validation. This is not stable.
+Code PRs #2 and #4 are merged. Exact-main build47126331007, global installation and RC2 publication are pending. Physical acceptance remains open in issue #1. See [continuity](CONTINUITY-RC2.md). Repeated-alert and recovery regressions are automated; tray, webcam and notifications require physical Lenovo validation. This is not stable.
 
 # JPM-FatigueGuard universal 1.1 — verified candidate
 

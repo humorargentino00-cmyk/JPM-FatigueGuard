@@ -42,3 +42,5 @@ Final Linux preflight before Windows build: **120 tests:119 pass,1 Windows-speci
 Latest Linux suite including asynchronous notification-failure diagnostics: **121 tests,120 passed,1 Windows-specific skip**.
 
 Additional original-symptom regression: five seconds closed, two seconds open, five seconds closed now produces two Drowsy alerts before30 seconds even while state-recovery hysteresis retains Drowsy. A one-shot internal core event re-arms on observed reopening; sustained closure retains30-second reminders. No detection threshold was duplicated in adapters. Final Linux suite: **124 tests,123 passed,1 Windows-only skip**.
+
+Code PR #2 merged as3d8d44ef18dd8ee5a7e5a0d22b11e51859c3e13e after Windows success on1021d46. PR #4 restored the existing headless Linux/macOS login command while retaining the already tested Windows launch command; its Linux rerun passed124 tests (123pass/1skip). Final code main merge: **3c90574ea432b0bca2c0541d4915b4fcb3327867**. Distribution remains blocked until its main build and global installer check succeed. Physical acceptance remains open in issue #1.
