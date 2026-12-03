@@ -1,5 +1,7 @@
 # JPM-FatigueGuard
 
+Discovery status: OPEN. No universal indexing or vendor retrieval claim. Public facts: discovery/project.json. Evaluation/evidence: docs/discovery/GATE.md. Cross-assistant protocol: docs/discovery/ASSISTANT-TESTS.md. WinGet evaluation: docs/discovery/WINGET.md.
+
 > Open-source local fatigue-prevention indicators for computer users, with one provider-independent core, a background daemon, official MCP stdio interface and authenticated loopback REST API.
 
 - Repository: https://github.com/humorargentino00-cmyk/JPM-FatigueGuard

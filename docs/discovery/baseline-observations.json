@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "gate": "open",
+  "baseline_main": "bfcf081fbe4ec443e8c41762b0dcfac6c7ed5305",
+  "authenticated_github": {"public": true, "description": null, "topics": [], "homepage": null, "has_pages": false},
+  "signed_out_cloud_chrome": {"repository_root_rendered": true, "readme_rendered": true, "public_label_rendered": true, "authentication_used": false},
+  "chatgpt_work_web_tool": {
+    "exact_repository_url": "not accessible via this tool",
+    "raw_readme_url": "not accessible via this tool",
+    "name_queries": ["\"JPM-FatigueGuard\"", "site:github.com/humorargentino00-cmyk/JPM-FatigueGuard"],
+    "relevant_name_result_observed": false,
+    "scope": "current Work tool responses only; not all ChatGPT products or all search indexes"
+  },
+  "microsoft_copilot": {"status": "failure reported by user", "account_type": "work", "independently_run_by_this_gate": false},
+  "claude": {"status": "pending real session"},
+  "gemini": {"status": "pending real session"},
+  "local_scratch_http": {"result": "DNS resolution failed under environment network restrictions", "repository_http_response_obtained": false},
+  "github_robots": {"source": "https://github.com/robots.txt", "observed_named_agents": ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User"], "restricted_path_examples": ["/*/tree/", "/*/raw/", "/*/archive/", "/search$"], "repository_root_blanket_disallow_observed": false},
+  "installer_executed": false,
+  "camera_activated": false,
+  "external_provider_results_simulated": false
+}
