@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "stage": "exact-main-current-user-and-frozen-validation",
+  "source_sha": "3c90574ea432b0bca2c0541d4915b4fcb3327867",
+  "run_id": 47126331007,
+  "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/actions/runs/47126331007",
+  "operating_system": "Windows Server 2022 GitHub-hosted runner",
+  "tests": 124,
+  "passed_count": 118,
+  "skipped": 6,
+  "windowless_gui_subsystem_checked": true,
+  "desktop_imports_and_safe_controller_smoke": true,
+  "current_user_install_update_uninstall": true,
+  "api_and_official_mcp_stdio_auto_legacy": true,
+  "webcam_tested": false,
+  "interactive_tray_tested": false,
+  "audio_visual_delivery_tested": false,
+  "physical_windows_10_11_tested": false,
+  "global_validation_run": 47128219517,
+  "global_result": "pending"
+}
