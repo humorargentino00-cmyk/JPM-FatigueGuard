@@ -1,4 +1,4 @@
-> RC2 en preparación: controles desde la bandeja y acceso desde Inicio, sin PowerShell. Al terminar el instalador, abrí **JPM-FatigueGuard**; clic derecho en su icono junto al reloj → **Iniciar / Reanudar** → consentimiento → **Calibrar**. Inicio con Windows y reanudación automática se habilitan por separado desde el menú. Funciona sin un asistente abierto. Sigue siendo experimental hasta validar la Lenovo. [Continuidad y prueba física](docs/CONTINUITY-RC2.md).
+> Candidata experimental RC2: controles desde la bandeja y acceso desde Inicio, sin PowerShell. Al terminar el instalador, abrí **JPM-FatigueGuard**; clic derecho en su icono junto al reloj → **Iniciar / Reanudar** → consentimiento → **Calibrar**. Inicio con Windows y reanudación automática se habilitan por separado desde el menú. Funciona sin un asistente abierto. Sigue siendo experimental hasta validar la Lenovo. [Continuidad y prueba física](docs/CONTINUITY-RC2.md).
 
 # Instalar, actualizar y desinstalar
 
@@ -8,23 +8,21 @@ Instalar no habilita la cámara, no configura inicio automático, no concede per
 
 ## Instalador Windows 10/11 de 64 bits
 
-Ejecutá `JPM-FatigueGuard-1.1.0-Setup.exe`. La opción predeterminada instala para **tu usuario**, sin permisos de administrador. **Todos los usuarios** instala en Program Files y solicita elevación explícita. El comando queda agregado al PATH correspondiente; abrí una terminal nueva:
+Ejecutá `JPM-FatigueGuard-1.1.0-Setup.exe`. La opción predeterminada instala para **tu usuario**, sin administrador. **Todos los usuarios** instala en Program Files y solicita elevación explícita. No necesitás abrir PowerShell ni instalar Python.
 
-```powershell
-fatigueguard --help
-fatigueguard doctor
-fatigueguard status
-```
+1. Dejá seleccionado **Abrir JPM-FatigueGuard** al finalizar, o abrilo desde Inicio de Windows.
+2. Hacé clic derecho en el icono **FG** junto al reloj; puede estar dentro de la flecha de iconos ocultos.
+3. Elegí **Iniciar / Reanudar** y aceptá el aviso local de cámara. Compartir con IA sigue apagado.
+4. Elegí **Calibrar** y mirá al frente con ojos abiertos durante diez segundos.
+5. Desde el mismo menú usá **Pausar**, **Sensibilidad**, **Alertas sonoras**, **Alertas visuales**, **Probar alerta** y **Diagnóstico**.
 
-El instalador no está firmado. Comprobá su SHA256 publicado. La compilación y las pruebas automatizadas no certifican precisión de detección ni reemplazan la prueba física de webcam.
+**Iniciar con Windows** es opcional. **Reanudar automáticamente** requiere otra elección local para continuar una sesión previamente iniciada. Pausar, revocar o salir impide reanudarla. Funciona sin ninguna IA abierta. Los errores de captura provocan reintentos; la bandeja puede reemplazar un daemon fallido mientras siga funcionando. No se garantiza recuperar un controlador nativo bloqueado indefinidamente ni un fallo de la propia bandeja.
 
-Antes de actualizar, detené el daemon y ejecutá el nuevo instalador usando el mismo alcance:
+El instalador no está firmado. Comprobá su SHA256 y respetá las decisiones de seguridad de Windows y de tu organización. CI no certifica precisión de webcam, sonido, interacción con bandeja ni reinicio físico.
 
-```powershell
-fatigueguard daemon --stop
-```
+Para actualizar, ejecutá el nuevo instalador con el mismo alcance. Detiene la bandeja y el motor de tu usuario antes de reemplazar archivos. Si usás clientes MCP, reinicialos después. No necesitás terminal.
 
-En una instalación global, cada usuario conectado debe detener su propio daemon antes de reemplazar los archivos. Desinstalá desde Configuración de Windows o `Uninstall.exe`. Se eliminan ejecutables, accesos, registro del instalador y la entrada de PATH agregada; se conservan preferencias y calibración personales. El desinstalador detiene el daemon del usuario que lo ejecuta y no borra la configuración de otros usuarios.
+En una instalación global, cada usuario conectado debe elegir Salir en su bandeja antes de reemplazar los archivos. Desinstalá desde Configuración de Windows o `Uninstall.exe`. Se eliminan ejecutables, accesos, registro del instalador y la entrada de PATH agregada; se conservan preferencias y calibración personales. El desinstalador detiene el daemon del usuario que lo ejecuta y no borra la configuración de otros usuarios.
 
 Para migrar desde la interfaz 1.0, cerrala primero. El instalador retira el ejecutable/acceso anterior y la entrada de inicio automático de la cuenta que instala. El administrador no modifica el inicio automático de otras cuentas: cada usuario que usó 1.0 debe deshabilitar su entrada anterior antes de migrar. El consentimiento de la interfaz vieja no habilita la cámara del daemon nuevo.
 
@@ -78,4 +76,4 @@ Consultá `fatigueguard --help` para calibración, monitoreo e integración. Con
 El inicio automático es opcional y personal: `fatigueguard autostart enable` registra la bandeja al iniciar sesión; `fatigueguard autostart disable` lo quita. Iniciar sesión por sí solo no habilita el monitoreo: se requieren consentimiento de cámara, reanudación automática explícita y una sesión previa sin pausar. Deshabilitá ese inicio antes de quitar una instalación Python/pipx. Instalar globalmente no crea entradas de inicio para otros usuarios.
 
 
-[Descargar el candidato experimental verificado](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0-rc.1).
+[Descargar el candidato experimental verificado](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0-rc.2).

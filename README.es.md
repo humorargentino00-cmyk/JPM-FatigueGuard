@@ -1,4 +1,4 @@
-> RC2 en preparación: controles desde la bandeja y acceso desde Inicio, sin PowerShell. Al terminar el instalador, abrí **JPM-FatigueGuard**; clic derecho en su icono junto al reloj → **Iniciar / Reanudar** → consentimiento → **Calibrar**. Inicio con Windows y reanudación automática se habilitan por separado desde el menú. Funciona sin un asistente abierto. Sigue siendo experimental hasta validar la Lenovo. [Continuidad y prueba física](docs/CONTINUITY-RC2.md).
+> Candidata experimental RC2: controles desde la bandeja y acceso desde Inicio, sin PowerShell. Al terminar el instalador, abrí **JPM-FatigueGuard**; clic derecho en su icono junto al reloj → **Iniciar / Reanudar** → consentimiento → **Calibrar**. Inicio con Windows y reanudación automática se habilitan por separado desde el menú. Funciona sin un asistente abierto. Sigue siendo experimental hasta validar la Lenovo. [Continuidad y prueba física](docs/CONTINUITY-RC2.md).
 
 # JPM-FatigueGuard — herramienta universal local de fatiga con MCP
 
@@ -8,9 +8,13 @@
 
 El candidato **1.1.0** reutiliza el motor, la calibración y la geometría facial existentes. Sustituye la interfaz obligatoria por un daemon compartido. La interfaz v1 se conserva como texto histórico en `docs/archive/`, fuera del paquete ejecutable.
 
+## Uso normal en Windows
+
+Instalá, abrí **JPM-FatigueGuard** desde Inicio y usá el icono junto al reloj: **Iniciar / Reanudar → consentimiento → Calibrar**. No necesitás una terminal ni mantener una IA abierta. Inicio con Windows y reanudación automática son opciones separadas. Para actualizar, ejecutá el nuevo instalador en el mismo alcance.
+
 ## Instalación y uso desde una IA
 
-Para Windows 10/11 x64, [descargá el candidato 1.1](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.1/JPM-FatigueGuard-1.1.0-Setup.exe). La instalación automática fue probada en Windows Server 2022; falta la prueba física en Windows 10/11. El instalador instala el comando `fatigueguard` persistentemente para tu usuario o para todos los usuarios con elevación explícita. Con Python 3.12 y pipx:
+Para Windows 10/11 x64, [descargá el candidato 1.1](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/JPM-FatigueGuard-1.1.0-Setup.exe). La instalación automática fue probada en Windows Server 2022; falta la prueba física en Windows 10/11. El instalador instala el comando `fatigueguard` persistentemente para tu usuario o para todos los usuarios con elevación explícita. Con Python 3.12 y pipx:
 
 ```sh
 pipx install --python python3.12 "jpm-fatigueguard[vision] @ git+https://github.com/humorargentino00-cmyk/JPM-FatigueGuard.git"

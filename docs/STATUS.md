@@ -1,4 +1,4 @@
-## RC2 work in progress / En preparación
+## RC2 candidate / Candidata experimental
 
 See [continuity](CONTINUITY-RC2.md) and GitHub issue #1. Repeated-alert and recovery regressions are automated; tray, webcam and notifications require physical Lenovo validation. This is not stable.
 
