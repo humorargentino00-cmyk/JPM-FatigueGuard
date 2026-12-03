@@ -159,6 +159,10 @@ Section "Aplicación" SecApp
   CreateDirectory "$SMPROGRAMS\JPM-FatigueGuard"
   Delete "$SMPROGRAMS\JPM-FatigueGuard\JPM-FatigueGuard.lnk"
   CreateShortcut "$SMPROGRAMS\JPM-FatigueGuard\JPM-FatigueGuard.lnk" "$INSTDIR\fatigueguard-desktop.exe"
+  ReadRegStr $0 HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "JPM-FatigueGuard"
+  ${If} $0 != ""
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "JPM-FatigueGuard" '$\"$INSTDIR\fatigueguard-desktop.exe$\"'
+  ${EndIf}
   Delete "$SMPROGRAMS\JPM-FatigueGuard\Estado.lnk"
   CreateShortcut "$SMPROGRAMS\JPM-FatigueGuard\Desinstalar.lnk" "$INSTDIR\Uninstall.exe"
   WriteRegStr SHCTX "${REGKEY}" "DisplayName" "JPM-FatigueGuard"

@@ -26,6 +26,7 @@ class DesktopController:
         self.client = None
         self._epoch = None
         self._initialized = False
+        self._active_session_requested = False
         self._lock = threading.RLock()
         self._settings = self._load()
         self.current = {'monitoring': False, 'state': 'Sin señal fiable', 'error': None}
@@ -56,6 +57,8 @@ class DesktopController:
     def initialize(self):
         """Only a previous independent persistent-resume opt-in may start capture."""
         with self._lock:
+            self._active_session_requested = (self.resume_enabled and
+                self._settings['desired_monitoring'] and self.consent.get()['camera'])
             if not self.resume_enabled:
                 self._save(desired_monitoring=False)
             return self.refresh(initial=True)
@@ -69,11 +72,14 @@ class DesktopController:
                 except FileNotFoundError:
                     epoch = None
                 restarted = self._epoch is not None and epoch != self._epoch
-                should_resume = self.resume_enabled and self._settings['desired_monitoring']
-                if (initial or not self._initialized or restarted) and should_resume and self.consent.get()['camera']:
+                if not self.consent.get()['camera']:
+                    self._active_session_requested = False
+                    self._save(desired_monitoring=False)
+                if (initial or not self._initialized or restarted) and self._active_session_requested:
                     self.current = self._request('POST', '/v1/start', {})
                 elif self._epoch is not None and not restarted and not self.current['monitoring']:
                     # Respect a pause/revoke requested through an alternative local client.
+                    self._active_session_requested = False
                     self._save(desired_monitoring=False)
                 self._epoch = epoch
                 self._initialized = True
@@ -89,11 +95,13 @@ class DesktopController:
                     return False
                 self.consent.set_camera(True)
             self.current = self._request('POST', '/v1/start', {})
+            self._active_session_requested = True
             self._save(desired_monitoring=True)
             return True
 
     def pause(self):
         with self._lock:
+            self._active_session_requested = False
             self._save(desired_monitoring=False)
             self.current = self._request('POST', '/v1/stop', {})
             return self.current
@@ -108,6 +116,7 @@ class DesktopController:
         self.current = self._request('POST', '/v1/configure', settings)
 
     def revoke(self):
+        self._active_session_requested = False
         self._save(desired_monitoring=False, resume_on_launch=False)
         self.consent.revoke()
         self.current = self._request('POST', '/v1/stop', {})
@@ -260,6 +269,7 @@ def run_tray(controller):
         quit_event.set()
         try:
             # Exit must not spawn a replacement daemon merely to stop it.
+            controller._active_session_requested = False
             controller._save(desired_monitoring=False)
             if controller.client is not None:
                 controller.client.request('POST', '/v1/stop', {})

@@ -16,7 +16,7 @@ Un solo motor y daemon por usuario. La bandeja controla el motor existente; func
 
 Service owns sustained alert cadence (30 seconds); fresh episodes/escalation rearm without a second notifier cooldown. Windows visual alerts use native popups which expire after eight seconds. The tray lives in a separate process: no claim of tray-balloon delivery from daemon. In-memory diagnostics retain operational counts only, no event timelines, images, landmarks, ratios or credentials. A manual test alert tests notification delivery, not fatigue detection.
 
-Camera-open/read exceptions retry with bounded exponential delay until pause/revoke. Desktop reconnects a failed daemon; restoring capture after daemon restart requires the separate resume opt-in. Native camera/MediaPipe calls that never return are not guaranteed recoverable; do not close native capture from a competing thread. Windows security software, exclusive camera ownership, sleep/resume and device drivers still need physical tests. A killed desktop supervisor is recovered on next user launch/login, not automatically by itself.
+Camera-open/read exceptions retry with bounded exponential delay until pause/revoke. Desktop reconnects a failed daemon and restores a manually started session while that same tray remains alive. Starting a new tray/login still requires the independent persistent resume opt-in. Native camera/MediaPipe calls that never return are not guaranteed recoverable; do not close native capture from a competing thread. Windows security software, exclusive camera ownership, sleep/resume and device drivers still need physical tests. A killed desktop supervisor is recovered on next user launch/login, not automatically by itself.
 
 No fee/subscription added, no cloud camera processing, no public API/tunnel, no JPMsystem access. Assistants with local execution permissions can follow installation docs; web chat alone cannot install local software. Microsoft 365 tenant extension permission and local transport support remain unvalidated; this release is independent of them.
 
@@ -36,3 +36,5 @@ Single physical session, no terminal:
 Una única sesión física: instalar, abrir bandeja, autorizar, calibrar, probar tres cierres separados, alertas manuales y reales, pausa/reanudación, pérdida/retorno de señal, reinicio con opciones explícitas y desinstalación. Ninguna prueba física se simula desde CI.
 
 Automated Linux preflight: 116 tests,115 passed and1 Windows-only skip. An additional real daemon process termination/replacement regression passes without enabling the camera; combined final results are recorded in the PR. Desktop controller self-test writes a passing report without camera/tray interaction.
+
+Final Linux preflight before Windows build: **120 tests:119 pass,1 Windows-specific skip**. Includes a real daemon subprocess replacement and stale endpoint cleanup. No webcam, audio or interactive tray test was run in Linux.

@@ -24,7 +24,7 @@ An assistant with local command execution may help install and configure this pa
 
 ## Camera and sharing are separate opt-ins
 
-Installation, login startup and MCP connection leave the camera **off**. Read the implications, then grant locally:
+Installation and MCP connection do not grant camera access. From the tray, choose Start / Resume and confirm the camera notice; sharing remains separately disabled. Startup is idle unless you explicitly enabled resuming a previously authorized session. Advanced CLI equivalent:
 
 ```sh
 fatigueguard consent grant --camera
@@ -36,7 +36,7 @@ fatigueguard stop
 fatigueguard consent revoke
 ```
 
-Each grant prompts for explicit confirmation. `--accept` is for a user-authorized noninteractive command, never implied consent. MCP and HTTP have **no grant tool or route**. They may revoke permission. Granting consent never starts capture by itself. Configure sensitivity (`low`, `normal`, `high`) and visual/sound alerts with `fatigueguard configure --help`; optional `fatigueguard autostart enable` starts only an idle service on login.
+Each grant prompts for explicit confirmation. `--accept` is for a user-authorized noninteractive command, never implied consent. MCP and HTTP have **no grant tool or route**. They may revoke permission. Granting consent never starts capture by itself. Configure sensitivity (`low`, `normal`, `high`) and visual/sound alerts with `fatigueguard configure --help`; optional `fatigueguard autostart enable` starts the tray on login. Automatic monitoring additionally requires the separate local resume opt-in and an unpaused prior session.
 
 Images, video and audio are never recorded, persisted, returned by tools or transmitted by this application. Facial processing is local. MCP returns only a coarse status after sharing consent; **an AI host may send that text to its cloud model**. This is different from local image processing. Revocation cannot erase text an assistant already received. No tunnel or public endpoint is required or provided.
 
@@ -62,3 +62,5 @@ python -m fatigueguard daemon --stop
 Use Python 3.12 for the pinned vision wheels. The API binds only to `127.0.0.1` with a private per-user bearer token, rejects browser origins and has no image endpoints. See [security](SECURITY.md), [audit](docs/ARCHITECTURE_AUDIT.md) and [validation record](docs/STATUS.md). Linux SDK/CLI/API tests are distinct from Windows installation and actual vendor-client/webcam tests. Legacy v1 Windows evidence is historical and does not certify v1.1.
 
 **License:** MIT for project code; dependencies retain their licenses. [Third-party notices](docs/THIRD_PARTY.md).
+
+[Installation assisted by a local AI / Instalación asistida por IA local](INSTALL_WITH_AI.md).

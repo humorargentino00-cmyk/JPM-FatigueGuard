@@ -108,6 +108,35 @@ class DesktopTests(unittest.TestCase):
         self.controller.refresh()
         self.assertEqual(len(self.starts()), 2)
 
+    def test_manual_session_recovers_without_login_resume_opt_in(self):
+        self.controller.initialize()
+        self.assertFalse(self.controller.resume_enabled)
+        self.controller.resume(lambda: True)
+        self.client.monitoring = False
+        self.client.epoch = 'restarted-during-active-session'
+        self.client.publish()
+        self.controller.refresh()
+        self.controller.refresh()
+        self.assertEqual(len(self.starts()), 2)
+        self.assertTrue(self.client.monitoring)
+        # A completely new tray process must remain idle despite the old desired flag.
+        self.client.monitoring = False
+        replacement = DesktopController(self.path, connect=lambda _: self.client)
+        replacement.initialize()
+        self.assertEqual(len(self.starts()), 2)
+        self.assertFalse(self.client.monitoring)
+        self.assertFalse(read_private(replacement.path)['desired_monitoring'])
+
+    def test_manual_session_pause_prevents_recovery_without_login_opt_in(self):
+        self.controller.initialize()
+        self.controller.resume(lambda: True)
+        self.controller.pause()
+        self.client.epoch = 'restarted-after-pause'
+        self.client.publish()
+        self.controller.refresh()
+        self.assertEqual(len(self.starts()), 1)
+        self.assertFalse(self.client.monitoring)
+
     def test_remote_pause_is_respected(self):
         self.controller.consent.set_camera(True)
         self.controller._save(resume_on_launch=True, desired_monitoring=True)

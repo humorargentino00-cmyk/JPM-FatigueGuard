@@ -77,4 +77,4 @@ fatigueguard consent grant --share-status --accept
 
 Use `fatigueguard --help` for monitoring, calibration and integration commands. Installing or starting an MCP adapter alone must not start the camera. All processing remains local; initial installation/build downloads dependencies, but normal operation does not upload or save webcam frames.
 
-Optional per-user startup is explicit: `fatigueguard autostart enable` registers an idle daemon at login; `fatigueguard autostart disable` removes it. Login startup never implies permission to start monitoring. Disable startup before uninstalling a Python/pipx installation. Global installation does not create startup entries for other users.
+Optional per-user startup is explicit: `fatigueguard autostart enable` registers the tray at login; `fatigueguard autostart disable` removes it. Login startup alone never starts monitoring. A prior session resumes only with separate local resume opt-in, camera consent, and an unpaused desired session. Disable startup before uninstalling a Python/pipx installation. Global installation does not create startup entries for other users.
