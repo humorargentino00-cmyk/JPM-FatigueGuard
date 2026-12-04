@@ -1,0 +1,136 @@
+{
+  "checked_date": "2026-12-04",
+  "repository_metadata": {
+    "description": null,
+    "topics": [],
+    "homepage": null,
+    "has_pages": true
+  },
+  "source_main": "b124ac2de237ed8dde692c57026a70699750c965",
+  "release": {
+    "tag": "v1.1.0-rc.2",
+    "prerelease": true,
+    "draft": false,
+    "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0-rc.2",
+    "assets": [
+      {
+        "name": "desktop-smoke.json",
+        "size": 327,
+        "digest": "sha256:3b8535a35eff315ec5b225a02326923510c52f9421766ce0d72c0d329ae52d3e",
+        "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/desktop-smoke.json"
+      },
+      {
+        "name": "frozen-smoke.json",
+        "size": 1849,
+        "digest": "sha256:c66b4f1ff2033b811b90893487805bfe31743a6cc63f2757ce5a037dc17702d0",
+        "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/frozen-smoke.json"
+      },
+      {
+        "name": "global-frozen-smoke.json",
+        "size": 1849,
+        "digest": "sha256:c66b4f1ff2033b811b90893487805bfe31743a6cc63f2757ce5a037dc17702d0",
+        "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/global-frozen-smoke.json"
+      },
+      {
+        "name": "global-installer-smoke.json",
+        "size": 1820,
+        "digest": "sha256:3c3221c3bd9d27984fd8ecc821d55f564eb03d1503cf570686ad71a2a5172858",
+        "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/global-installer-smoke.json"
+      },
+      {
+        "name": "global-transports-smoke.json",
+        "size": 506,
+        "digest": "sha256:34e739264bf8b17604bbc4c6da7481c3b75c96802bdb4630d9d1b7c4204d5625",
+        "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/global-transports-smoke.json"
+      },
+      {
+        "name": "installed-smoke.json",
+        "size": 1849,
+        "digest": "sha256:c66b4f1ff2033b811b90893487805bfe31743a6cc63f2757ce5a037dc17702d0",
+        "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/installed-smoke.json"
+      },
+      {
+        "name": "installed-transports-smoke.json",
+        "size": 506,
+        "digest": "sha256:34e739264bf8b17604bbc4c6da7481c3b75c96802bdb4630d9d1b7c4204d5625",
+        "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/installed-transports-smoke.json"
+      },
+      {
+        "name": "installer-smoke.json",
+        "size": 248,
+        "digest": "sha256:d7ba8abd13b48a73f451b1907ec3289ea564c0b6f7424621f455f2cfe924800d",
+        "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/installer-smoke.json"
+      },
+      {
+        "name": "JPM-FatigueGuard-1.1.0-Setup.exe",
+        "size": 174309745,
+        "digest": "sha256:d97ea9af9addf438f730e46f10523b8a7edc3134326a2ce2bdbd8a8ad4158573",
+        "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/JPM-FatigueGuard-1.1.0-Setup.exe"
+      },
+      {
+        "name": "SHA256.txt",
+        "size": 192,
+        "digest": "sha256:399460b9478a118de96d75f09d5054b3ca7413fe4fb17dbdbfb09003825368a5",
+        "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/SHA256.txt"
+      },
+      {
+        "name": "transports-smoke.json",
+        "size": 506,
+        "digest": "sha256:34e739264bf8b17604bbc4c6da7481c3b75c96802bdb4630d9d1b7c4204d5625",
+        "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/transports-smoke.json"
+      }
+    ]
+  },
+  "pages_workflow": {
+    "run_id": 47197247389,
+    "job_id": 145079844645,
+    "attempt": 2,
+    "conclusion": "success",
+    "anonymous_url_verification": "passed"
+  },
+  "work_web_retrieval": {
+    "url": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/es/",
+    "result": "not accessible via this tool",
+    "http_status": null
+  },
+  "copilot_tests": [
+    {
+      "id": "COPILOT-1",
+      "method": "name search",
+      "result": "failed",
+      "evidence_type": "user report of real Microsoft Copilot tests",
+      "reported_date": "2026-12-04",
+      "execution_timestamp": null,
+      "client_exact_model": null,
+      "independently_reproduced": false,
+      "notes": "Microsoft Copilot Windows/web/Microsoft 365 family; not GitHub Copilot. No new external session run by Work."
+    },
+    {
+      "id": "COPILOT-2",
+      "method": "exact repository URL",
+      "result": "failed",
+      "evidence_type": "user report of real Microsoft Copilot tests",
+      "reported_date": "2026-12-04",
+      "execution_timestamp": null,
+      "client_exact_model": null,
+      "independently_reproduced": false,
+      "notes": "Microsoft Copilot Windows/web/Microsoft 365 family; not GitHub Copilot. No new external session run by Work."
+    },
+    {
+      "id": "COPILOT-3",
+      "method": "exact Pages URL",
+      "result": "failed",
+      "evidence_type": "user report of real Microsoft Copilot tests",
+      "reported_date": "2026-12-04",
+      "execution_timestamp": null,
+      "client_exact_model": null,
+      "independently_reproduced": false,
+      "notes": "Microsoft Copilot Windows/web/Microsoft 365 family; not GitHub Copilot. No new external session run by Work."
+    }
+  ],
+  "direct_no_proxy_probe": {
+    "result": "environment network failure; no HTTP status",
+    "report_retained": "pre-presentation-no-proxy.json"
+  },
+  "physical_validation": "pending; not run"
+}

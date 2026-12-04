@@ -1,0 +1,206 @@
+{
+  "generated_at": "2026-12-04T13:29:59.993054+00:00",
+  "passed": false,
+  "public_documents_and_integrity_passed": false,
+  "anonymous_api_passed": false,
+  "universal_discovery_gate": "open",
+  "credentials_used": false,
+  "scope": "anonymous HTTP reachability and byte integrity; not search-engine indexing or external assistant validation",
+  "installer_executed": false,
+  "pages_tested": true,
+  "checks": [
+    {
+      "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.004,
+      "name": "repository_html",
+      "required_for_public_document_gate": true
+    },
+    {
+      "url": "https://api.github.com/repos/humorargentino00-cmyk/JPM-FatigueGuard",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.001,
+      "name": "repository_api",
+      "required_for_public_document_gate": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/humorargentino00-cmyk/JPM-FatigueGuard/main/README.md",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.0,
+      "name": "readme",
+      "required_for_public_document_gate": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/humorargentino00-cmyk/JPM-FatigueGuard/main/AGENTS.md",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.0,
+      "name": "assistant_guide",
+      "required_for_public_document_gate": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/humorargentino00-cmyk/JPM-FatigueGuard/main/llms.txt",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.0,
+      "name": "llms",
+      "required_for_public_document_gate": true
+    },
+    {
+      "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0-rc.2",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.0,
+      "name": "release_html",
+      "required_for_public_document_gate": true
+    },
+    {
+      "url": "https://api.github.com/repos/humorargentino00-cmyk/JPM-FatigueGuard/releases/tags/v1.1.0-rc.2",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.0,
+      "name": "release_api",
+      "required_for_public_document_gate": true
+    },
+    {
+      "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/SHA256.txt",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.001,
+      "name": "published_hash",
+      "required_for_public_document_gate": true
+    },
+    {
+      "url": "https://api.github.com/search/repositories?q=JPM-FatigueGuard+in:name",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.0,
+      "name": "github_internal_search",
+      "required": false
+    },
+    {
+      "url": "https://github.com/robots.txt",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.0,
+      "name": "github_robots",
+      "required": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/robots.txt",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.0,
+      "name": "raw_robots",
+      "required": false
+    },
+    {
+      "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/JPM-FatigueGuard-1.1.0-Setup.exe",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.0,
+      "name": "installer_streamed_hash",
+      "expected_sha256": "d97ea9af9addf438f730e46f10523b8a7edc3134326a2ce2bdbd8a8ad4158573",
+      "expected_bytes": 174309745
+    },
+    {
+      "url": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.0,
+      "name": "pages:"
+    },
+    {
+      "url": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/es/",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.0,
+      "name": "pages:es/"
+    },
+    {
+      "url": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/project.json",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.0,
+      "name": "pages:project.json"
+    },
+    {
+      "url": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/llms.txt",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.001,
+      "name": "pages:llms.txt"
+    },
+    {
+      "url": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/robots.txt",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.0,
+      "name": "pages:robots.txt"
+    },
+    {
+      "url": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/sitemap.xml",
+      "authenticated": false,
+      "authorization_header_present": false,
+      "status": null,
+      "passed": false,
+      "error": "URLError",
+      "elapsed_seconds": 0.0,
+      "name": "pages:sitemap.xml"
+    }
+  ]
+}

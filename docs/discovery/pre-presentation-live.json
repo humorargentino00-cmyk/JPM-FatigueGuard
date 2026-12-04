@@ -1,0 +1,201 @@
+{
+  "checked_at_utc": "2026-12-04T13:30:19.756972+00:00",
+  "method": "urllib default environment proxy; no application credentials, cookies or Authorization header; proxy route is distinct from direct no-proxy CI probe",
+  "pages": [
+    {
+      "url": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/",
+      "status": 200,
+      "bytes": 6232,
+      "sha256": "e22a5adce9d0f2e1b0f49e018587b5597f2496ed55c051b6a66c2234d2d41651",
+      "x_robots_tag": null,
+      "meta": [
+        {
+          "charset": "utf-8"
+        },
+        {
+          "name": "viewport",
+          "content": "width=device-width,initial-scale=1"
+        },
+        {
+          "name": "description",
+          "content": "Private, local fatigue indicators for Windows: blinks, prolonged eye closures, yawns and head nods. Tray controls, MCP and local API. Open source; no cloud camera processing."
+        },
+        {
+          "name": "robots",
+          "content": "index,follow"
+        },
+        {
+          "property": "og:type",
+          "content": "website"
+        },
+        {
+          "property": "og:title",
+          "content": "JPM-FatigueGuard — private fatigue alerts for Windows"
+        },
+        {
+          "property": "og:description",
+          "content": "Private, local fatigue indicators for Windows: blinks, prolonged eye closures, yawns and head nods. Tray controls, MCP and local API. Open source; no cloud camera processing."
+        },
+        {
+          "property": "og:url",
+          "content": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/"
+        },
+        {
+          "name": "twitter:card",
+          "content": "summary"
+        }
+      ],
+      "links": [
+        {
+          "rel": "canonical",
+          "href": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/"
+        },
+        {
+          "rel": "alternate",
+          "hreflang": "en",
+          "href": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/"
+        },
+        {
+          "rel": "alternate",
+          "hreflang": "es",
+          "href": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/es/"
+        },
+        {
+          "rel": "alternate",
+          "hreflang": "x-default",
+          "href": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/"
+        },
+        {
+          "rel": "stylesheet",
+          "href": "style.css"
+        }
+      ]
+    },
+    {
+      "url": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/es/",
+      "status": 200,
+      "bytes": 6263,
+      "sha256": "1db93cf408a5c96d3b0790b5058bf417a5580a35d4e2697ba07e1955063468b0",
+      "x_robots_tag": null,
+      "meta": [
+        {
+          "charset": "utf-8"
+        },
+        {
+          "name": "viewport",
+          "content": "width=device-width,initial-scale=1"
+        },
+        {
+          "name": "description",
+          "content": "Indicadores preventivos de fatiga en Windows: parpadeos, cierres prolongados, bostezos y caídas de cabeza. Procesamiento local, bandeja, MCP y API local."
+        },
+        {
+          "name": "robots",
+          "content": "index,follow"
+        },
+        {
+          "property": "og:type",
+          "content": "website"
+        },
+        {
+          "property": "og:title",
+          "content": "JPM-FatigueGuard — alertas privadas de fatiga para Windows"
+        },
+        {
+          "property": "og:description",
+          "content": "Indicadores preventivos de fatiga en Windows: parpadeos, cierres prolongados, bostezos y caídas de cabeza. Procesamiento local, bandeja, MCP y API local."
+        },
+        {
+          "property": "og:url",
+          "content": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/es/"
+        },
+        {
+          "name": "twitter:card",
+          "content": "summary"
+        }
+      ],
+      "links": [
+        {
+          "rel": "canonical",
+          "href": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/es/"
+        },
+        {
+          "rel": "alternate",
+          "hreflang": "en",
+          "href": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/"
+        },
+        {
+          "rel": "alternate",
+          "hreflang": "es",
+          "href": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/es/"
+        },
+        {
+          "rel": "alternate",
+          "hreflang": "x-default",
+          "href": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/"
+        },
+        {
+          "rel": "stylesheet",
+          "href": "../style.css"
+        }
+      ]
+    },
+    {
+      "url": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/robots.txt",
+      "status": 200,
+      "bytes": 101,
+      "sha256": "a2957d6e7dd5c8f8acc95965cc8e95a90833c0a003da415d8e23f53b5d3725f3",
+      "x_robots_tag": null,
+      "text": "User-agent: *\nAllow: /\nSitemap: https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/sitemap.xml\n"
+    },
+    {
+      "url": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/sitemap.xml",
+      "status": 200,
+      "bytes": 270,
+      "sha256": "9ca87affca8f4737f9661c8d24d5fe14987b5825f0242bc6a7f8747c24c1f2eb",
+      "x_robots_tag": null,
+      "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/</loc></url><url><loc>https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/es/</loc></url></urlset>\n"
+    },
+    {
+      "url": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/project.json",
+      "status": 200,
+      "bytes": 2308,
+      "sha256": "7c619d3d0c83fc37e8641e5d6ba6119a0a0eb97b5a5e53438a615391d36456f6",
+      "x_robots_tag": null
+    },
+    {
+      "url": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/llms.txt",
+      "status": 200,
+      "bytes": 2183,
+      "sha256": "d65427403e77f1730abeb15f7b1bcd5a4bd3b74c80124caec4fcc6323976c2c8",
+      "x_robots_tag": null
+    }
+  ],
+  "installer": {
+    "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/JPM-FatigueGuard-1.1.0-Setup.exe",
+    "status": 200,
+    "bytes": 174309745,
+    "sha256": "d97ea9af9addf438f730e46f10523b8a7edc3134326a2ce2bdbd8a8ad4158573",
+    "expected_bytes": 174309745,
+    "expected_sha256": "d97ea9af9addf438f730e46f10523b8a7edc3134326a2ce2bdbd8a8ad4158573",
+    "passed": true,
+    "executed": false
+  },
+  "published_structured_data_es": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "JPM-FatigueGuard",
+    "url": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/es/",
+    "description": "Indicadores preventivos de fatiga en Windows: parpadeos, cierres prolongados, bostezos y caídas de cabeza. Procesamiento local, bandeja, MCP y API local.",
+    "operatingSystem": "Windows 10/11 x64",
+    "softwareVersion": "1.1.0-rc.2",
+    "applicationCategory": "UtilitiesApplication",
+    "downloadUrl": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/JPM-FatigueGuard-1.1.0-Setup.exe",
+    "isAccessibleForFree": true,
+    "license": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/blob/main/LICENSE"
+  },
+  "origin_robots": {
+    "error": "HTTP Error 404: Not Found",
+    "note": "project subdirectory robots is not authoritative for host root"
+  }
+}
