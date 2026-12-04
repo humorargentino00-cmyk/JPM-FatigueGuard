@@ -72,3 +72,8 @@ Checked 2026-12-03:
 - [What GitHub Pages is](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) describes a separate static website and project URL; it is not a local camera service or a remote MCP bridge.
 
 Local integration documentation and experimental vendor targets are maintained in [INTEGRATIONS.md](../INTEGRATIONS.md). This discovery protocol does not supersede those privacy and host limitations.
+
+
+## User-reported Microsoft Copilot outcomes — 2026-12-04
+
+Three real tests were reported by the owner: D1 name lookup failed; D2 exact repository URL failed; D3 exact Pages URL failed. This is Microsoft Copilot (Windows/web/Microsoft 365 family), not GitHub Copilot. Exact execution times, full transcripts and client/model versions were not supplied. Work did not execute those sessions independently. Do not invent error codes, causes or pass results. The preserved Pages response phrase from the conversation was “No relevant content could be retrieved”; it is user-supplied evidence, not a fresh Work response. See pre-presentation-snapshot.json and PRE-PRESENTATION-2026-12-04.md.
