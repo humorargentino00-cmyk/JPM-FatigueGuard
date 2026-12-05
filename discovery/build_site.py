@@ -50,6 +50,7 @@ def build(destination=None):
 <html lang="{language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="robots" content="index,follow">
 <meta name="msvalidate.01" content="8600D713DA01164EDB26B0857A6D5E65">
+<meta name="google-site-verification" content="dEC0hBeUTTns99iMNESA0yX1pqS1L45QotrJwYuPC4Y">
 <link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{base}"><link rel="alternate" hreflang="es" href="{base}es/"><link rel="alternate" hreflang="x-default" href="{base}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{canonical}">
 <meta name="twitter:card" content="summary"><link rel="stylesheet" href="{'../' if es else ''}style.css">
