@@ -2,14 +2,14 @@
 
 **Discovery and installation:** [machine-readable project facts](discovery/project.json), [AI-assisted installation](INSTALL_WITH_AI.md), and [discovery gate with evidence and limits](docs/discovery/GATE.md). Indexing and actual assistant-host tests remain open; public GitHub does not guarantee web-chat retrieval or local installation.
 
-> RC2 experimental candidate: windowless tray controls and a Start-menu launcher; no manual PowerShell. Open **JPM-FatigueGuard** after installation, right-click its tray icon → **Start / Resume** → local consent → **Calibrate**. Login startup and automatic monitoring resume are separate menu opt-ins. Runs without an AI assistant. Experimental until Lenovo hardware validation. [Continuity and physical checklist](docs/CONTINUITY-RC2.md).
+> Stable v1.1.0: windowless tray controls and a Start-menu launcher; no manual PowerShell. Open **JPM-FatigueGuard** after installation, right-click its tray icon → **Start / Resume** → local consent → **Calibrate**. Login startup and automatic monitoring resume are separate menu opt-ins. Runs without an AI assistant. [Physical acceptance on Lenovo](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/issues/1).
 
 
 [Español](README.es.md) · [Install / update / remove](INSTALL.md) · [AI integrations](docs/INTEGRATIONS.md) · [Local API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md)
 
 **One local core, one background daemon, many AI clients.** JPM-FatigueGuard is an open-source, provider-independent tool for preventive fatigue indicators while using a computer. It exposes an official-standard **MCP stdio server**, a documented authenticated loopback API and a CLI. No separate desktop window is required. It does not call an AI model, require API keys, charge a subscription or depend on JPMsystem.
 
-Version **1.1.0 candidate** replaces the mandatory v1 GUI with a reusable background service. The tested EAR/MAR/head-pose algorithms, calibration and five states are reused. The old interface is kept as source history in `docs/archive/`, not as another executable application.
+Version **1.1.0** replaces the mandatory v1 GUI with a reusable background service. The tested EAR/MAR/head-pose algorithms, calibration and five states are reused. The old interface is kept as source history in `docs/archive/`, not as another executable application.
 
 ## Normal Windows use
 
@@ -17,7 +17,7 @@ Install, open **JPM-FatigueGuard** from Start, then use its tray menu: **Iniciar
 
 ## Install once, connect assistants
 
-Windows 10/11 x64 target: [download the verified **1.1 release candidate**](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/JPM-FatigueGuard-1.1.0-Setup.exe). Automated installation checks ran on Windows Server 2022; physical Windows 10/11 testing remains pending. It installs `fatigueguard` persistently for your user or, with explicit elevation, all users. Python 3.12 users can install directly from this repository using pipx:
+Windows 10/11 x64 target: [download the verified **stable v1.1.0**](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0/JPM-FatigueGuard-1.1.0-Setup.exe). Automated installation checks ran on Windows Server 2022; physical acceptance was completed on a Lenovo running Windows 11. It installs `fatigueguard` persistently for your user or, with explicit elevation, all users. Python 3.12 users can install directly from this repository using pipx:
 
 ```sh
 pipx install --python python3.12 "jpm-fatigueguard[vision] @ git+https://github.com/humorargentino00-cmyk/JPM-FatigueGuard.git"
@@ -55,7 +55,7 @@ Images, video and audio are never recorded, persisted, returned by tools or tran
 | Somnolencia elevada | Warning to stop the activity and rest |
 | Sin señal fiable | Cannot evaluate: camera off, bad signal, calibration or missing face |
 
-The core estimates blinks, sustained eye closures, yawning-like mouth opening and downward head tilt. These are **heuristic indicators**, not a medical diagnosis or a safety system. Talking, reading downwards, glasses and lighting can cause false alerts. Physical webcam validation remains necessary.
+The core estimates blinks, sustained eye closures, yawning-like mouth opening and downward head tilt. These are **heuristic indicators**, not a medical diagnosis or a safety system. Talking, reading downwards, glasses and lighting can cause false alerts.
 
 ## Develop and verify
 

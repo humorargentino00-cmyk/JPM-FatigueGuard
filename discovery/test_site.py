@@ -28,7 +28,7 @@ class PublicSiteTests(unittest.TestCase):
                 self.assertNotIn('googletagmanager',text)
                 self.assertIn('application/ld+json',text)
                 payload=text.split('<script type="application/ld+json">',1)[1].split('</script>',1)[0]
-                self.assertEqual(json.loads(payload)['softwareVersion'],'1.1.0-rc.2')
+                self.assertEqual(json.loads(payload)['softwareVersion'],project['release']['version'])
             self.assertTrue((out/'llms.txt').is_file())
             self.assertTrue((out/'llms-full.txt').is_file())
             self.assertTrue((out/'docs/discovery/GATE.md').is_file())
@@ -48,7 +48,7 @@ class PublicSiteTests(unittest.TestCase):
                         self.assertTrue(target.is_file(),link)
 
             self.assertIn('Allow: /',(out/'robots.txt').read_text())
-            self.assertFalse(json.loads((out/'project.json').read_text())['release']['stable'])
+            self.assertEqual(json.loads((out/'project.json').read_text())['release'],project['release'])
             self.assertFalse(json.loads((out/'project.json').read_text())['release']['winget_published'])
 
 class AnonymousContentTests(unittest.TestCase):
@@ -69,8 +69,8 @@ class AnonymousContentTests(unittest.TestCase):
     def test_github_tag_prefix_is_distinct_from_display_version(self):
         from audit_public_access import validate_document
         release=self.project['release']
-        value={'tag_name':'v1.1.0-rc.2','target_commitish':release['source_commit'],
-            'prerelease':True,'draft':False,'assets':[{'name':'JPM-FatigueGuard-1.1.0-Setup.exe',
+        value={'tag_name':release['tag'],'target_commitish':'release/v1.1.0',
+            'prerelease':not release['stable'],'draft':False,'assets':[{'name':'JPM-FatigueGuard-1.1.0-Setup.exe',
             'digest':'sha256:'+release['installer_sha256']}]}
         result={'passed':True,'status':200}
         validate_document('release_api',result,json.dumps(value).encode(),self.project)

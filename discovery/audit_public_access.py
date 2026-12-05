@@ -83,21 +83,22 @@ def validate_document(name, result, body, project):
             value=json.loads(text)
             result['prerelease']=value.get('prerelease');result['draft']=value.get('draft')
             result['installer_asset_matches_expected']=any(a['name']=='JPM-FatigueGuard-1.1.0-Setup.exe' and a.get('digest')=='sha256:'+release['installer_sha256'] for a in value.get('assets',[]))
-            ok=(value.get('tag_name')==release['tag'] and value.get('target_commitish')==release['source_commit']
-                and value.get('prerelease') is True and value.get('draft') is False and result['installer_asset_matches_expected'])
+            ok=(value.get('tag_name')==release['tag']
+                and value.get('prerelease') is (not release['stable']) and value.get('draft') is False and result['installer_asset_matches_expected'])
+        elif name == 'release_commit': ok=json.loads(text).get('sha')==release['source_commit']
         elif name == 'readme': ok=all(x in text for x in ('# JPM-FatigueGuard','## Normal Windows use','Camera and sharing'))
         elif name == 'assistant_guide': ok=all(x in text for x in ('# JPM-FatigueGuard development','Camera and summary-sharing consent'))
         elif name in ('llms','pages:llms.txt'): ok=all(x in text for x in ('# JPM-FatigueGuard','Never authorize consent'))
         elif name == 'release_html': ok=release['version'] in text and release['installer_sha256'] in text
-        elif name == 'published_hash': ok=release['installer_sha256'] in text.lower() and 'Hash' in text
+        elif name == 'published_hash': ok=release['installer_sha256'] in text.lower().split()
         elif name == 'github_internal_search':
             value=json.loads(text);result['exact_repository_found']=any(x.get('full_name')=='humorargentino00-cmyk/JPM-FatigueGuard' for x in value.get('items',[]));ok=result['exact_repository_found']
         elif name in ('github_robots','raw_robots'): ok='User-agent:' in text and ('Disallow:' in text or 'Allow:' in text)
         elif name in ('pages:','pages:es/'):
-            ok=all(x in text for x in ('<h1>JPM-FatigueGuard</h1>',release['version'],release['installer_sha256']))
+            ok=all(x in text for x in ('<h1>JPM-FatigueGuard</h1>',release['installer_url'],release['installer_sha256']))
             ok=ok and result.get('html_metadata',{}).get('canonical')==project['website_candidate']+('es/' if name=='pages:es/' else '')
         elif name == 'pages:project.json':
-            value=json.loads(text);ok=(value.get('name')==project['name'] and value.get('release',{}).get('version')==release['version'] and value.get('release',{}).get('installer_sha256')==release['installer_sha256'])
+            value=json.loads(text);ok=(value.get('name')==project['name'] and value.get('release')==release)
         elif name == 'pages:robots.txt': ok='User-agent: *' in text and 'Sitemap: '+project['website_candidate']+'sitemap.xml' in text
         elif name == 'pages:sitemap.xml':
             import xml.etree.ElementTree as ET
@@ -115,15 +116,16 @@ def run(report_path, pages=False, download=True):
     checks = []; required = []
     targets = [('repository_html',repo),('repository_api',api),('readme',raw+'README.md'),
         ('assistant_guide',raw+'AGENTS.md'),('llms',raw+'llms.txt'),
-        ('release_html',project['release']['url']),('release_api',api+'/releases/tags/v1.1.0-rc.2'),
-        ('published_hash',repo+'/releases/download/v1.1.0-rc.2/SHA256.txt')]
+        ('release_html',project['release']['url']),('release_api',api+'/releases/tags/'+project['release']['tag']),
+        ('release_commit',api+'/commits/'+project['release']['tag']),
+        ('published_hash',repo+'/releases/download/'+project['release']['tag']+'/SHA256.txt')]
     for name,url in targets:
         result, body = fetch(url); result['name']=name
         validate_document(name,result,body,project)
         # Shared anonymous API quota is independent from public HTML/download
         # availability. Preserve its failed result; never add a token or retry
         # around it, and never label the API itself as passed.
-        quota_limited = (name in ('repository_api','release_api') and result.get('status')==403
+        quota_limited = (name in ('repository_api','release_api','release_commit') and result.get('status')==403
                          and result.get('rate_limit_remaining')=='0')
         result['required_for_public_document_gate'] = not quota_limited
         if quota_limited: result['advisory_limit']='shared anonymous API quota exhausted'
@@ -150,7 +152,7 @@ def run(report_path, pages=False, download=True):
             validate_document(result['name'],result,body,project)
             checks.append(result);required.append(result['passed'])
     report={'generated_at':datetime.now(timezone.utc).isoformat(),'passed':all(required),'public_documents_and_integrity_passed':all(required),
-            'anonymous_api_passed':all(x['passed'] for x in checks if x['name'] in ('repository_api','release_api')),
+            'anonymous_api_passed':all(x['passed'] for x in checks if x['name'] in ('repository_api','release_api','release_commit')),
             'universal_discovery_gate':'open','credentials_used':False,
             'scope':'anonymous HTTP reachability and byte integrity; not search-engine indexing or external assistant validation',
             'installer_executed':False,'pages_tested':pages,'checks':checks}

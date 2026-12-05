@@ -5,6 +5,9 @@ Discovery status: OPEN. No universal indexing or vendor retrieval claim. Public 
 > Open-source local fatigue-prevention indicators for computer users, with one provider-independent core, a background daemon, official MCP stdio interface and authenticated loopback REST API.
 
 - Repository: https://github.com/humorargentino00-cmyk/JPM-FatigueGuard
+- Stable release: https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0
+- Windows x64 installer: https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0/JPM-FatigueGuard-1.1.0-Setup.exe
+- Lenovo physical acceptance: https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/issues/1
 - English: README.md / INSTALL.md
 - Español: README.es.md / INSTALL.es.md
 - Host configuration and verified limits: docs/INTEGRATIONS.md
@@ -17,4 +20,4 @@ An assistant with authorized LOCAL shell execution may help install using pipx a
 
 The user must explicitly grant camera and summary-sharing consent locally, separately. Never authorize consent for a user, start capture during installation, tunnel the local port or reveal API tokens. Do not report webcam/client tests that were not performed. No image APIs exist. The five-state heuristic is preventive, not a diagnosis.
 
-On Windows prefer the installer and windowless Start-menu/tray launcher. Normal users do not need PowerShell. Tray controls include explicit camera consent, Start/Resume, Pause, Calibration, sound/visual toggles, manual alert test and coarse local diagnostics. Login startup and automatic resumption across new launches are separate local opt-ins. A surviving tray can recover a daemon during a manually started session. Native-driver indefinite hangs and failure of the tray itself remain documented limitations. Do not call a candidate stable before physical Lenovo validation.
+On Windows prefer the installer and windowless Start-menu/tray launcher. Normal users do not need PowerShell. Tray controls include explicit camera consent, Start/Resume, Pause, Calibration, sound/visual toggles, manual alert test and coarse local diagnostics. Login startup and automatic resumption across new launches are separate local opt-ins. A surviving tray can recover a daemon during a manually started session. Native-driver indefinite hangs and failure of the tray itself remain documented limitations.

@@ -23,21 +23,22 @@
     "wellbeing"
   ],
   "release": {
-    "version": "1.1.0-rc.2",
-    "status": "experimental-prerelease",
-    "stable": false,
-    "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0-rc.2",
+    "version": "1.1.0",
+    "status": "stable",
+    "stable": true,
+    "url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0",
     "source_commit": "3c90574ea432b0bca2c0541d4915b4fcb3327867",
-    "installer_url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/JPM-FatigueGuard-1.1.0-Setup.exe",
+    "installer_url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0/JPM-FatigueGuard-1.1.0-Setup.exe",
     "installer_sha256": "d97ea9af9addf438f730e46f10523b8a7edc3134326a2ce2bdbd8a8ad4158573",
     "installer_size": 174309745,
     "installer_type": "NSIS",
     "installer_signed": false,
     "target": "Windows 10/11 x64",
-    "physical_validation": "pending",
+    "physical_validation": "Accepted on Lenovo V15 G4 with Windows 11, reported by the project owner",
     "automated_windows_platform": "Windows Server 2022",
     "winget_published": false,
-    "tag": "v1.1.0-rc.2"
+    "tag": "v1.1.0",
+    "physical_validation_url": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/issues/1"
   },
   "privacy": {
     "camera_consent_required": true,
@@ -54,5 +55,5 @@
   },
   "assistant_vendor_end_to_end_validation": "pending",
   "discovery_gate": "open; public accessibility does not prove indexing or assistant retrieval",
-  "updated": "2026-12-03"
+  "updated": "2026-12-05"
 }

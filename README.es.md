@@ -2,14 +2,14 @@
 
 **Descubrimiento e instalación:** [ficha pública legible por máquinas](discovery/project.json), [instalación asistida por IA](INSTALL_WITH_AI.md) y [gate de descubribilidad con evidencias y límites](docs/discovery/GATE.md). La indexación y las pruebas reales de cada asistente siguen abiertas; GitHub público no garantiza que un chat web pueda leerlo o instalarlo.
 
-> Candidata experimental RC2: controles desde la bandeja y acceso desde Inicio, sin PowerShell. Al terminar el instalador, abrí **JPM-FatigueGuard**; clic derecho en su icono junto al reloj → **Iniciar / Reanudar** → consentimiento → **Calibrar**. Inicio con Windows y reanudación automática se habilitan por separado desde el menú. Funciona sin un asistente abierto. Sigue siendo experimental hasta validar la Lenovo. [Continuidad y prueba física](docs/CONTINUITY-RC2.md).
+> Versión estable v1.1.0: controles desde la bandeja y acceso desde Inicio, sin PowerShell. Al terminar el instalador, abrí **JPM-FatigueGuard**; clic derecho en su icono junto al reloj → **Iniciar / Reanudar** → consentimiento → **Calibrar**. Inicio con Windows y reanudación automática se habilitan por separado desde el menú. Funciona sin un asistente abierto. [Validación física en la Lenovo](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/issues/1).
 
 
 [English](README.md) · [Instalar, actualizar y desinstalar](INSTALL.es.md) · [Integraciones](docs/INTEGRATIONS.md) · [API](docs/API.md) · [Arquitectura](docs/ARCHITECTURE.md)
 
 **Un CORE local, un servicio en segundo plano y múltiples asistentes.** Herramienta de código abierto y agnóstica del proveedor: servidor MCP por stdio, API local documentada y CLI. No exige ventana propia, claves de IA, suscripciones ni JPMsystem. Ningún modelo de IA calcula la fatiga.
 
-El candidato **1.1.0** reutiliza el motor, la calibración y la geometría facial existentes. Sustituye la interfaz obligatoria por un daemon compartido. La interfaz v1 se conserva como texto histórico en `docs/archive/`, fuera del paquete ejecutable.
+La versión **1.1.0** reutiliza el motor, la calibración y la geometría facial existentes. Sustituye la interfaz obligatoria por un daemon compartido. La interfaz v1 se conserva como texto histórico en `docs/archive/`, fuera del paquete ejecutable.
 
 ## Uso normal en Windows
 
@@ -17,7 +17,7 @@ Instalá, abrí **JPM-FatigueGuard** desde Inicio y usá el icono junto al reloj
 
 ## Instalación y uso desde una IA
 
-Para Windows 10/11 x64, [descargá el candidato 1.1](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0-rc.2/JPM-FatigueGuard-1.1.0-Setup.exe). La instalación automática fue probada en Windows Server 2022; falta la prueba física en Windows 10/11. El instalador instala el comando `fatigueguard` persistentemente para tu usuario o para todos los usuarios con elevación explícita. Con Python 3.12 y pipx:
+Para Windows 10/11 x64, [descargá la versión estable v1.1.0](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/download/v1.1.0/JPM-FatigueGuard-1.1.0-Setup.exe). La instalación automática fue probada en Windows Server 2022; se completó la validación física en una Lenovo con Windows 11. El instalador instala el comando `fatigueguard` persistentemente para tu usuario o para todos los usuarios con elevación explícita. Con Python 3.12 y pipx:
 
 ```sh
 pipx install --python python3.12 "jpm-fatigueguard[vision] @ git+https://github.com/humorargentino00-cmyk/JPM-FatigueGuard.git"
