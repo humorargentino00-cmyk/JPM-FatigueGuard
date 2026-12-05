@@ -1,8 +1,8 @@
 {
   "name": "JPM-FatigueGuard",
   "schema_version": 1,
-  "description": "Private, local fatigue indicators for Windows: blinks, prolonged eye closures, yawns and head nods. Tray controls, MCP and local API. Open source; no cloud camera processing.",
-  "description_es": "Indicadores preventivos de fatiga en Windows: parpadeos, cierres prolongados, bostezos y caídas de cabeza. Procesamiento local, bandeja, MCP y API local.",
+  "description": "Open-source Windows tool that detects prolonged eye closures and other signs of fatigue. Webcam images are processed locally, without saving or transmitting video. Includes tray controls, MCP and a local API.",
+  "description_es": "Herramienta de código abierto para Windows que detecta cierres prolongados de ojos y otras señales de fatiga. Procesa la imagen de la webcam localmente, sin guardar ni transmitir video. Incluye controles desde la bandeja, MCP y una API local.",
   "repository": "https://github.com/humorargentino00-cmyk/JPM-FatigueGuard",
   "website_candidate": "https://humorargentino00-cmyk.github.io/JPM-FatigueGuard/",
   "topics": [
