@@ -22,7 +22,7 @@ def build(destination=None):
         description = project['description_es' if es else 'description']
         title = 'JPM-FatigueGuard — ' + ('alertas privadas de fatiga para Windows' if es else 'private fatigue alerts for Windows')
         text = {
-            'status': 'Candidata experimental RC2 · validación física pendiente' if es else 'Experimental RC2 candidate · physical validation pending',
+            'status': 'Versión estable · validada en Lenovo con Windows 11' if es else 'Stable release · validated on Lenovo with Windows 11',
             'intro': description,
             'download': 'Descargar instalador Windows x64' if es else 'Download Windows x64 installer',
             'release': 'Release, SHA256 y evidencias' if es else 'Release, SHA256 and evidence',
@@ -33,7 +33,7 @@ def build(destination=None):
             'integration': 'Instalación asistida e interoperabilidad' if es else 'Assisted installation and interoperability',
             'integration_text': 'Un asistente con permisos de ejecución local puede descargar, verificar e instalar. Un chat web sin esos permisos no instala software en tu PC. MCP por stdio y API autenticada de bucle local permiten integraciones locales; la validación real en cada proveedor sigue pendiente. Microsoft 365 Copilot no es GitHub Copilot y depende de políticas de tu organización.' if es else 'An assistant with authorized local execution can download, verify and install. A web chat without those permissions cannot install on your PC. MCP stdio and an authenticated loopback API support local integrations; actual vendor-host validation remains pending. Microsoft 365 Copilot differs from GitHub Copilot and depends on organization policy.',
             'limits': 'Qué está probado y qué falta' if es else 'What is tested and what remains',
-            'limits_text': 'Linux: 123 pruebas aprobadas y una omitida; Windows: 118 aprobadas y seis omitidas por plataforma. CI ejecutó instalación y desinstalación por usuario y global, actualización por usuario y API/SDK. CI usa Windows Server 2022. Falta validar webcam, notificaciones, bandeja y reinicio físicamente en Windows 10/11. Instalador sin firma; respetá las políticas de seguridad. No es diagnóstico médico. No se garantiza recuperar un controlador nativo bloqueado ni un fallo de la propia bandeja.' if es else 'Linux: 123 tests passed and one skipped; Windows: 118 passed and six platform skips. CI exercised per-user/all-users install and removal, per-user update and API/SDK checks on Windows Server 2022. Physical webcam, notifications, tray and reboot testing on Windows 10/11 remain pending. The installer is unsigned; respect security policy. This is not a medical diagnosis. A blocked native driver or a crash of the tray itself is not guaranteed recoverable.',
+            'limits_text': 'Linux: 123 pruebas aprobadas y una omitida; Windows: 118 aprobadas y seis omitidas por plataforma. CI ejecutó instalación y desinstalación por usuario y global, actualización por usuario y API/SDK. CI usa Windows Server 2022. Se completó la validación física en una Lenovo con Windows 11. Instalador sin firma; respetá las políticas de seguridad. No es diagnóstico médico. No se garantiza recuperar un controlador nativo bloqueado ni un fallo de la propia bandeja.' if es else 'Linux: 123 tests passed and one skipped; Windows: 118 passed and six platform skips. CI exercised per-user/all-users install and removal, per-user update and API/SDK checks on Windows Server 2022. Physical acceptance was completed on a Lenovo running Windows 11. The installer is unsigned; respect security policy. This is not a medical diagnosis. A blocked native driver or a crash of the tray itself is not guaranteed recoverable.',
             'source': 'Código y documentación' if es else 'Source and documentation',
         }
         structured = {'@context':'https://schema.org','@type':'SoftwareApplication','name':project['name'],'url':canonical,'description':description,'operatingSystem':release['target'],'softwareVersion':release['version'],'applicationCategory':'UtilitiesApplication','downloadUrl':release['installer_url'],'isAccessibleForFree':True,'license':project['repository']+'/blob/main/LICENSE'}
@@ -43,7 +43,7 @@ def build(destination=None):
             ('Install / Instalar', base+'INSTALL'+('.es' if es else '')+'.md'),
             ('AI install / IA', base+'INSTALL_WITH_AI.md'),
             ('MCP / API', base+'docs/INTEGRATIONS.md'),
-            ('Validation / Validación', base+'docs/CONTINUITY-RC2.md'),
+            ('Physical acceptance / Validación física', release['physical_validation_url']),
             ('Discovery gate / Descubribilidad', base+'docs/discovery/GATE.md'),
             ('project.json', base+'project.json'), ('llms.txt', base+'llms.txt')]
         document = f'''<!doctype html>

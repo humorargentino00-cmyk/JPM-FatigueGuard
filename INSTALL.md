@@ -1,4 +1,4 @@
-> RC2 experimental candidate: windowless tray controls and a Start-menu launcher; no manual PowerShell. Open **JPM-FatigueGuard** after installation, right-click its tray icon → **Start / Resume** → local consent → **Calibrate**. Login startup and automatic monitoring resume are separate menu opt-ins. Runs without an AI assistant. Experimental until Lenovo hardware validation. [Continuity and physical checklist](docs/CONTINUITY-RC2.md).
+> Stable v1.1.0: windowless tray controls and a Start-menu launcher; no manual PowerShell. Open **JPM-FatigueGuard** after installation, right-click its tray icon → **Start / Resume** → local consent → **Calibrate**. Login startup and automatic monitoring resume are separate menu opt-ins. Runs without an AI assistant. [Physical acceptance on Lenovo](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/issues/1).
 
 # Install, update and remove
 
@@ -8,7 +8,7 @@ Installation does not enable the camera, launch the daemon at login, grant permi
 
 ## Windows 10/11 x64 installer
 
-[Download the verified experimental release candidate](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0-rc.2).
+[Download the verified stable v1.1.0 release](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0).
 
 Run `JPM-FatigueGuard-1.1.0-Setup.exe`. The default scope is **current user**, without administrator permission. **All users** installs under Program Files and explicitly requests elevation. No manual PowerShell or Python installation is required.
 

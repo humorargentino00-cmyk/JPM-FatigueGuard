@@ -1,4 +1,4 @@
-> Candidata experimental RC2: controles desde la bandeja y acceso desde Inicio, sin PowerShell. Al terminar el instalador, abrí **JPM-FatigueGuard**; clic derecho en su icono junto al reloj → **Iniciar / Reanudar** → consentimiento → **Calibrar**. Inicio con Windows y reanudación automática se habilitan por separado desde el menú. Funciona sin un asistente abierto. Sigue siendo experimental hasta validar la Lenovo. [Continuidad y prueba física](docs/CONTINUITY-RC2.md).
+> Versión estable v1.1.0: controles desde la bandeja y acceso desde Inicio, sin PowerShell. Al terminar el instalador, abrí **JPM-FatigueGuard**; clic derecho en su icono junto al reloj → **Iniciar / Reanudar** → consentimiento → **Calibrar**. Inicio con Windows y reanudación automática se habilitan por separado desde el menú. Funciona sin un asistente abierto. [Validación física en la Lenovo](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/issues/1).
 
 # Instalar, actualizar y desinstalar
 
@@ -76,6 +76,6 @@ Consultá `fatigueguard --help` para calibración, monitoreo e integración. Con
 El inicio automático es opcional y personal: `fatigueguard autostart enable` registra la bandeja al iniciar sesión; `fatigueguard autostart disable` lo quita. Iniciar sesión por sí solo no habilita el monitoreo: se requieren consentimiento de cámara, reanudación automática explícita y una sesión previa sin pausar. Deshabilitá ese inicio antes de quitar una instalación Python/pipx. Instalar globalmente no crea entradas de inicio para otros usuarios.
 
 
-[Descargar el candidato experimental verificado](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0-rc.2).
+[Descargar el versión estable v1.1.0 verificada](https://github.com/humorargentino00-cmyk/JPM-FatigueGuard/releases/tag/v1.1.0).
 
 En Linux/macOS el inicio optativo conserva el daemon inactivo sin escritorio; los controles de bandeja descriptos corresponden a Windows. La cámara y las alertas en otras plataformas siguen requiriendo validación física propia.
